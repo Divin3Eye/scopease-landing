@@ -16,6 +16,7 @@ const {
 } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, site.siteUrl).toString();
 const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -26,6 +27,8 @@ const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 <meta name="description" content={description}>
 <link rel="canonical" href={canonicalUrl}>
 <meta name="robots" content="index, follow">
+<meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+{bingVerification && <meta name="msvalidate.01" content={bingVerification}>}
 <meta name="theme-color" content="#f4f0e8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content={site.name}>
