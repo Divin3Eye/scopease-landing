@@ -61,13 +61,13 @@ const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
   <div class="nav-inner">
     <a class="brand" href="/" aria-label="Scopease home"><span class="brand-tile" aria-hidden="true"><img class="brand-img" src="/images/logo.png" alt="" width="1145" height="767"></span>Scopease</a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a>
+      <a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a>
     </nav>
     <div class="nav-cta"><a class="login" href={`${site.appUrl}/login`}>Log in</a><a class="btn btn-primary" href={`${site.appUrl}/signup`}>Protect a project</a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">☰</button></div>
   </div>
 </header>
-<div class="sheet" id="sheet"><a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a><a href={`${site.appUrl}/signup`}><strong>Protect a project →</strong></a></div>
+<div class="sheet" id="sheet"><a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href={`${site.appUrl}/signup`}><strong>Protect a project →</strong></a></div>
 
 <slot />
 
@@ -75,7 +75,7 @@ const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
   <div class="foot">
     <div><a class="brand" href="/"><span class="brand-tile" aria-hidden="true"><img class="brand-img" src="/images/logo.png" alt="" width="1145" height="767"></span>Scopease</a>
       <p style="color:var(--ink-2);font-size:14px;max-width:26em">Scope changes, without the awkward conversation.</p></div>
-    <div><h5>Product</h5><a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a></div>
+    <div><h5>Product</h5><a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
     <div><h5>Company</h5><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></div>
     <div><h5>Start</h5><a href={`${site.appUrl}/signup`}>Protect a project</a><a href={`${site.appUrl}/login`}>Log in</a></div>
   </div>

@@ -60,7 +60,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
     },
     { rootMargin: '-40% 0px -55% 0px' }
   );
-  ['scope', 'formalize', 'approval', 'pricing'].forEach(function (id) {
+  ['scope', 'formalize', 'approval', 'pricing', 'faq'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) linkIO.observe(el);
   });
