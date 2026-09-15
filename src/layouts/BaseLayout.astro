@@ -14,6 +14,8 @@ const {
   description = 'Lock the work. Turn extra requests into clear change orders. Get approval before you do more.',
   solidNav = false,
 } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, site.siteUrl).toString();
+const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -22,6 +24,31 @@ const {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content={description}>
+<link rel="canonical" href={canonicalUrl}>
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f0e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={site.name}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonicalUrl}>
+<meta property="og:image" content={`${site.siteUrl}/brand/scopease-cover.png`}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={`${site.siteUrl}/brand/scopease-cover.png`}>
+{verification && <meta name="google-site-verification" content={verification}>}
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: site.name,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description,
+  url: site.siteUrl,
+  image: `${site.siteUrl}/brand/scopease-cover.png`,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: `${site.siteUrl}/#pricing` },
+})}></script>
 <script is:inline>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
