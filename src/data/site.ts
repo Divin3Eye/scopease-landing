@@ -2,8 +2,8 @@ import { demo } from '../data/demo';
 
 export const site = {
   name: 'Scopease',
-  title: 'Scopease — Protect the Work You Agreed To',
-  description: 'Lock the work. Turn extra requests into clear change orders. Get approval before you do more.',
+  title: 'Freelance Scope Creep Software | Scopease',
+  description: 'Scopease helps freelancers lock project scope, send client approval links, turn extra requests into priced change orders, and invoice only approved work.',
   siteUrl: 'https://www.scopease.xyz',
   appUrl: 'https://app.scopease.xyz',
   proMonthly: demo.pro.monthly,

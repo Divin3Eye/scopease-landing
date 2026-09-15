@@ -10,8 +10,8 @@ export interface Props {
 }
 
 const {
-  title = 'Scopease — Protect the Work You Agreed To',
-  description = 'Lock the work. Turn extra requests into clear change orders. Get approval before you do more.',
+  title = site.title,
+  description = site.description,
   solidNav = false,
 } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, site.siteUrl).toString();
@@ -33,10 +33,12 @@ const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonicalUrl}>
 <meta property="og:image" content={`${site.siteUrl}/brand/scopease-cover.png`}>
+<meta property="og:image:alt" content="Scopease freelance scope creep software showing client approvals, change orders, and approved invoices">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content={title}>
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={`${site.siteUrl}/brand/scopease-cover.png`}>
+<meta name="twitter:image:alt" content="Scopease freelance scope creep software showing client approvals, change orders, and approved invoices">
 {verification && <meta name="google-site-verification" content={verification}>}
 <script type="application/ld+json" set:html={JSON.stringify({
   '@context': 'https://schema.org',
@@ -47,6 +49,7 @@ const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
   description,
   url: site.siteUrl,
   image: `${site.siteUrl}/brand/scopease-cover.png`,
+  keywords: 'freelance scope creep software, freelance change order tool, scope management software, prevent scope creep, freelance invoicing tool, client approval link, project scope locking',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: `${site.siteUrl}/#pricing` },
 })}></script>
 <script is:inline>document.documentElement.classList.add('js');</script>

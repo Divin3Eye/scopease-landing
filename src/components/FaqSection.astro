@@ -1,33 +1,57 @@
 ---
 const faqs = [
   {
-    question: 'What is Scopease?',
+    question: 'What is freelance scope creep software?',
     answer:
-      'Scopease helps freelancers lock the original project scope, send client approval links, turn extra requests into change orders, and invoice only approved work.',
+      'Freelance scope creep software helps you document the original project scope, collect client approval, price extra requests, and keep invoices tied to approved work. Scopease is built around that simple workflow.',
   },
   {
     question: 'How does Scopease prevent scope creep?',
     answer:
-      'It gives every project a clear approved record. When a client asks for extra work, you can quote the cost and timeline before doing it.',
+      'Scopease creates a clear baseline before work starts. When a client asks for something new, you can send a change order with the added price and timeline impact before doing the extra work.',
   },
   {
-    question: 'Does my client need an account?',
+    question: 'What is a client approval link?',
     answer:
-      'Clients can open a private approval link and verify their email when needed, without learning a heavy project management tool.',
+      'A client approval link is a private link where your client can review the scope or change request and approve it. It keeps decisions out of scattered WhatsApp and email threads.',
+  },
+  {
+    question: 'Can clients approve or decline change requests?',
+    answer:
+      'Yes. Scopease lets clients approve or decline extra work with a note, so re-quotes stay professional and both sides understand what changed.',
   },
   {
     question: 'Can Scopease collect payments?',
     answer:
-      'Scopease supports invoices and Razorpay-powered payment flow for supported accounts. It tracks payment status, but it is not escrow.',
+      'Scopease supports invoices and Razorpay-powered payment flow for supported accounts. It tracks payment status, but it is not escrow and does not guarantee payment.',
+  },
+  {
+    question: 'Who should use Scopease?',
+    answer:
+      'Scopease is for solo freelancers and small agencies who want lightweight scope management software without forcing clients into a full project management system.',
   },
 ];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
 ---
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 <section class="ch-faq grain" id="faq" aria-labelledby="faqH">
   <div class="wrap">
     <div class="faq-head rv">
       <p class="eyebrow">10 / FAQ</p>
-      <h2 id="faqH">Questions before you draw the line.</h2>
-      <p class="lede">A quick read for freelancers who want cleaner approvals without adding a complicated client portal.</p>
+      <h2 id="faqH">Freelance scope management questions, answered.</h2>
+      <p class="lede">A quick read for freelancers and small agencies who want cleaner approvals, better change orders, and fewer unpaid extras.</p>
     </div>
     <div class="faq-list rv">
       {faqs.map((faq) => (
