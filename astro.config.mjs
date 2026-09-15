@@ -3,6 +3,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://scopease.xyz',
+  site: 'https://www.scopease.xyz',
   integrations: [sitemap()],
 });
