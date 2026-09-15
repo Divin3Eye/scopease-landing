@@ -1,0 +1,100 @@
+---
+// HeroAtmosphere — "the controlled workflow field" (decorative Layers 1-3 only).
+// Composition rule: detail lives at the edges (top-left / top-right / far sides /
+// lower field); the center ~60% around the headline stays a quiet eye-of-the-storm.
+// All motion is CSS/SMIL; the whole-SVG SMIL pause lives in the script below.
+// Hero copy + product mockup (Layers 4-5) are untouched in Hero.astro.
+---
+<div class="scopeflow" aria-hidden="true">
+  <div class="flow-par">
+    <div class="flow-glow flow-glow-top"></div>
+    <div class="flow-glow flow-glow-a"></div>
+    <div class="flow-glow flow-glow-b"></div>
+    <div class="flow-glow flow-glow-c"></div>
+    <svg class="flow-svg" id="scopeflowSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <linearGradient id="sf-gArcA" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
+          <stop offset="0" stop-color="#4D5650" stop-opacity="0" />
+          <stop offset=".28" stop-color="#4D5650" stop-opacity=".5" />
+          <stop offset=".62" stop-color="#315CFF" stop-opacity=".34" />
+          <stop offset="1" stop-color="#315CFF" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="sf-gArcB" gradientUnits="userSpaceOnUse" x1="980" y1="0" x2="1700" y2="0">
+          <stop offset="0" stop-color="#315CFF" stop-opacity="0" />
+          <stop offset=".55" stop-color="#2447C9" stop-opacity=".4" />
+          <stop offset="1" stop-color="#2447C9" stop-opacity=".12" />
+        </linearGradient>
+        <path id="sf-arcA" d="M-260,240 C240,-60 700,-110 1180,-40 C1360,-16 1500,20 1700,60" />
+        <path id="sf-arcB" d="M1700,470 C1400,450 1240,380 1120,340 C1060,320 1010,310 980,308" />
+        <path id="sf-arcC" d="M-320,120 C-140,-60 180,-120 480,-60" />
+        <path id="sf-w1" d="M-40,540 C220,500 340,440 620,450 C940,462 1060,330 1540,300" />
+        <path id="sf-w2" d="M-100,720 C260,690 420,540 760,560 C1100,580 1240,470 1540,440" />
+        <path id="sf-w3" d="M-100,810 C340,780 600,680 960,700 C1220,714 1360,660 1540,640" />
+        <path id="sf-p1" d="M-80,770 C300,740 520,610 780,620 C1040,630 1200,540 1520,510" />
+        <path id="sf-p2" d="M-80,840 C420,815 760,740 1520,700" />
+        <path id="sf-conn" d="M40,-20 C70,200 50,420 110,640 C140,760 200,820 330,860" />
+      </defs>
+      <g class="arcs-g">
+        <use href="#sf-arcA" class="arc arc-soft" />
+        <use href="#sf-arcA" class="arc arc-a" />
+        <use href="#sf-arcB" class="arc arc-b" />
+        <use href="#sf-arcC" class="arc arc-c" />
+      </g>
+      <g class="wv wv-a"><use href="#sf-w1" class="wv-soft" /><use href="#sf-w1" class="wv-line" /></g>
+      <g class="wv wv-b"><use href="#sf-w2" class="wv-soft" /><use href="#sf-w2" class="wv-line" /></g>
+      <g class="wv wv-c"><use href="#sf-w3" class="wv-line wv-dash" /></g>
+      <g class="flow-paths">
+        <use href="#sf-conn" class="fp fp-conn flow-conn" />
+        <use href="#sf-p1" class="fp fp-a" />
+        <use href="#sf-p2" class="fp fp-b flow-path-b" />
+      </g>
+      <g class="flow-node flow-node-n1">
+        <animateMotion dur="24s" begin="-9s" repeatCount="indefinite" rotate="auto" path="M-260,240 C240,-60 700,-110 1180,-40 C1360,-16 1500,20 1700,60" />
+        <ellipse class="fn-trail" rx="15" ry="2.6" cx="-11" cy="0" />
+        <circle class="fn-halo" r="8" cx="0" cy="0" />
+        <circle class="fn" r="3" cx="0" cy="0" />
+      </g>
+      <g class="flow-node flow-node-n2">
+        <animateMotion dur="31s" begin="-20s" repeatCount="indefinite" rotate="auto" path="M1700,470 C1400,450 1240,380 1120,340 C1060,320 1010,310 980,308" />
+        <ellipse class="fn-trail" rx="15" ry="2.6" cx="-11" cy="0" />
+        <circle class="fn-halo" r="8" cx="0" cy="0" />
+        <circle class="fn" r="3" cx="0" cy="0" />
+      </g>
+      <g class="flow-node flow-node-n3">
+        <animateMotion dur="26s" begin="-13s" repeatCount="indefinite" rotate="auto" path="M-40,540 C220,500 340,440 620,450 C940,462 1060,330 1540,300" />
+        <ellipse class="fn-trail" rx="15" ry="2.6" cx="-11" cy="0" />
+        <circle class="fn-halo" r="8" cx="0" cy="0" />
+        <circle class="fn" r="3" cx="0" cy="0" />
+      </g>
+      <g class="flow-dot-g">
+        <animateMotion dur="18s" repeatCount="indefinite" path="M-80,770 C300,740 520,610 780,620 C1040,630 1200,540 1520,510" />
+        <circle class="fd-halo" r="8" cx="0" cy="0" />
+        <circle class="fd" r="3.2" cx="0" cy="0" />
+      </g>
+    </svg>
+  </div>
+  <div class="frags">
+    <div class="frag frag-a"><span class="ping ping-a"></span>
+      <p class="mono"><i></i>Request #014</p><p><strong>+ Landing page animation</strong></p></div>
+    <div class="frag frag-b"><span class="ping ping-b"></span>
+      <p><span class="ok-dot"></span><strong>Approved</strong></p><p class="mono">2 min ago</p></div>
+    <div class="frag frag-c"><span class="ping ping-c"></span>
+      <p class="mono">Scope locked ✓</p></div>
+  </div>
+</div>
+
+<script>
+  // SMIL (travelling nodes) ignores CSS media queries, so pause it explicitly.
+  const svg = document.getElementById('scopeflowSvg');
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const applyMotion = () => {
+    if (!svg) return;
+    if (mq.matches) {
+      if (svg.pauseAnimations) svg.pauseAnimations();
+    } else if (svg.unpauseAnimations) {
+      svg.unpauseAnimations();
+    }
+  };
+  applyMotion();
+  if (mq.addEventListener) mq.addEventListener('change', applyMotion);
+</script>

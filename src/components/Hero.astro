@@ -1,0 +1,40 @@
+---
+// 00 HERO — markup identical to index.html, only image paths made absolute for /public
+import HeroAtmosphere from './HeroAtmosphere.astro';
+import { site } from '../data/site';
+---
+<section class="hero grain" id="hero" aria-labelledby="heroH">
+  <div class="hero-bp" aria-hidden="true"></div>
+  <HeroAtmosphere />
+  <div class="hero-inner">
+    <div class="hero-copyblock">
+    <h1 id="heroH">Protect the work you agreed to.</h1>
+    <p class="lede">Lock the work. Turn extra requests into clear change orders. Get approval before you do more.</p>
+    <div class="hero-ctas"><a class="btn btn-primary" href={`${site.appUrl}/signup`}>Protect a project <span class="arr">→</span></a>
+      <a class="btn btn-secondary" href="#formalize">See a request become a change order</a></div>
+    <p class="hero-micro">No client account required · Private approval links</p>
+    </div>
+    <div class="hero-stage" id="heroStage">
+      <img class="hero-photo" id="heroPhoto" src="/images/scope-stack.png" alt="Stacked ivory scope documents with blue boundary rule and index tabs" fetchpriority="high" width="1448" height="1086">
+      <div class="scope-doc hero-cover asset-sheet" id="heroDoc">
+        <span class="mono" style="color:var(--ink-3)">Demo project</span>
+        <h3>Northstar Coffee</h3><p class="sub">Website redesign · Base <span class="num">$2,800</span></p>
+        <p style="margin:12px 0 0"><span class="st st-ok"><i></i>✓ Approved · Aug 22</span></p>
+        <div class="doc-total"><span class="mono" style="color:var(--ink-2)">Project total</span><b class="num">$2,800</b></div>
+      </div>
+      <div class="req-slip photo-slip" id="reqSlip" role="button" tabindex="0" aria-label="Client request slip. Drag it into the formalize slot, or press Enter to formalize.">
+        <img src="/images/request-slip.png" alt="" aria-hidden="true" width="1448" height="1086">
+        <span class="slip-caption">“Can you also add a pricing calculator?”</span>
+        <span class="hint" id="slipHint">DRAG ME ↓ · OR PRESS ENTER</span>
+      </div>
+      <div class="form-slot" id="formSlot"><span class="mono" style="color:var(--blue-dark)">Formalize request</span>
+        <p style="margin:6px 0 10px;font-size:13.5px;color:var(--ink-2)">Drop the slip here — or</p>
+        <button class="btn btn-primary" id="formalizeBtn" type="button" style="min-height:44px">Formalize it <span class="arr">→</span></button></div>
+      <span class="env-tag" style="left:0;top:150px">CLIENT: MAYA C.</span>
+      <div class="outside-tab" id="outsideTab">OUTSIDE ORIGINAL SCOPE</div>
+      <div class="hero-shell" id="heroShell"><span class="mono" style="color:var(--blue-dark)">Change 03 · draft shell</span>
+        <p style="margin:6px 0;font-weight:600">Add pricing calculator · <span class="num">+$480 · +3 days</span></p>
+        <a class="btn btn-tertiary" href="#formalize">See it formalized <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</section>

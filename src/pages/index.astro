@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ScopeSection from '../components/ScopeSection.astro';
+import Interlude from '../components/Interlude.astro';
+import BreachSection from '../components/BreachSection.astro';
+import TapeSection from '../components/TapeSection.astro';
+import FormalizeSection from '../components/FormalizeSection.astro';
+import DeckSection from '../components/DeckSection.astro';
+import ApprovalSection from '../components/ApprovalSection.astro';
+import ArchiveSection from '../components/ArchiveSection.astro';
+import InvoiceSection from '../components/InvoiceSection.astro';
+import ProofSection from '../components/ProofSection.astro';
+import FoldersSection from '../components/FoldersSection.astro';
+import ClientAndPosition from '../components/ClientAndPosition.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FinalSection from '../components/FinalSection.astro';
+---
+<BaseLayout>
+  <main id="top">
+    <div class="travel-rail" id="travelRail" aria-hidden="true"></div>
+    <div class="traveler" id="traveler" aria-hidden="true"><b>✓ CHANGE 03</b><span class="num">+$480 · +3 days</span><i id="travelerState">APPROVED — FILING ↓</i></div>
+    <Hero />
+    <ScopeSection />
+    <Interlude />
+    <BreachSection />
+    <TapeSection />
+    <FormalizeSection />
+    <DeckSection />
+    <ApprovalSection />
+    <ArchiveSection />
+    <InvoiceSection />
+    <ProofSection />
+    <FoldersSection />
+    <ClientAndPosition />
+    <PricingSection />
+    <FinalSection />
+  </main>
+</BaseLayout>
+
+<script>
+  import '../scripts/story.js';
+</script>

@@ -1,0 +1,58 @@
+---
+import '../styles/styles.css';
+import '../styles/story.css';
+import { site } from '../data/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  solidNav?: boolean;
+}
+
+const {
+  title = 'Scopease — Protect the Work You Agreed To',
+  description = 'Lock the work. Turn extra requests into clear change orders. Get approval before you do more.',
+  solidNav = false,
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content={description}>
+<script is:inline>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+</head>
+<body>
+<header class:list={['nav', { solid: solidNav }]} id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Scopease home"><span class="brand-tile" aria-hidden="true"><img class="brand-img" src="/images/logo.png" alt="" width="1145" height="767"></span>Scopease</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a>
+    </nav>
+    <div class="nav-cta"><a class="login" href={`${site.appUrl}/login`}>Log in</a><a class="btn btn-primary" href={`${site.appUrl}/signup`}>Protect a project</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">☰</button></div>
+  </div>
+</header>
+<div class="sheet" id="sheet"><a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a><a href={`${site.appUrl}/signup`}><strong>Protect a project →</strong></a></div>
+
+<slot />
+
+<footer>
+  <div class="foot">
+    <div><a class="brand" href="/"><span class="brand-tile" aria-hidden="true"><img class="brand-img" src="/images/logo.png" alt="" width="1145" height="767"></span>Scopease</a>
+      <p style="color:var(--ink-2);font-size:14px;max-width:26em">Scope changes, without the awkward conversation.</p></div>
+    <div><h5>Product</h5><a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a></div>
+    <div><h5>Company</h5><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></div>
+    <div><h5>Start</h5><a href={`${site.appUrl}/signup`}>Protect a project</a><a href={`${site.appUrl}/login`}>Log in</a></div>
+  </div>
+  <div class="base"><span>© 2026 Scopease</span><span class="mono">Draw the line.</span></div>
+</footer>
+</body>
+</html>

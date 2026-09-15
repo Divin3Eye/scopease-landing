@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+// 09 PRICING — copy unchanged, price rendered from single source in config
+---
+<section class="ch-price" id="pricing" aria-labelledby="priH">
+  <div class="wrap center"><p class="eyebrow" style="text-align:center">09 / Pricing</p>
+    <h2 id="priH" class="rv">Two plans. One file each.</h2></div>
+  <div class="wrap"><div class="dossier rv">
+    <div class="half"><h3>Free</h3><p class="amt num">$0</p>
+      <p style="color:var(--ink-2)">One active project. The whole boundary process.</p>
+      <ul><li>Scope approvals</li><li>Change requests</li><li>Basic invoicing</li></ul>
+      <a class="btn btn-secondary" href={`${site.appUrl}/signup`} style="width:100%">Start free</a></div>
+    <div class="div" aria-hidden="true"></div>
+    <div class="half pro"><h3>Pro</h3><p class="amt num" id="proAmt">${site.proMonthly}<span style="font-size:16px;color:var(--ink-2)"> /mo</span></p>
+      <p style="color:var(--ink-2)">Working launch price — single source in config.</p>
+      <ul><li>Unlimited projects</li><li>Unlimited changes</li><li>Invoice flow</li><li>Full approval history</li></ul>
+      <a class="btn btn-primary" href={`${site.appUrl}/signup`} style="width:100%">Go Pro</a></div>
+  </div></div>
+</section>

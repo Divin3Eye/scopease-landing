@@ -1,0 +1,40 @@
+---
+// 06 INVOICE
+---
+<section class="ch-invoice" id="invoice" aria-labelledby="invH">
+  <div class="invoice-field">
+  <div class="conveyor" aria-hidden="true"><p class="mono" style="color:#9AA39B;margin:0">Approved feed · flowing into the invoice ↓</p>
+    <div class="feed-toks"><span>✓ CHANGE 01 · +$180</span><span>✓ CHANGE 02 · +$220</span><span>✓ CHANGE 03 · +$480</span></div></div>
+  <div class="wrap center" style="padding-top:90px">
+    <p class="eyebrow" style="text-align:center">06 / Bill exactly what was approved</p>
+    <h2 id="invH">The invoice should be the end of the story — not a reconstruction of it.</h2>
+    <p class="lede">Original scope plus approved changes. Already organized. Click a row to trace its approval.</p>
+    <div style="position:relative;max-width:1140px;margin:0 auto">
+      <span class="side-tok" id="tok1" style="left:-30px">CHANGE 01 · +$180 ✓</span>
+      <span class="side-tok" id="tok2" style="right:-30px;top:220px">CHANGE 02 · +$220 ✓</span>
+      <span class="side-tok" id="tok3" style="left:-30px;top:330px">CHANGE 03 · +$480 ✓</span>
+      <div class="inv-split">
+      <figure class="ledger-dock rv">
+        <img src="/images/project-ledger.png" alt="Project ledger sheet with approval rows" loading="lazy" decoding="async" width="1448" height="1086">
+        <figcaption class="mono">Project ledger · every approval lives here first</figcaption>
+      </figure>
+      <div class="invoice" id="invoiceDoc" role="img" aria-label="Invoice INV-014 assembling from approved history, total $3,680.">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
+          <div style="text-align:left"><p class="mono" style="color:var(--ink-3);margin:0">Invoice · INV-014 · demo</p>
+            <p style="font-size:26px;font-weight:600;margin:6px 0 0">Northstar Coffee</p>
+            <p style="margin:2px 0 0;color:var(--ink-2);font-size:14px">Website redesign · From Avery Studio</p></div>
+          <span class="st st-ok"><i></i>✓ Ready</span></div>
+        <div style="margin-top:10px;text-align:left" id="invRows">
+          <div class="inv-row" data-change-id="scope" tabindex="0"><span>Original scope <span class="mono" style="color:var(--ink-3)">· approved Aug 22</span></span><span class="st st-ok"><i></i>✓</span><span class="amt num">$2,800</span></div>
+          <div class="inv-row dim" data-change-id="change-01" tabindex="0"><span>Change 01 · Additional copy page</span><span class="st st-ok"><i></i>✓ Approved</span><span class="amt num">$180</span></div>
+          <div class="inv-row dim" data-change-id="change-02" tabindex="0"><span>Change 02 · Newsletter integration</span><span class="st st-ok"><i></i>✓ Approved</span><span class="amt num">$220</span></div>
+          <div class="inv-row dim" data-change-id="change-03" tabindex="0"><span>Change 03 · Pricing calculator</span><span class="st st-ok"><i></i>✓ Approved</span><span class="amt num">$480</span></div>
+        </div>
+        <div class="inv-total"><span>Total</span><span class="num" id="invTotal">$3,200</span></div>
+        <p class="inv-src" id="invSrc">Select a row to trace it back to the approval that created it.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>

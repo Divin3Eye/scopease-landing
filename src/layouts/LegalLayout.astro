@@ -1,0 +1,93 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  updated: string;
+}
+
+const { title, description, updated } = Astro.props;
+---
+<BaseLayout title={title} description={description} solidNav>
+  <main class="legal-page" id="top">
+    <div class="legal-wrap">
+      <p class="eyebrow">Scopease · Legal</p>
+      <h1>{title}</h1>
+      <p class="mono legal-updated">Last updated · {updated}</p>
+      <div class="legal-body">
+        <slot />
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  .legal-page {
+    background: var(--paper);
+    padding: 150px 0 100px;
+  }
+  .legal-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .legal-wrap h1 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .legal-updated {
+    color: var(--ink-3);
+    margin: 16px 0 0;
+  }
+  .legal-body {
+    margin-top: 40px;
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .legal-body h2 {
+    font-size: 1.45rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 44px 0 10px;
+  }
+  .legal-body p {
+    margin: 12px 0;
+    color: var(--ink-2);
+  }
+  .legal-body p strong,
+  .legal-body li strong {
+    color: var(--ink);
+  }
+  .legal-body ul {
+    margin: 12px 0;
+    padding-left: 22px;
+    color: var(--ink-2);
+    display: grid;
+    gap: 8px;
+  }
+  .legal-body a {
+    color: var(--blue-dark);
+  }
+  .legal-body .notice {
+    background: var(--paper-clean);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-card);
+    box-shadow: var(--sh-paper);
+    padding: 20px 22px;
+    margin: 24px 0;
+  }
+  .legal-body .notice p {
+    margin: 6px 0;
+  }
+  @media (max-width: 899px) {
+    .legal-page {
+      padding: 120px 0 72px;
+    }
+  }
+</style>

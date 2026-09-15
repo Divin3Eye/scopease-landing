@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scopease — Protect the Work You Agreed To</title>
+<meta name="description" content="Lock the work. Turn extra requests into clear change orders. Get approval before you do more.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="story.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2317221D'/><rect x='6' y='7' width='20' height='18' rx='5' fill='none' stroke='%23315CFF' stroke-width='2.5'/><path d='M20 4c4 0 5 4 5 7' stroke='%23FF7A32' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>">
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Scopease home"><span class="brand-mark" aria-hidden="true"></span>Scopease</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#scope">Scope</a><a href="#formalize">Process</a><a href="#approval">Approval</a><a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-cta"><a class="login" href="#pricing">Log in</a><a class="btn btn-primary" href="#pricing">Protect a project</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">☰</button></div>
+  </div>
+</header>
+<div class="sheet" id="sheet"><a href="#scope">Scope</a><a href="#formalize">Process</a><a href="#approval">Approval</a><a href="#pricing">Pricing</a><a href="#pricing"><strong>Protect a project →</strong></a></div>
+
+<main id="top">
+<div class="travel-rail" id="travelRail" aria-hidden="true"></div>
+<div class="traveler" id="traveler" aria-hidden="true"><b>✓ CHANGE 03</b><span class="num">+$480 · +3 days</span><i id="travelerState">APPROVED — FILING ↓</i></div>
+<!-- 00 HERO -->
+<section class="hero grain" id="hero" aria-labelledby="heroH">
+  <div class="hero-bp" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copyblock">
+    <h1 id="heroH">Protect the work you agreed to.</h1>
+    <p class="lede">Lock the work. Turn extra requests into clear change orders. Get approval before you do more.</p>
+    <div class="hero-ctas"><a class="btn btn-primary" href="#pricing">Protect a project <span class="arr">→</span></a>
+      <a class="btn btn-secondary" href="#formalize">See a request become a change order</a></div>
+    <p class="hero-micro">No client account required · Private approval links</p>
+    </div>
+    <div class="hero-stage" id="heroStage">
+      <img class="hero-photo" id="heroPhoto" src="images/scope-stack.png" alt="Stacked ivory scope documents with blue boundary rule and index tabs" fetchpriority="high">
+      <div class="scope-doc hero-cover asset-sheet" id="heroDoc">
+        <span class="mono" style="color:var(--ink-3)">Demo project</span>
+        <h3>Northstar Coffee</h3><p class="sub">Website redesign · Base <span class="num">$2,800</span></p>
+        <p style="margin:12px 0 0"><span class="st st-ok"><i></i>✓ Approved · Aug 22</span></p>
+        <div class="doc-total"><span class="mono" style="color:var(--ink-2)">Project total</span><b class="num">$2,800</b></div>
+      </div>
+      <div class="req-slip photo-slip" id="reqSlip" role="button" tabindex="0" aria-label="Client request slip. Drag it into the formalize slot, or press Enter to formalize.">
+        <img src="images/request-slip.png" alt="" aria-hidden="true">
+        <span class="slip-caption">“Can you also add a pricing calculator?”</span>
+        <span class="hint" id="slipHint">DRAG ME ↓ · OR PRESS ENTER</span>
+      </div>
+      <div class="form-slot" id="formSlot"><span class="mono" style="color:var(--blue-dark)">Formalize request</span>
+        <p style="margin:6px 0 10px;font-size:13.5px;color:var(--ink-2)">Drop the slip here — or</p>
+        <button class="btn btn-primary" id="formalizeBtn" type="button" style="min-height:44px">Formalize it <span class="arr">→</span></button></div>
+      <span class="env-tag" style="left:0;top:150px">CLIENT: MAYA C.</span>
+      <div class="outside-tab" id="outsideTab">OUTSIDE ORIGINAL SCOPE</div>
+      <div class="hero-shell" id="heroShell"><span class="mono" style="color:var(--blue-dark)">Change 03 · draft shell</span>
+        <p style="margin:6px 0;font-weight:600">Add pricing calculator · <span class="num">+$480 · +3 days</span></p>
+        <a class="btn btn-tertiary" href="#formalize">See it formalized <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 SCOPE -->
+<section class="ch-scope grain" id="scope" aria-labelledby="scopeH">
+  <div class="bp" aria-hidden="true"></div>
+  <div class="wrap center">
+    <p class="eyebrow" style="text-align:center">01 / The scope exists</p>
+    <h2 id="scopeH">Start with what was agreed.</h2>
+    <p class="lede">One document. One price. One approval. Everything after is measured against it.</p>
+    <div class="scope-stage" id="scopeStage">
+      <img class="scope-photo" src="images/scope-stack.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="scope-doc scope-main" id="scopeDoc">
+        <span class="mono" style="color:var(--ink-3)">Scope document · Northstar Coffee</span>
+        <h3>Website redesign</h3>
+        <ul><li class="checkline"><span class="ck">✓</span>5-page marketing website</li>
+          <li class="checkline"><span class="ck">✓</span>CMS setup</li><li class="checkline"><span class="ck">✓</span>Contact form</li>
+          <li class="checkline"><span class="ck">✓</span>2 revision rounds</li></ul>
+        <div class="doc-total"><span class="mono" style="color:var(--ink-2)">Base price</span><b class="num">$2,800</b></div>
+        <div class="link-chip" id="scopeLink">⧉ scopease.com/a/northstar-8x2 <span style="opacity:.55">· private link · no account needed</span></div>
+        <div class="locked-band" id="lockedBand"><span class="st st-lock"><i></i>Original scope locked</span><span class="mono">Aug 22, 2026 · 10:41 AM</span></div>
+        <svg class="boundary" viewBox="0 0 640 620" preserveAspectRatio="none" aria-hidden="true">
+          <rect id="scopeBoundary" x="8" y="8" width="624" height="604" rx="34" fill="none" stroke="#315CFF" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="client-layer" id="clientLayer"><span class="mono" style="color:var(--ink-3)">Client view · private link</span>
+        <p style="font-size:20px;font-weight:600;margin:8px 0">Approve this scope?</p>
+        <p style="font-size:14px;color:var(--ink-2);margin:0">5-page site · CMS · contact form · 2 revisions — <b class="num">$2,800</b></p></div>
+      <img class="seal seal-photo" id="scopeSeal" src="images/approval-seal.png" alt="Green approval seal" loading="lazy" decoding="async">
+      <span class="orbit" style="left:-150px;top:120px">2 revisions included</span>
+      <span class="orbit" style="right:-140px;top:200px">$2,800 base price</span>
+      <span class="orbit" style="left:-130px;top:330px">Approved Aug 22</span>
+      <span class="orbit" style="right:-120px;top:400px">Client: Maya C.</span>
+    </div>
+  </div>
+</section>
+
+<!-- interlude -->
+<section class="interlude" aria-label="Interlude">
+  <p class="rv">Clients change their minds. That part is normal.</p>
+  <p class="rv" style="margin-top:10px">The problem is doing the extra work <span class="o">before anyone agrees what it costs.</span></p>
+</section>
+
+<!-- 02 BREACH -->
+<section class="ch-breach grain" id="breach" aria-labelledby="breachH">
+  <svg class="contours" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#C85A1D" stroke-width="1.5">
+      <ellipse cx="600" cy="360" rx="420" ry="240"/><ellipse cx="600" cy="360" rx="330" ry="185"/><ellipse cx="600" cy="360" rx="240" ry="130"/>
+    </g></svg>
+  <div class="env-giant" aria-hidden="true">CAN YOU ALSO…</div>
+  <div class="breach-grid">
+    <p class="eyebrow" style="text-align:center">02 / When the project changes</p>
+    <h2 id="breachH">New requests are normal.<br>Invisible new work is expensive.</h2>
+    <div class="breach-canvas" id="breachCanvas">
+      <div class="scope-doc breach-doc">
+        <span class="st st-lock"><i></i>Locked scope</span>
+        <h3 style="font-size:24px;margin:8px 0 2px">Northstar Coffee</h3>
+        <p class="mono" style="color:var(--ink-3);margin:0">Unchanged throughout</p>
+        <svg class="boundary" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true">
+          <rect id="breachBoundary" x="8" y="8" width="484" height="284" rx="30" fill="none" stroke="#315CFF" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="req-slip photo-slip breach-slip" id="breachSlip" aria-hidden="true">
+        <img src="images/request-slip.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <span class="slip-caption">“Can you also add a pricing calculator?”</span></div>
+      <div class="cons-tabs" id="consTabs" aria-hidden="true"><span>+ COST</span><span class="plum">+ TIME</span><span>+ WORK</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- tape -->
+<section class="tape-sec" id="tape" aria-label="Request routing tape">
+  <div style="height:10px"></div>
+  <div class="tape-stick">
+    <div class="tape-gate" aria-hidden="true"><b>SCOPEASE</b></div>
+    <div class="scroller" id="tapeScroller"><div class="tape-track" id="tapeTrack">
+      <div class="tape-group">
+        <span class="tape-item">“one more page”</span><span class="tape-item">“add login”</span>
+        <span class="tape-token">✓ CHANGE 01 · +$180 · +1 DAY</span>
+        <span class="tape-item">“another revision”</span><span class="tape-item">“connect Mailchimp”</span>
+        <span class="tape-token">✓ CHANGE 02 · +$220 · +1 DAY</span>
+        <span class="tape-item">“can we add booking?”</span><span class="tape-item">“member area?”</span>
+        <span class="tape-token">✓ CHANGE 03 · +$480 · +3 DAYS</span>
+        <span class="tape-item">“mobile version?”</span><span class="tape-item">“one more page”</span>
+      </div>
+      <div class="tape-group" aria-hidden="true">
+        <span class="tape-item">“one more page”</span><span class="tape-item">“add login”</span>
+        <span class="tape-token">✓ CHANGE 01 · +$180 · +1 DAY</span>
+        <span class="tape-item">“another revision”</span><span class="tape-item">“connect Mailchimp”</span>
+        <span class="tape-token">✓ CHANGE 02 · +$220 · +1 DAY</span>
+        <span class="tape-item">“can we add booking?”</span><span class="tape-item">“member area?”</span>
+        <span class="tape-token">✓ CHANGE 03 · +$480 · +3 DAYS</span>
+        <span class="tape-item">“mobile version?”</span><span class="tape-item">“one more page”</span>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 03 FORMALIZE -->
+<section class="ch-form grain" id="formalize" aria-labelledby="formH">
+  <div class="routeline" aria-hidden="true"></div>
+  <div class="wrap center">
+    <p class="eyebrow" style="text-align:center">03 / Formalize the extra work</p>
+    <h2 id="formH">Ambiguity in.<br>Commercial clarity out.</h2>
+    <div class="form-stage" id="formStage">
+      <div class="change-order" id="changeOrder">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="color:var(--blue-dark)">Change 03</span><span class="st st-pend" id="coStatus"><i></i>Ready to send</span></div>
+        <h4 id="coTitle">Add pricing calculator</h4>
+        <p class="desc" id="coDesc">Interactive pricing calculator with plan comparison.</p>
+        <div class="tiles"><div class="tile tile-cost" id="coCost"><b class="num">+$480</b><span>Added cost</span></div>
+          <div class="tile tile-time" id="coTime"><b class="num">+3 days</b><span>Delivery impact</span></div></div>
+        <button class="btn btn-primary" id="coSend" type="button" style="width:100%;margin-top:18px">Send approval link</button>
+      </div>
+      <div class="form-steps" id="formSteps">
+        <article class="fstep on" data-fstep="0"><p class="mono">01 · The ask</p><p><strong>“Can you also add a pricing calculator?”</strong><br><span>Raw words, caught before they dissolve into chat.</span></p></article>
+        <article class="fstep" data-fstep="1"><p class="mono">02 · The cost</p><p><strong class="num">+$480</strong><br><span>Stated before work starts — never discovered at invoice time.</span></p></article>
+        <article class="fstep" data-fstep="2"><p class="mono">03 · The timeline</p><p><strong class="num">+3 working days</strong><br><span>The delivery date moves with the price. One decision, one link.</span></p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- deck -->
+<section class="deck-sec" aria-labelledby="deckH">
+  <div class="wrap center"><p class="eyebrow" style="text-align:center">The deck</p>
+    <h3 id="deckH" class="rv">Every ask becomes a sheet in the file.</h3>
+    <img class="deck-anchor rv" src="images/change-order.png" alt="Physical change order sheet on cobalt backing with cost and time tiles" loading="lazy" decoding="async"></div>
+  <div class="car" id="deck" role="region" aria-roledescription="carousel" aria-label="Change order deck" tabindex="0" style="grid-auto-columns:min(84vw,470px)">
+    <div class="sl" role="group" aria-roledescription="slide" aria-label="1 of 4"><div class="change-order deck-card" style="margin:0">
+      <div style="display:flex;justify-content:space-between"><span class="mono" style="color:var(--blue-dark)">Change 01</span><span class="st st-ok"><i></i>✓ Approved</span></div>
+      <h4>Additional copy page</h4><div class="tiles"><div class="tile tile-cost"><b class="num">+$180</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+1 day</b><span>Delivery</span></div></div></div></div>
+    <div class="sl" role="group" aria-roledescription="slide" aria-label="2 of 4"><div class="change-order deck-card" style="margin:0">
+      <div style="display:flex;justify-content:space-between"><span class="mono" style="color:var(--blue-dark)">Change 02</span><span class="st st-ok"><i></i>✓ Approved</span></div>
+      <h4>Newsletter integration</h4><div class="tiles"><div class="tile tile-cost"><b class="num">+$220</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+1 day</b><span>Delivery</span></div></div></div></div>
+    <div class="sl" role="group" aria-roledescription="slide" aria-label="3 of 4"><div class="change-order deck-card" style="margin:0;border-color:var(--orange)">
+      <div style="display:flex;justify-content:space-between"><span class="mono" style="color:var(--blue-dark)">Change 03</span><span class="st st-pend"><i></i>Awaiting</span></div>
+      <h4>Pricing calculator</h4><div class="tiles"><div class="tile tile-cost"><b class="num">+$480</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+3 days</b><span>Delivery</span></div></div></div></div>
+    <div class="sl" role="group" aria-roledescription="slide" aria-label="4 of 4"><div class="change-order deck-card" style="margin:0">
+      <div style="display:flex;justify-content:space-between"><span class="mono" style="color:var(--blue-dark)">Change 04</span><span class="st st-draft"><i></i>Draft</span></div>
+      <h4>Third revision round</h4><div class="tiles"><div class="tile tile-cost"><b class="num">+$120</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+1 day</b><span>Delivery</span></div></div></div></div>
+  </div>
+  <div class="wrap center"><p class="mono" style="color:var(--ink-3);font-size:11px">DRAG · SWIPE · ARROW KEYS</p></div>
+</section>
+
+<!-- 04 APPROVAL -->
+<section class="ch-approve grain" id="approval" aria-labelledby="apprH">
+  <div class="wrap center">
+    <p class="eyebrow" style="text-align:center">04 / Make the decision easy</p>
+    <h2 id="apprH">Give clients a simple yes or no.</h2>
+    <p class="lede">Price and timeline are visible together. One decision. No portal to learn.</p>
+    <div class="approve-card" id="approveCard" aria-live="polite">
+      <img class="big-seal seal-photo" id="bigSeal" src="images/approval-seal.png" alt="Green approval seal" loading="lazy" decoding="async">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <span class="brand" style="font-size:15px"><span class="brand-mark"></span>Scopease</span>
+        <span class="mono" style="color:var(--ink-3);font-size:10px">Private link · no account required</span></div>
+      <p class="mono" style="color:var(--blue-dark);margin:22px 0 0">Change 03</p>
+      <h3>Add pricing calculator</h3>
+      <div class="appr-panels"><div class="cell"><span>Added cost</span><br><b class="num">+$480</b></div>
+        <div class="cell"><span>Added timeline</span><br><b class="num">+3 working days</b></div></div>
+      <button class="btn btn-primary appr-btn" id="apprBtn" type="button">Approve change</button>
+      <button class="btn btn-tertiary" type="button" style="width:100%;margin-top:8px">Decline / leave a note</button>
+      <p class="appr-stamp" id="apprStamp">✓ APPROVED · <span id="apprTime"></span> · RECORDED</p>
+      <div class="receipt" id="receipt">✓ CHANGE 03 · +$480 · APPROVED<br><span style="color:var(--ink-2)">filing into archive ↓</span></div>
+    </div>
+    <p class="mono rv" style="color:var(--ink-2);margin-top:88px">Professional doesn’t have to mean complicated. · Try the live button above ↓</p>
+  </div>
+</section>
+
+<!-- 05 ARCHIVE -->
+<section class="ch-archive" id="archive" aria-labelledby="archH">
+  <div class="wrap center">
+    <p class="eyebrow" style="text-align:center">05 / Preserve every decision · demo history</p>
+    <h2 id="archH">Never ask “what did we agree?” again.</h2>
+    <p class="lede">The project keeps a commercial memory of every approved change.</p>
+    <div class="filters" role="group" aria-label="Filter history" id="archFilters">
+      <button class="on" data-f="all" type="button">All</button><button data-f="approved" type="button">Approved</button>
+      <button data-f="pending" type="button">Pending</button><button data-f="declined" type="button">Declined</button>
+    </div>
+    <div class="arch-split">
+    <div class="arch-rail" id="archRail">
+      <div class="drawer-rails" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="arch-ev" data-change-id="scope" data-state="approved" tabindex="0"><p class="d">AUG 22 · 10:41 AM</p><div class="ev-top"><p class="t">Original scope approved</p><span class="st st-lock"><i></i>Baseline</span></div><p class="a num">$2,800 · locked</p></div>
+      <div class="arch-ev dec" data-change-id="change-00" data-state="declined" tabindex="0"><p class="d">AUG 27 · 3:02 PM</p><div class="ev-top"><p class="t">Weekend rush request — declined by client</p><span class="st st-dec"><i></i>Declined</span></div><p class="a num">$0 · not billed</p></div>
+      <div class="arch-ev" data-change-id="change-01" data-state="approved" tabindex="0"><p class="d">AUG 29 · 2:15 PM</p><div class="ev-top"><p class="t">Change 01 approved — copy page</p><span class="st st-ok"><i></i>✓ Approved</span></div><p class="a num">+$180</p></div>
+      <div class="arch-ev" data-change-id="change-02" data-state="approved" tabindex="0"><p class="d">SEP 01 · 11:02 AM</p><div class="ev-top"><p class="t">Change 02 approved — newsletter</p><span class="st st-ok"><i></i>✓ Approved</span></div><p class="a num">+$220</p></div>
+      <div class="arch-ev" data-change-id="change-03" data-state="approved" tabindex="0"><p class="d">SEP 02 · 4:47 PM</p><div class="ev-top"><p class="t">Change 03 approved — pricing calculator</p><span class="st st-ok"><i></i>✓ Approved</span></div><p class="a num">+$480</p></div>
+      <div class="arch-ev pend" data-change-id="change-04" data-state="pending" tabindex="0"><p class="d">SEP 05 · 9:20 AM</p><div class="ev-top"><p class="t">Change 04 requested — third revision round</p><span class="st st-pend"><i></i>Pending</span></div><p class="a num">+$120 · awaiting decision</p></div>
+    </div>
+    <p class="arch-note">CURRENT APPROVED VALUE · <span class="num" style="font-size:20px;color:#EDE9E0">$3,680</span></p>
+  </div>
+</section>
+
+<!-- 06 INVOICE -->
+<section class="ch-invoice" id="invoice" aria-labelledby="invH">
+  <div class="invoice-field">
+  <div class="conveyor" aria-hidden="true"><p class="mono" style="color:#9AA39B;margin:0">Approved feed · flowing into the invoice ↓</p>
+    <div class="feed-toks"><span>✓ CHANGE 01 · +$180</span><span>✓ CHANGE 02 · +$220</span><span>✓ CHANGE 03 · +$480</span></div></div>
+  <div class="wrap center" style="padding-top:90px">
+    <p class="eyebrow" style="text-align:center">06 / Bill exactly what was approved</p>
+    <h2 id="invH">The invoice should be the end of the story — not a reconstruction of it.</h2>
+    <p class="lede">Original scope plus approved changes. Already organized. Click a row to trace its approval.</p>
+    <div style="position:relative;max-width:1140px;margin:0 auto">
+      <span class="side-tok" id="tok1" style="left:-30px">CHANGE 01 · +$180 ✓</span>
+      <span class="side-tok" id="tok2" style="right:-30px;top:220px">CHANGE 02 · +$220 ✓</span>
+      <span class="side-tok" id="tok3" style="left:-30px;top:330px">CHANGE 03 · +$480 ✓</span>
+      <div class="inv-split">
+      <figure class="ledger-dock rv">
+        <img src="images/project-ledger.png" alt="Project ledger sheet with approval rows" loading="lazy" decoding="async">
+        <figcaption class="mono">Project ledger · every approval lives here first</figcaption>
+      </figure>
+      <div class="invoice" id="invoiceDoc" role="img" aria-label="Invoice INV-014 assembling from approved history, total $3,680.">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
+          <div style="text-align:left"><p class="mono" style="color:var(--ink-3);margin:0">Invoice · INV-014 · demo</p>
+            <p style="font-size:26px;font-weight:600;margin:6px 0 0">Northstar Coffee</p>
+            <p style="margin:2px 0 0;color:var(--ink-2);font-size:14px">Website redesign · From Avery Studio</p></div>
+          <span class="st st-ok"><i></i>✓ Ready</span></div>
+        <div style="margin-top:10px;text-align:left" id="invRows">
+          <div class="inv-row" data-change-id="scope" tabindex="0"><span>Original scope <span class="mono" style="color:var(--ink-3)">· approved Aug 22</span></span><span class="st st-ok"><i></i>✓</span><span class="amt num">$2,800</span></div>
+          <div class="inv-row dim" data-change-id="change-01" tabindex="0"><span>Change 01 · Additional copy page</span><span class="st st-ok"><i></i>✓ Approved</span><span class="amt num">$180</span></div>
+          <div class="inv-row dim" data-change-id="change-02" tabindex="0"><span>Change 02 · Newsletter integration</span><span class="st st-ok"><i></i>✓ Approved</span><span class="amt num">$220</span></div>
+          <div class="inv-row dim" data-change-id="change-03" tabindex="0"><span>Change 03 · Pricing calculator</span><span class="st st-ok"><i></i>✓ Approved</span><span class="amt num">$480</span></div>
+        </div>
+        <div class="inv-total"><span>Total</span><span class="num" id="invTotal">$3,200</span></div>
+        <p class="inv-src" id="invSrc">Select a row to trace it back to the approval that created it.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- 07 PROOF -->
+<section class="proof-strip" aria-labelledby="proofH">
+  <div class="wrap"><p class="eyebrow">07 / Proof &amp; reality</p>
+    <h3 id="proofH" class="rv">No borrowed badges. Just product truth.</h3>
+    <div class="truths rv">
+      <div><b>No client account required</b><p>Approval happens over a private link.</p><span class="stampline">✓ PRODUCT TRUTH</span></div>
+      <div><b>Timestamped history</b><p>Every decision recorded with date and time.</p><span class="stampline">✓ PROCESS TRUTH</span></div>
+      <div><b>Frozen baseline</b><p>The original scope never quietly moves.</p><span class="stampline">✓ RECORD TRUTH</span></div>
+      <div><b>Approved = billable</b><p>Nothing else reaches the invoice.</p><span class="stampline">✓ BILLING TRUTH</span></div>
+    </div>
+    <p class="mono rv" style="color:var(--ink-3);margin-top:26px">No fake logos · no invented metrics · customer proof appears here only when real</p>
+  </div>
+</section>
+
+<!-- 08 FOLDERS -->
+<section class="ch-folders" id="folders" aria-labelledby="foldH">
+  <div class="wrap center">
+    <p class="eyebrow" style="text-align:center">08 / Different work, same boundary · demo examples</p>
+    <h2 id="foldH">Different work. Same boundary.</h2>
+    <img class="folder-strip rv" src="images/folder-set.png" alt="Five project folders with profession tabs" loading="lazy" decoding="async">
+    <div class="folder-tabs" role="tablist" aria-label="Professions" id="folderTabs">
+      <button class="folder-tab on" role="tab" aria-selected="true" data-folder="dev" style="--ftab:var(--blue)" type="button">Developer</button>
+      <button class="folder-tab" role="tab" aria-selected="false" data-folder="des" style="--ftab:var(--orange)" type="button">Designer</button>
+      <button class="folder-tab" role="tab" aria-selected="false" data-folder="wri" style="--ftab:var(--green)" type="button">Writer</button>
+      <button class="folder-tab" role="tab" aria-selected="false" data-folder="mar" style="--ftab:var(--plum)" type="button">Marketer</button>
+      <button class="folder-tab" role="tab" aria-selected="false" data-folder="con" style="--ftab:var(--ink)" type="button">Consultant</button>
+    </div>
+    <div class="folder-sheet" id="folderSheet" role="tabpanel" aria-live="polite">
+      <span class="mono" style="color:var(--ink-3)">DEMO EXAMPLE · <span id="fProf">Developer</span></span>
+      <p style="font-size:20px;font-weight:600;margin:8px 0 2px">Original: <span id="fOrig">Marketing site</span></p>
+      <p style="font-size:16px;margin:4px 0">Request: <span id="fReq">“Can users sign in too?”</span></p>
+      <div class="tiles"><div class="tile tile-cost"><b class="num" id="fCost">+$900</b><span>Added cost</span></div>
+        <div class="tile tile-time"><b class="num" id="fTime">+5 days</b><span>Delivery impact</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- client rail -->
+<section class="client-sec" aria-labelledby="cliH">
+  <div class="wrap"><p class="eyebrow">The client side</p>
+    <h2 id="cliH" class="rv">The client side is deliberately boring.</h2>
+    <div class="crail rv">
+      <div><p class="n">01<em>.</em></p><p><strong>Open</strong> — private link.</p><div class="frag">scopease.com/a/… · opens instantly, no password</div></div>
+      <div class="bar" aria-hidden="true"></div>
+      <div><p class="n">02<em>.</em></p><p><strong>Review</strong> — scope + cost + time.</p><div class="frag">Change 03 · +$480 · +3 days · what’s included</div></div>
+      <div class="bar" aria-hidden="true"></div>
+      <div><p class="n">03<em>.</em></p><p><strong>Decide</strong> — approve or decline.</p><div class="frag">✓ Approved · timestamped · you’re notified</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- positioning -->
+<section class="ch-pos" aria-labelledby="posH">
+  <div class="wrap"><p class="eyebrow" style="text-align:center">Position</p>
+    <h2 id="posH" class="rv">We don’t manage the work.<br>We protect what the work means commercially.</h2>
+    <div class="pm-wall rv" aria-hidden="true"><span>tasks</span><span>sprints</span><span>Gantt</span><span>chat</span><span>time tracking</span><span>CRM</span><span>backlog</span></div>
+    <div class="scope-file rv"><p class="mono" style="color:var(--blue-dark)">Inside the Scopease file</p>
+      <ul><li class="checkline"><span class="ck">✓</span>scope</li><li class="checkline"><span class="ck">✓</span>changes</li>
+      <li class="checkline"><span class="ck">✓</span>approvals</li><li class="checkline"><span class="ck">✓</span>invoice</li></ul></div>
+  </div>
+</section>
+
+<!-- 09 PRICING -->
+<section class="ch-price" id="pricing" aria-labelledby="priH">
+  <div class="wrap center"><p class="eyebrow" style="text-align:center">09 / Pricing</p>
+    <h2 id="priH" class="rv">Two plans. One file each.</h2></div>
+  <div class="wrap"><div class="dossier rv">
+    <div class="half"><h3>Free</h3><p class="amt num">$0</p>
+      <p style="color:var(--ink-2)">One active project. The whole boundary process.</p>
+      <ul><li>Scope approvals</li><li>Change requests</li><li>Basic invoicing</li></ul>
+      <a class="btn btn-secondary" href="#top" style="width:100%">Start free</a></div>
+    <div class="div" aria-hidden="true"></div>
+    <div class="half pro"><h3>Pro</h3><p class="amt num" id="proAmt">$12<span style="font-size:16px;color:var(--ink-2)"> /mo</span></p>
+      <p style="color:var(--ink-2)">Working launch price — single source in config.</p>
+      <ul><li>Unlimited projects</li><li>Unlimited changes</li><li>Invoice flow</li><li>Full approval history</li></ul>
+      <a class="btn btn-primary" href="#top" style="width:100%">Go Pro</a></div>
+  </div></div>
+</section>
+
+<!-- 10 FINAL -->
+<section class="ch-final photo-final grain" id="final" aria-labelledby="finH">
+  <img class="final-bg" src="images/archive-drawer.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="final-scrim" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <p class="eyebrow" style="text-align:center;color:#9AA39B">10 / Your next project deserves a boundary</p>
+    <h2 id="finH" class="rv">File it before<br>it slips away.</h2>
+    <p class="lede rv">Give every project a baseline, every extra request a decision, and every invoice a paper trail.</p>
+    <div class="final-combo rv">
+      <div class="f-folder static-next"><small>EMPTY FOLDER</small>Your next project</div>
+      <div class="final-slip photo-slip" id="finalSlip"><img src="images/request-slip.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="slip-caption">“Can you also…”</span><span class="mono" style="font-size:10px;color:#fff;opacity:.85">SURE — LET’S SCOPE IT.</span></div>
+    </div>
+    <div class="hero-ctas rv" style="justify-content:center"><a class="btn btn-primary" href="#pricing">Protect your next scope</a>
+      <a class="btn btn-secondary" href="#pricing" style="background:transparent;color:#EDE9E0;border-color:rgba(255,255,255,.25)">See pricing</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div><a class="brand" href="#top"><span class="brand-mark"></span>Scopease</a>
+      <p style="color:var(--ink-2);font-size:14px;max-width:26em">Scope changes, without the awkward conversation.</p></div>
+    <div><h5>Product</h5><a href="#scope">Scope</a><a href="#formalize">Process</a><a href="#approval">Approval</a><a href="#pricing">Pricing</a></div>
+    <div><h5>Company</h5><a href="#top">Contact</a><a href="#top">Terms</a><a href="#top">Privacy</a></div>
+    <div><h5>Start</h5><a href="#pricing">Protect a project</a><a href="#pricing">Log in</a></div>
+  </div>
+  <div class="base"><span>© 2026 Scopease</span><span class="mono">Draw the line.</span></div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
