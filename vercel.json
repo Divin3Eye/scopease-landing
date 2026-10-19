@@ -27,7 +27,7 @@
       "permanent": true
     },
     {
-      "source": "/:path((?!a/)[^/.]+(?:/[^/.]+)*)",
+      "source": "/:path((?!a/|api/)[^/.]+(?:/[^/.]+)*)",
       "destination": "/:path/",
       "statusCode": 301
     }

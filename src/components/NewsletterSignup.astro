@@ -1,5 +1,5 @@
 ---
-import { BEEHIIV_FORM_ID, NEWSLETTER_NAME, isSet } from '../config/site';
+import { NEWSLETTER_NAME } from '../config/site';
 
 interface Props {
   headingLevel: 2 | 3;
@@ -8,25 +8,65 @@ interface Props {
 const { headingLevel = 2 } = Astro.props;
 const Heading = headingLevel === 3 ? 'h3' : 'h2';
 ---
-{isSet(BEEHIIV_FORM_ID) && (
-  <section class="newsletter-block" aria-labelledby="nlH">
-    <div class="wrap inner-narrow">
-      <Heading id="nlH">{NEWSLETTER_NAME}</Heading>
-      <p class="lede">Every other week: one scope problem and one script you can paste into a client email. Written by Sumit, who builds Scopease. Short, practical, unsubscribe anytime.</p>
-      <div class="newsletter-frame">
-        {/* If beehiiv's current embed snippet differs from this iframe pattern, replace the iframe with the snippet Sumit copies from beehiiv; keep the wrapper and the isSet guard. */}
-        <iframe
-          src={`https://embeds.beehiiv.com/${BEEHIIV_FORM_ID}`}
-          title={`${NEWSLETTER_NAME} signup`}
-          width="100%"
-          height="320"
-          loading="lazy"
-          frameborder="0"
-          scrolling="no"
-          style="border:0;background:transparent;"
-        ></iframe>
-      </div>
-      <p class="newsletter-fine">No spam. One click to unsubscribe.</p>
-    </div>
-  </section>
-)}
+<section class="newsletter-block" aria-labelledby="nlH">
+  <div class="wrap inner-narrow">
+    <Heading id="nlH">{NEWSLETTER_NAME}</Heading>
+    <p class="lede">Real scope-creep stories from freelancers, every other Tuesday. No spam.</p>
+    <form class="newsletter-form" data-nl-form method="post" action="/api/subscribe">
+      <p class="newsletter-hp" aria-hidden="true">
+        <label>
+          Website
+          <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </p>
+      <label class="newsletter-email-label">
+        <span class="newsletter-email-text">Email</span>
+        <input class="field" name="email" type="email" required autocomplete="email" placeholder="you@studio.com" />
+      </label>
+      <button class="btn btn-primary" type="submit">Subscribe</button>
+    </form>
+    <p class="newsletter-msg" data-nl-msg hidden></p>
+  </div>
+</section>
+
+<script>
+  const SUCCESS = "You're in. First issue lands Tuesday.";
+  const FAIL = "Something broke, try again or email support@scopease.xyz.";
+
+  document.querySelectorAll<HTMLFormElement>("[data-nl-form]").forEach((form) => {
+    const msg = form.parentElement?.querySelector<HTMLElement>("[data-nl-msg]");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (button) button.disabled = true;
+      if (msg) {
+        msg.hidden = true;
+        msg.textContent = "";
+      }
+      const data = new FormData(form);
+      try {
+        const res = await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            email: String(data.get("email") ?? "").trim(),
+            website: String(data.get("website") ?? ""),
+          }),
+        });
+        const payload = (await res.json().catch(() => ({}))) as { ok?: boolean };
+        if (!res.ok || payload.ok !== true) throw new Error("subscribe failed");
+        form.hidden = true;
+        if (msg) {
+          msg.hidden = false;
+          msg.textContent = SUCCESS;
+        }
+      } catch {
+        if (msg) {
+          msg.hidden = false;
+          msg.textContent = FAIL;
+        }
+        if (button) button.disabled = false;
+      }
+    });
+  });
+</script>
