@@ -195,6 +195,7 @@ html.rm .rv{opacity:1;transform:none}
   .sheet a{display:flex;min-height:48px;align-items:center;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
 }
 .price-note{color:var(--ink-2);font-size:13px;line-height:1.45;margin:6px 0 0}
+.price-pay-note{color:var(--ink-2);font-size:13px;line-height:1.5;text-align:center;margin:18px auto 0;max-width:40em}
 .section-more{margin:18px 0 0}
 .section-more a{color:var(--blue-dark);font-weight:600;text-decoration:none}
 .section-more a:hover{text-decoration:underline}

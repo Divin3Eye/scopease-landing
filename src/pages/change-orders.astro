@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'Does my client need a Scopease account to approve a change order?',
-    a: 'No client account required. They open a private link, see the change with its cost and timeline, and approve or decline.',
+    a: "Only your client's email can approve. They sign in with the email you set on the approval link, see the change with its cost and timeline, and approve or decline.",
   },
   {
     q: 'What happens if the client declines?',
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'How many change orders can I send?',
-    a: 'Pro includes unlimited change orders across unlimited projects. Free covers 1 active project, and archiving a project doesn\'t free the slot.',
+    a: 'Pro includes unlimited change orders across unlimited projects. Free covers 1 project, and archiving a project doesn\'t free the slot.',
   },
 ];
 
@@ -111,7 +111,7 @@ const jsonLd = {
         <ol class="inner-steps">
           <li>Lock the original scope: deliverables, price, revision allowance. Your client approves it through a private link.</li>
           <li>A new request comes in. Create a change order with the ask, the cost and the timeline.</li>
-          <li>Send the approval link. It's an app.scopease.xyz link your client opens in the browser. No client account required.</li>
+          <li>Send the approval link. It's an app.scopease.xyz link. Only your client's email can approve. They sign in with the email you set on the approval link.</li>
           <li>They approve or decline. Approved changes add to the project's approved value. Declined ones are recorded and not billed.</li>
           <li>Invoice what was approved. Every invoice line traces back to the approval that created it.</li>
         </ol>
@@ -152,7 +152,7 @@ const jsonLd = {
     <section class="inner-block">
       <div class="wrap inner-narrow">
         <h2>What a change order doesn't do</h2>
-        <p>Scopease records what your client approved and when. It isn't a legal contract review, and it isn't escrow. It tracks invoice and payment status, and supported accounts can use a Razorpay-powered payment flow, but it doesn't guarantee payment. It also doesn't manage tasks or sprints. It handles the commercial side: scope, changes, approvals, invoice.</p>
+        <p>Scopease records what your client approved and when. It isn't a legal contract review, and it isn't escrow. It builds the invoice from approved work. You collect payment your usual way. Razorpay is only used for your own Pro subscription. It also doesn't manage tasks or sprints. It handles the commercial side: scope, changes, approvals, invoice.</p>
       </div>
     </section>
 

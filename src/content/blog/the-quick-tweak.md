@@ -28,7 +28,7 @@ A few come back with "I thought that was included." This is where the written li
 One rule holds all of this together: don't start until the yes is in writing. Even a one-word reply. "Let's just start and sort it out later" usually means it never gets sorted.
 So: lock the scope, price the extra, get the yes, then build.
 You can run all of this with a Google Doc and email. Plenty of people do. Where it leaks is the boring stuff. Approvals get buried in threads, nobody's sure which version was final, and at invoice time you're rebuilding the list from memory.
-That's the gap I built Scopease for. You lock the original scope, your client approves it through a private link (no account needed), and every extra becomes a change order with the price and timeline on it. They approve or decline. The invoice comes from what was approved.
+That's the gap I built Scopease for. You lock the original scope, your client approves it through a private link (only their email can approve; they sign in with the email you set on the approval link), and every extra becomes a change order with the price and timeline on it. They approve or decline. The invoice comes from what was approved.
 The Free plan covers one active project, so try it on your next client. Pro is $12 a month once you've got more than one project going: scopease.xyz
 Next issue: what to say when a client replies "but I thought that was included."
 Talk soon,

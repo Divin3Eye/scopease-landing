@@ -32,12 +32,11 @@ export const homepageJsonLd = {
       "publisher": { "@id": "https://www.scopease.xyz/#organization" },
       "featureList": [
         "Locked original scope (frozen baseline)",
-        "Private client approval links on app.scopease.xyz, no client account required",
+        "Private client approval links on app.scopease.xyz. Only your client's email can approve. They sign in with the email you set on the approval link.",
         "Priced change orders with timeline impact",
         "Client approve or decline with a note",
         "Timestamped approval history",
-        "Invoices built from approved work",
-        "Razorpay-powered payment flow for supported accounts (not escrow)"
+        "Invoices built from approved work"
       ],
       "offers": [
         {
@@ -45,7 +44,7 @@ export const homepageJsonLd = {
           "name": "Free",
           "price": "0",
           "priceCurrency": "USD",
-          "description": "1 active project (archiving a project doesn't free the slot). Locked scope and private client approval link, priced change orders, invoice from approved work.",
+          "description": "1 project (archiving a project doesn't free the slot). Locked scope and private client approval link, priced change orders, invoice from approved work.",
           "url": "https://www.scopease.xyz/#pricing",
           "availability": "https://schema.org/InStock"
         },
@@ -75,10 +74,12 @@ export const homepageJsonLd = {
         { "@type": "Question", "name": "How does Scopease prevent scope creep?", "acceptedAnswer": { "@type": "Answer", "text": "Scopease creates a clear baseline before work starts. When a client asks for something new, you can send a change order with the added price and timeline impact before doing the extra work." } },
         { "@type": "Question", "name": "What is a client approval link?", "acceptedAnswer": { "@type": "Answer", "text": "A client approval link is a private link where your client can review the scope or change request and approve it. It keeps decisions out of scattered WhatsApp and email threads." } },
         { "@type": "Question", "name": "Can clients approve or decline change requests?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Scopease lets clients approve or decline extra work with a note, so re-quotes stay professional and both sides understand what changed." } },
-        { "@type": "Question", "name": "Can Scopease collect payments?", "acceptedAnswer": { "@type": "Answer", "text": "Scopease supports invoices and Razorpay-powered payment flow for supported accounts. It tracks payment status, but it is not escrow and does not guarantee payment." } },
+        { "@type": "Question", "name": "Does Scopease collect payments from my clients?", "acceptedAnswer": { "@type": "Answer", "text": "No. Scopease locks scope, records every approved change, and builds the invoice from approved work. You collect payment your usual way. Razorpay is only used for your own Pro subscription." } },
         { "@type": "Question", "name": "Who should use Scopease?", "acceptedAnswer": { "@type": "Answer", "text": "Scopease is for solo freelancers and small agencies who want lightweight scope management software without forcing clients into a full project management system." } },
-        { "@type": "Question", "name": "What do I get on the Free plan?", "acceptedAnswer": { "@type": "Answer", "text": "One active project, with a locked scope, a private client approval link, priced change orders, and an invoice from approved work. Archiving a project doesn't free the slot, so a second project needs Pro." } },
-        { "@type": "Question", "name": "How much is Pro, and is tax added?", "acceptedAnswer": { "@type": "Answer", "text": "Pro is $12 USD a month for unlimited projects. Prices are shown in USD at checkout. No GST or additional taxes are added. International cards are accepted." } }
+        { "@type": "Question", "name": "What do I get on the Free plan?", "acceptedAnswer": { "@type": "Answer", "text": "One project, with a locked scope, a private client approval link, priced change orders, and an invoice from approved work. Archiving a project doesn't free the slot, so a second project needs Pro." } },
+        { "@type": "Question", "name": "How much is Pro, and is tax added?", "acceptedAnswer": { "@type": "Answer", "text": "Pro is $12 USD a month for unlimited projects. Prices are shown in USD at checkout. No GST or additional taxes are added. International cards are accepted." } },
+        { "@type": "Question", "name": "What happens if I cancel Pro?", "acceptedAnswer": { "@type": "Answer", "text": "Cancel anytime by emailing support@scopease.xyz from your account email. You keep Pro until the end of the paid month, with no fee. All your projects stay fully usable. You just can't start a new one beyond Free's one-project limit." } },
+        { "@type": "Question", "name": "Is $12 a launch price?", "acceptedAnswer": { "@type": "Answer", "text": "It's our current price. If it ever changes, existing subscribers hear by email first and can cancel before it applies." } }
       ]
     }
   ]

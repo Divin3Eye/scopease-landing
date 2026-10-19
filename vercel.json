@@ -25,6 +25,11 @@
       "source": "/sitemap-0.xml",
       "destination": "/sitemap.xml",
       "permanent": true
+    },
+    {
+      "source": "/:path((?!a/)[^/.]+(?:/[^/.]+)*)",
+      "destination": "/:path/",
+      "statusCode": 301
     }
   ],
   "headers": [

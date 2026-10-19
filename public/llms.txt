@@ -5,9 +5,9 @@
 Key facts:
 
 - Workflow: write and lock the original scope (deliverables, price, revision allowance) → the client approves it through a private link → any new ask becomes a change order with an added price and timeline impact → the client approves or declines, optionally with a note → invoices are built from the approved scope plus approved change orders. Every decision is timestamped.
-- Client approval links are private links on app.scopease.xyz (app.scopease.xyz/a/…). The site states: no client account required.
-- Pricing: Free is $0 for 1 active project; archiving a project doesn't free the slot. Pro is $12 USD per month for unlimited projects, unlimited change orders, full timestamped approval history, and invoices from every approved change. Prices are shown in USD at checkout. No GST or additional taxes are added. International cards are accepted.
-- Payments: Scopease supports invoices and a Razorpay-powered payment flow for supported accounts. It tracks payment status. It is not escrow and does not guarantee payment.
+- Client approval links are private links on app.scopease.xyz (app.scopease.xyz/a/…). Only your client's email can approve. They sign in with the email you set on the approval link.
+- Pricing: Free is $0 for 1 project; archiving a project doesn't free the slot. Pro is $12 USD per month for unlimited projects, unlimited change orders, full timestamped approval history, and invoices from every approved change. Prices are shown in USD at checkout. No GST or additional taxes are added. Pay with Indian cards + UPI, or international cards (US, UK, Canada and more).
+- Payments: Scopease does not collect payments from clients. It locks scope, records every approved change, and builds the invoice from approved work. You collect payment your usual way. Razorpay is only used for the freelancer's own Pro subscription.
 - Not a project management tool: no tasks, sprints, Gantt charts, chat, time tracking, CRM, or backlog. Not legal or accounting advice.
 - Audience: solo freelancers (developers, designers, writers, marketers, consultants) and small agencies.
 - Operated by an independent individual proprietor based in India. Contact: support@scopease.xyz.
@@ -19,7 +19,7 @@ Key facts:
 - [Scopease home](https://www.scopease.xyz/): What Scopease does, the scope → change order → approval → invoice flow, pricing, and FAQ
 - [Change orders](https://www.scopease.xyz/change-orders/): How extra requests become priced change orders with timeline impact, and how clients approve or decline them
 - [Client approval links](https://www.scopease.xyz/approval-links/): How private approval links on app.scopease.xyz work for scopes and change orders
-- [Pricing](https://www.scopease.xyz/#pricing): Free ($0, 1 active project) and Pro ($12 USD/month, unlimited projects)
+- [Pricing](https://www.scopease.xyz/#pricing): Free ($0, 1 project) and Pro ($12 USD/month, unlimited projects)
 - [FAQ](https://www.scopease.xyz/#faq): Short answers about scope creep software, approval links, declines, payments, and pricing
 
 ## Guides

@@ -3,13 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PricingCards from '../components/PricingCards.astro';
 import { APP_URL } from '../config/site';
 
-const title = 'Client Approval Links: No Client Account | Scopease';
+const title = 'Client Approval Links for Freelancers | Scopease';
 const canonical = 'https://www.scopease.xyz/approval-links/';
 
 const faqs = [
   {
     q: 'Does my client need a Scopease account?',
-    a: 'No client account required. They open the private link in their browser and approve or decline.',
+    a: "Only your client's email can approve. They sign in with the email you set on the approval link.",
   },
   {
     q: 'Can a client decline?',
@@ -20,8 +20,8 @@ const faqs = [
     a: 'It\'s a timestamped record of your client\'s decision. Scopease doesn\'t provide legal advice. If you need a formally signed contract, use one alongside it.',
   },
   {
-    q: 'Can Scopease collect the payment too?',
-    a: 'Scopease supports invoices and a Razorpay-powered payment flow for supported accounts. It tracks payment status, but it is not escrow and does not guarantee payment.',
+    q: 'Does Scopease collect payments from my clients?',
+    a: 'No. Scopease locks scope, records every approved change, and builds the invoice from approved work. You collect payment your usual way. Razorpay is only used for your own Pro subscription.',
   },
 ];
 
@@ -85,7 +85,7 @@ const jsonLd = {
       <div class="wrap">
         <h2>What your client sees</h2>
         <div class="crail">
-          <div><p class="n">01<em>.</em></p><p><strong>Open</strong>. A private link: app.scopease.xyz/a/…. Opens instantly, no password.</p></div>
+          <div><p class="n">01<em>.</em></p><p><strong>Open</strong>. A private link: app.scopease.xyz/a/…. Only your client's email can approve. They sign in with the email you set on the approval link.</p></div>
           <div class="bar" aria-hidden="true"></div>
           <div><p class="n">02<em>.</em></p><p><strong>Review</strong>. The scope or change, its cost, its timeline, and what's included.</p></div>
           <div class="bar" aria-hidden="true"></div>

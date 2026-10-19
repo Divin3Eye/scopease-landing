@@ -17,12 +17,25 @@ export interface Props {
   title?: string;
   description?: string;
   canonical?: string;
+  omitCanonical?: boolean;
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   solidNav?: boolean;
+}
+
+function withTrailingSlash(url: string) {
+  try {
+    const parsed = new URL(url);
+    const last = parsed.pathname.split('/').filter(Boolean).pop() ?? '';
+    if (last.includes('.')) return parsed.toString();
+    if (!parsed.pathname.endsWith('/')) parsed.pathname += '/';
+    return parsed.toString();
+  } catch {
+    return url;
+  }
 }
 
 const {
@@ -34,10 +47,12 @@ const {
   noindex = false,
   jsonLd,
   solidNav = false,
+  omitCanonical = false,
 } = Astro.props;
 
-const canonical =
-  Astro.props.canonical ?? new URL(Astro.url.pathname, SITE_URL).toString();
+const canonical = omitCanonical
+  ? undefined
+  : withTrailingSlash(Astro.props.canonical ?? new URL(Astro.url.pathname, SITE_URL).toString());
 const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 const publishedPosts = await getPublishedPosts();
 const cfEnabled = isSet(CF_BEACON_TOKEN);
@@ -49,7 +64,7 @@ const cfEnabled = isSet(CF_BEACON_TOKEN);
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content={description}>
-<link rel="canonical" href={canonical}>
+{canonical && <link rel="canonical" href={canonical}>}
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'}>
 <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 {bingVerification && <meta name="msvalidate.01" content={bingVerification}>}
@@ -58,7 +73,7 @@ const cfEnabled = isSet(CF_BEACON_TOKEN);
 <meta property="og:site_name" content="Scopease">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:url" content={canonical}>
+{canonical && <meta property="og:url" content={canonical}>}
 <meta property="og:image" content={ogImage}>
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
