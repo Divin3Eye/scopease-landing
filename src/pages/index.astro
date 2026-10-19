@@ -15,9 +15,17 @@ import FoldersSection from '../components/FoldersSection.astro';
 import ClientAndPosition from '../components/ClientAndPosition.astro';
 import PricingSection from '../components/PricingSection.astro';
 import FaqSection from '../components/FaqSection.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 import FinalSection from '../components/FinalSection.astro';
+import { homepageJsonLd } from '../data/homepageJsonLd';
 ---
-<BaseLayout>
+<BaseLayout
+  title="Scopease: Freelance Scope Creep & Change Order Software"
+  description="Lock your project scope, get client approval through a private link, and turn extra requests into priced change orders. Free for one active project."
+  canonical="https://www.scopease.xyz/"
+  ogImageAlt="Scopease freelance scope creep software showing client approvals, change orders, and approved invoices"
+  jsonLd={homepageJsonLd}
+>
   <main id="top">
     <div class="travel-rail" id="travelRail" aria-hidden="true"></div>
     <div class="traveler" id="traveler" aria-hidden="true"><b>✓ CHANGE 03</b><span class="num">+$480 · +3 days</span><i id="travelerState">APPROVED — FILING ↓</i></div>
@@ -36,6 +44,7 @@ import FinalSection from '../components/FinalSection.astro';
     <ClientAndPosition />
     <PricingSection />
     <FaqSection />
+    <NewsletterSignup headingLevel={2} />
     <FinalSection />
   </main>
 </BaseLayout>

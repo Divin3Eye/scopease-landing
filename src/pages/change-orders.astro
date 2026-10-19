@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingCards from '../components/PricingCards.astro';
+import { APP_URL } from '../config/site';
+
+const title = 'Change Orders for Freelancers: Price Every Extra | Scopease';
+const canonical = 'https://www.scopease.xyz/change-orders/';
+
+const faqs = [
+  {
+    q: 'Do I need a contract to use change orders?',
+    a: 'You need a clear original scope to measure changes against. Scopease gives you that as a locked, client-approved baseline. Whether you also sign a formal contract is up to you. Scopease doesn\'t replace legal advice.',
+  },
+  {
+    q: 'Does my client need a Scopease account to approve a change order?',
+    a: 'No client account required. They open a private link, see the change with its cost and timeline, and approve or decline.',
+  },
+  {
+    q: 'What happens if the client declines?',
+    a: 'The decline is recorded with a timestamp, and the change never reaches the invoice. They can leave a note, so you can re-quote if it makes sense.',
+  },
+  {
+    q: 'How many change orders can I send?',
+    a: 'Pro includes unlimited change orders across unlimited projects. Free covers 1 active project, and archiving a project doesn\'t free the slot.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': 'https://www.scopease.xyz/change-orders/#webpage',
+      name: title,
+      url: canonical,
+      isPartOf: { '@id': 'https://www.scopease.xyz/#website' },
+      about: { '@id': 'https://www.scopease.xyz/#software' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+        { '@type': 'ListItem', position: 2, name: 'Change orders', item: canonical },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+<BaseLayout
+  title={title}
+  description="Turn 'can you also…' into a change order with the price and timeline on it. Your client approves or declines through a private link. Free for one project."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  solidNav
+>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Change orders</p>
+        <h1>Turn "can you also…" into a change order your client approves.</h1>
+        <p class="lede">A client asks for one more thing. You write down what it is, what it costs, and how much time it adds. They say yes or no. Then you build it, or you don't. That's a change order, and Scopease makes sending one take about as long as typing a reply.</p>
+        <div class="hero-ctas" style="justify-content:flex-start">
+          <a class="btn btn-primary" href={`${APP_URL}/signup`}>Start free</a>
+          <a class="btn btn-secondary" href="#pricing">See pricing</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>What is a change order?</h2>
+        <p>A change order is a short written record of a requested change to an agreed project scope. It states what is being added, the extra cost, and the effect on the delivery date, and it goes to the client for approval before any of the extra work starts. In Scopease, a change order is measured against a locked original scope, so it's clear what's new.</p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap">
+        <h2 class="inner-h">What goes into a Scopease change order</h2>
+        <div class="inner-cards">
+          <article class="inner-card">
+            <p class="mono">The ask</p>
+            <p>The request in the client's own words. "Can you also add a pricing calculator?" Caught before it dissolves into chat.</p>
+          </article>
+          <article class="inner-card">
+            <p class="mono">The cost</p>
+            <p>The added price, stated before work starts. Not discovered on the invoice.</p>
+          </article>
+          <article class="inner-card">
+            <p class="mono">The timeline</p>
+            <p>How many working days it adds. The delivery date moves with the price.</p>
+          </article>
+          <article class="inner-card">
+            <p class="mono">The decision</p>
+            <p>Approve or decline, with an optional note. Timestamped, and you're notified.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>How it works</h2>
+        <ol class="inner-steps">
+          <li>Lock the original scope: deliverables, price, revision allowance. Your client approves it through a private link.</li>
+          <li>A new request comes in. Create a change order with the ask, the cost and the timeline.</li>
+          <li>Send the approval link. It's an app.scopease.xyz link your client opens in the browser. No client account required.</li>
+          <li>They approve or decline. Approved changes add to the project's approved value. Declined ones are recorded and not billed.</li>
+          <li>Invoice what was approved. Every invoice line traces back to the approval that created it.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>An example</h2>
+        <p class="mono">Demo example</p>
+        <div class="inner-card">
+          <p><strong>Northstar Coffee</strong>, website redesign. Original approved scope: 5-page marketing site, CMS setup, contact form, 2 revision rounds. $2,800.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Change</th><th>Added cost</th><th>Added time</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Change 01 · Additional copy page</td><td>+$180</td><td>+1 day</td><td>Approved</td></tr>
+                <tr><td>Change 02 · Newsletter integration</td><td>+$220</td><td>+1 day</td><td>Approved</td></tr>
+                <tr><td>Change 03 · Pricing calculator</td><td>+$480</td><td>+3 days</td><td>Approved</td></tr>
+                <tr><td>Change 04 · Third revision round</td><td>+$120</td><td>+1 day</td><td>Pending</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Approved project value: $3,680. The pending change stays off the invoice until the client decides.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Change order, revision, or new contract?</h2>
+        <p>A revision is a round of changes to something already in scope. If your scope says two revision rounds, the third one is extra. A change order covers anything outside the agreed scope, like a new page, a new integration or an extra revision round, and it's priced on its own. A new contract makes more sense when the work is a different project entirely, not an addition to this one.</p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>What a change order doesn't do</h2>
+        <p>Scopease records what your client approved and when. It isn't a legal contract review, and it isn't escrow. It tracks invoice and payment status, and supported accounts can use a Razorpay-powered payment flow, but it doesn't guarantee payment. It also doesn't manage tasks or sprints. It handles the commercial side: scope, changes, approvals, invoice.</p>
+      </div>
+    </section>
+
+    <section class="ch-price" id="pricing">
+      <div class="wrap center">
+        <h2>Pricing</h2>
+      </div>
+      <div class="wrap">
+        <PricingCards />
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Change order questions</h2>
+        {faqs.map((f) => (
+          <>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </>
+        ))}
+      </div>
+    </section>
+
+    <section class="inner-cta">
+      <div class="wrap inner-narrow">
+        <h2>The next "quick tweak" is coming. Price it.</h2>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={`${APP_URL}/signup`}>Protect a project</a></p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,7 +1,10 @@
 ---
 // 00 HERO — markup identical to index.html, only image paths made absolute for /public
+import { Picture } from 'astro:assets';
 import HeroAtmosphere from './HeroAtmosphere.astro';
 import { site } from '../data/site';
+import scopeStack from '../assets/images/scope-stack.png';
+import requestSlip from '../assets/images/request-slip.png';
 ---
 <section class="hero grain" id="hero" aria-labelledby="heroH">
   <div class="hero-bp" aria-hidden="true"></div>
@@ -13,17 +16,18 @@ import { site } from '../data/site';
     <div class="hero-ctas"><a class="btn btn-primary" href={`${site.appUrl}/signup`}>Protect a project <span class="arr">→</span></a>
       <a class="btn btn-secondary" href="#formalize">See a request become a change order</a></div>
     <p class="hero-micro">No client account required · Private approval links</p>
+    <p class="hero-micro">Scope-locking software for freelancers and small agencies.</p>
     </div>
     <div class="hero-stage" id="heroStage">
-      <img class="hero-photo" id="heroPhoto" src="/images/scope-stack.png" alt="Stacked ivory scope documents with blue boundary rule and index tabs" fetchpriority="high" width="1448" height="1086">
+      <Picture class="hero-photo" pictureAttributes={{ class: 'hero-photo', id: 'heroPhoto' }} src={scopeStack} formats={['avif', 'webp']} widths={[480, 800, 1200, 1448]} sizes="(max-width: 899px) 96vw, min(680px, 96%)" alt="Stacked ivory scope documents with blue boundary rule and index tabs" fetchpriority="high" loading="eager" width={1448} height={1086} />
       <div class="scope-doc hero-cover asset-sheet" id="heroDoc">
         <span class="mono" style="color:var(--ink-3)">Demo project</span>
-        <h3>Northstar Coffee</h3><p class="sub">Website redesign · Base <span class="num">$2,800</span></p>
+        <p class="doc-heading">Northstar Coffee</p><p class="sub">Website redesign · Base <span class="num">$2,800</span></p>
         <p style="margin:12px 0 0"><span class="st st-ok"><i></i>✓ Approved · Aug 22</span></p>
         <div class="doc-total"><span class="mono" style="color:var(--ink-2)">Project total</span><b class="num">$2,800</b></div>
       </div>
       <div class="req-slip photo-slip" id="reqSlip" role="button" tabindex="0" aria-label="Client request slip. Drag it into the formalize slot, or press Enter to formalize.">
-        <img src="/images/request-slip.png" alt="" aria-hidden="true" width="1448" height="1086">
+        <Picture src={requestSlip} formats={['avif', 'webp']} widths={[480, 800, 1200, 1448]} sizes="(max-width: 899px) 58vw, min(260px, 44%)" alt=" " width={1448} height={1086} loading="lazy" decoding="async" />
         <span class="slip-caption">“Can you also add a pricing calculator?”</span>
         <span class="hint" id="slipHint">DRAG ME ↓ · OR PRESS ENTER</span>
       </div>

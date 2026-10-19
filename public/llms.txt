@@ -1,0 +1,40 @@
+# Scopease
+
+> Scopease is scope-locking software for freelancers and small agencies: lock the original scope, get client approval through a private link, turn extra requests into priced change orders, and invoice only approved work.
+
+Key facts:
+
+- Workflow: write and lock the original scope (deliverables, price, revision allowance) → the client approves it through a private link → any new ask becomes a change order with an added price and timeline impact → the client approves or declines, optionally with a note → invoices are built from the approved scope plus approved change orders. Every decision is timestamped.
+- Client approval links are private links on app.scopease.xyz (app.scopease.xyz/a/…). The site states: no client account required.
+- Pricing: Free is $0 for 1 active project; archiving a project doesn't free the slot. Pro is $12 USD per month for unlimited projects, unlimited change orders, full timestamped approval history, and invoices from every approved change. Prices are shown in USD at checkout. No GST or additional taxes are added. International cards are accepted.
+- Payments: Scopease supports invoices and a Razorpay-powered payment flow for supported accounts. It tracks payment status. It is not escrow and does not guarantee payment.
+- Not a project management tool: no tasks, sprints, Gantt charts, chat, time tracking, CRM, or backlog. Not legal or accounting advice.
+- Audience: solo freelancers (developers, designers, writers, marketers, consultants) and small agencies.
+- Operated by an independent individual proprietor based in India. Contact: support@scopease.xyz.
+- No fake logos and no invented metrics; customer proof appears only when real.
+- Canonical site: https://www.scopease.xyz/ · App: https://app.scopease.xyz/
+
+## Product
+
+- [Scopease home](https://www.scopease.xyz/): What Scopease does, the scope → change order → approval → invoice flow, pricing, and FAQ
+- [Change orders](https://www.scopease.xyz/change-orders/): How extra requests become priced change orders with timeline impact, and how clients approve or decline them
+- [Client approval links](https://www.scopease.xyz/approval-links/): How private approval links on app.scopease.xyz work for scopes and change orders
+- [Pricing](https://www.scopease.xyz/#pricing): Free ($0, 1 active project) and Pro ($12 USD/month, unlimited projects)
+- [FAQ](https://www.scopease.xyz/#faq): Short answers about scope creep software, approval links, declines, payments, and pricing
+
+## Guides
+
+- [Scopease vs managing scope in email and Google Docs](https://www.scopease.xyz/scopease-vs-email-and-google-docs/): An honest comparison, including how to run the same process without Scopease
+- [Blog](https://www.scopease.xyz/blog/): Practical posts and newsletter reposts on scope creep, change orders, client approvals, and invoicing extra work
+
+## Policies
+
+- [Terms of Service](https://www.scopease.xyz/terms/): What the service does, plans, billing, cancellation
+- [Refunds & Cancellation](https://www.scopease.xyz/refunds/): How cancelling Pro and refunds work
+- [Privacy Policy](https://www.scopease.xyz/privacy/): Data handling, including rights under India's DPDP Act 2023
+- [Contact](https://www.scopease.xyz/contact/): Support, billing, privacy, and grievance contact
+
+## Optional
+
+- [Full text for LLMs](https://www.scopease.xyz/llms-full.txt): Complete product description, pricing, definitions, and FAQ in one file
+- [Start free](https://app.scopease.xyz/signup): Sign up for the Free plan

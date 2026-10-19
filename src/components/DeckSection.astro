@@ -1,23 +1,25 @@
 ---
 // Deck carousel
+import { Picture } from 'astro:assets';
+import changeOrder from '../assets/images/change-order.png';
 ---
 <section class="deck-sec" aria-labelledby="deckH">
   <div class="wrap center"><p class="eyebrow" style="text-align:center">The deck</p>
     <h3 id="deckH" class="rv">Every ask becomes a sheet in the file.</h3>
-    <img class="deck-anchor rv" src="/images/change-order.png" alt="Physical change order sheet on cobalt backing with cost and time tiles" loading="lazy" decoding="async" width="1448" height="1086"></div>
+    <Picture class="deck-anchor rv" pictureAttributes={{ class: 'deck-anchor rv' }} src={changeOrder} formats={['avif', 'webp']} widths={[480, 800, 1200, 1448]} sizes="(max-width: 899px) 80vw, 400px" alt="Physical change order sheet on cobalt backing with cost and time tiles" width={1448} height={1086} loading="lazy" decoding="async" /></div>
   <div class="car" id="deck" role="region" aria-roledescription="carousel" aria-label="Change order deck" tabindex="0" style="grid-auto-columns:min(84vw,470px)">
     <div class="sl" role="group" aria-roledescription="slide" aria-label="1 of 4"><div class="change-order deck-card" style="margin:0">
       <div style="display:flex;justify-content:space-between"><span class="mono" style="color:var(--blue-dark)">Change 01</span><span class="st st-ok"><i></i>✓ Approved</span></div>
-      <h4>Additional copy page</h4><div class="tiles"><div class="tile tile-cost"><b class="num">+$180</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+1 day</b><span>Delivery</span></div></div></div></div>
+      <p class="co-title">Additional copy page</p><div class="tiles"><div class="tile tile-cost"><b class="num">+$180</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+1 day</b><span>Delivery</span></div></div></div></div>
     <div class="sl" role="group" aria-roledescription="slide" aria-label="2 of 4"><div class="change-order deck-card" style="margin:0">
       <div style="display:flex;justify-content:space-between"><span class="mono" style="color:var(--blue-dark)">Change 02</span><span class="st st-ok"><i></i>✓ Approved</span></div>
-      <h4>Newsletter integration</h4><div class="tiles"><div class="tile tile-cost"><b class="num">+$220</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+1 day</b><span>Delivery</span></div></div></div></div>
+      <p class="co-title">Newsletter integration</p><div class="tiles"><div class="tile tile-cost"><b class="num">+$220</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+1 day</b><span>Delivery</span></div></div></div></div>
     <div class="sl" role="group" aria-roledescription="slide" aria-label="3 of 4"><div class="change-order deck-card" style="margin:0;border-color:var(--orange)">
       <div style="display:flex;justify-content:space-between"><span class="mono" style="color:var(--blue-dark)">Change 03</span><span class="st st-pend"><i></i>Awaiting</span></div>
-      <h4>Pricing calculator</h4><div class="tiles"><div class="tile tile-cost"><b class="num">+$480</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+3 days</b><span>Delivery</span></div></div></div></div>
+      <p class="co-title">Pricing calculator</p><div class="tiles"><div class="tile tile-cost"><b class="num">+$480</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+3 days</b><span>Delivery</span></div></div></div></div>
     <div class="sl" role="group" aria-roledescription="slide" aria-label="4 of 4"><div class="change-order deck-card" style="margin:0">
       <div style="display:flex;justify-content:space-between"><span class="mono" style="color:var(--blue-dark)">Change 04</span><span class="st st-draft"><i></i>Draft</span></div>
-      <h4>Third revision round</h4><div class="tiles"><div class="tile tile-cost"><b class="num">+$120</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+1 day</b><span>Delivery</span></div></div></div></div>
+      <p class="co-title">Third revision round</p><div class="tiles"><div class="tile tile-cost"><b class="num">+$120</b><span>Added cost</span></div><div class="tile tile-time"><b class="num">+1 day</b><span>Delivery</span></div></div></div></div>
   </div>
   <div class="wrap center"><p class="mono" style="color:var(--ink-3);font-size:11px">DRAG · SWIPE · ARROW KEYS</p></div>
 </section>

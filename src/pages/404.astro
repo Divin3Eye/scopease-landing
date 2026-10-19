@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { APP_URL } from '../config/site';
+---
+<BaseLayout
+  title="Page not found | Scopease"
+  description="That page isn't here. Client approval links live on app.scopease.xyz."
+  noindex={true}
+  solidNav
+>
+  <main class="inner-page" id="top">
+    <div class="wrap inner-narrow">
+      <p class="eyebrow">404</p>
+      <h1>That page isn't here.</h1>
+      <p class="lede">The link may be old, or the page moved. Client approval links live on app.scopease.xyz, so if you were opening one, check the link your freelancer sent.</p>
+      <ul class="inner-list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/change-orders/">Change orders</a></li>
+        <li><a href="/approval-links/">Approval links</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={`${APP_URL}/signup`}>Protect a project</a></p>
+    </div>
+  </main>
+</BaseLayout>

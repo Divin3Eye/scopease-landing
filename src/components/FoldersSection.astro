@@ -1,11 +1,13 @@
 ---
 // 08 FOLDERS
+import { Picture } from 'astro:assets';
+import folderSet from '../assets/images/folder-set.png';
 ---
 <section class="ch-folders" id="folders" aria-labelledby="foldH">
   <div class="wrap center">
     <p class="eyebrow" style="text-align:center">08 / Different work, same boundary · demo examples</p>
     <h2 id="foldH">Different work. Same boundary.</h2>
-    <img class="folder-strip rv" src="/images/folder-set.png" alt="Five project folders with profession tabs" loading="lazy" decoding="async" width="1672" height="941">
+    <Picture class="folder-strip rv" pictureAttributes={{ class: 'folder-strip rv' }} src={folderSet} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes="(max-width: 899px) 96vw, 780px" alt="Five project folders with profession tabs" width={1672} height={941} loading="lazy" decoding="async" />
     <div class="folder-tabs" role="tablist" aria-label="Professions" id="folderTabs">
       <button class="folder-tab on" role="tab" aria-selected="true" data-folder="dev" style="--ftab:var(--blue)" type="button">Developer</button>
       <button class="folder-tab" role="tab" aria-selected="false" data-folder="des" style="--ftab:var(--orange)" type="button">Designer</button>

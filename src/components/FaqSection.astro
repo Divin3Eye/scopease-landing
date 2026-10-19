@@ -30,22 +30,19 @@ const faqs = [
     answer:
       'Scopease is for solo freelancers and small agencies who want lightweight scope management software without forcing clients into a full project management system.',
   },
+  {
+    question: 'What do I get on the Free plan?',
+    answer:
+      "One active project, with a locked scope, a private client approval link, priced change orders, and an invoice from approved work. Archiving a project doesn't free the slot, so a second project needs Pro.",
+    flag: true,
+  },
+  {
+    question: 'How much is Pro, and is tax added?',
+    answer:
+      'Pro is $12 USD a month for unlimited projects. Prices are shown in USD at checkout. No GST or additional taxes are added. International cards are accepted.',
+  },
 ];
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer,
-    },
-  })),
-};
 ---
-<script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 <section class="ch-faq grain" id="faq" aria-labelledby="faqH">
   <div class="wrap">
     <div class="faq-head rv">
@@ -58,6 +55,7 @@ const faqSchema = {
         <details>
           <summary>{faq.question}<span aria-hidden="true">+</span></summary>
           <p>{faq.answer}</p>
+          {faq.flag && <span class="flag-invoicing"><!-- FLAG: confirm invoicing on Free --></span>}
         </details>
       ))}
     </div>

@@ -1,0 +1,33 @@
+---
+import { APP_URL } from '../config/site';
+---
+<div class="dossier rv">
+  <div class="half">
+    <h3>Free</h3>
+    <p class="amt num">$0</p>
+    <p style="color:var(--ink-2)">For your first protected project.</p>
+    <ul>
+      <li>1 active project</li>
+      <li>Archiving a project doesn't free the slot</li>
+      <li>Locked scope + private client approval link</li>
+      <li>Priced change orders</li>
+      <li>Invoice from approved work</li><!-- FLAG: confirm invoicing on Free -->
+    </ul>
+    <a class="btn btn-secondary" href={`${APP_URL}/signup`} style="width:100%">Start free</a>
+  </div>
+  <div class="div" aria-hidden="true"></div>
+  <div class="half pro">
+    <h3>Pro</h3>
+    <p class="amt num">$12 /mo</p>
+    <p class="price-note">Prices are shown in USD at checkout. No GST or additional taxes are added.</p>
+    <p class="price-note">International cards accepted.</p>
+    <p style="color:var(--ink-2)">For freelancers with more than one client at a time.</p>
+    <ul>
+      <li>Unlimited projects</li>
+      <li>Unlimited change orders</li>
+      <li>Full timestamped approval history</li>
+      <li>Invoices from every approved change</li>
+    </ul>
+    <a class="btn btn-primary" href={`${APP_URL}/signup?plan=pro`} style="width:100%">Go Pro</a>
+  </div>
+</div>

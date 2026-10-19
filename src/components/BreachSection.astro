@@ -1,5 +1,7 @@
 ---
 // 02 BREACH
+import { Picture } from 'astro:assets';
+import requestSlip from '../assets/images/request-slip.png';
 ---
 <section class="ch-breach grain" id="breach" aria-labelledby="breachH">
   <svg class="contours" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -13,14 +15,14 @@
     <div class="breach-canvas" id="breachCanvas">
       <div class="scope-doc breach-doc">
         <span class="st st-lock"><i></i>Locked scope</span>
-        <h3 style="font-size:24px;margin:8px 0 2px">Northstar Coffee</h3>
+        <p class="doc-heading" style="font-size:24px;margin:8px 0 2px">Northstar Coffee</p>
         <p class="mono" style="color:var(--ink-3);margin:0">Unchanged throughout</p>
         <svg class="boundary" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true">
           <rect id="breachBoundary" x="8" y="8" width="484" height="284" rx="30" fill="none" stroke="#315CFF" stroke-width="2.5"/>
         </svg>
       </div>
       <div class="req-slip photo-slip breach-slip" id="breachSlip" aria-hidden="true">
-        <img src="/images/request-slip.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1448" height="1086">
+        <Picture src={requestSlip} formats={['avif', 'webp']} widths={[480, 800, 1200, 1448]} sizes="(max-width: 899px) 58vw, min(260px, 44%)" alt=" " width={1448} height={1086} loading="lazy" decoding="async" />
         <span class="slip-caption">“Can you also add a pricing calculator?”</span></div>
       <div class="cons-tabs" id="consTabs" aria-hidden="true"><span>+ COST</span><span class="plum">+ TIME</span><span>+ WORK</span></div>
     </div>

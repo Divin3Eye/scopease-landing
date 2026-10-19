@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { APP_URL } from '../config/site';
+
+const title = 'Scopease vs Email and Google Docs for Managing Scope';
+const canonical = 'https://www.scopease.xyz/scopease-vs-email-and-google-docs/';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': 'https://www.scopease.xyz/scopease-vs-email-and-google-docs/#webpage',
+      name: title,
+      url: canonical,
+      isPartOf: { '@id': 'https://www.scopease.xyz/#website' },
+      about: { '@id': 'https://www.scopease.xyz/#software' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+        { '@type': 'ListItem', position: 2, name: 'Email & Docs vs Scopease', item: canonical },
+      ],
+    },
+  ],
+};
+---
+<BaseLayout
+  title={title}
+  description="You can manage scope with email and a Google Doc. Here's how to do it well, where it tends to break, and when a dedicated scope tool is worth $12/mo."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  solidNav
+>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Comparison</p>
+        <h1>Scopease vs managing scope in email and Google Docs</h1>
+        <p class="lede">Most freelancers manage scope with what they already have: a proposal doc and an email thread. That's a reasonable place to start. This page is an honest look at how far that gets you, and where a tool built for scope actually helps.</p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>The short version</h2>
+        <p>If you have one client and a tidy process, email plus a doc can work. Scopease is for when you have more than one project going, extra requests show up every week, and you want every approval tied to one exact version, with the price and timeline attached, and then to the invoice.</p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap">
+        <h2 class="inner-h">Side by side</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Email + Google Docs</th>
+                <th>Scopease</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Original scope record</th>
+                <td>A doc you write and share. Google Docs keeps version history, but only people with edit access can browse it.</td>
+                <td>A locked baseline your client approves. It doesn't change without an approved change order.</td>
+              </tr>
+              <tr>
+                <th scope="row">Client approval</th>
+                <td>A reply in a thread ("looks good!") that may not say which version it means.</td>
+                <td>Approve or decline on a private link that shows one specific scope or change.</td>
+              </tr>
+              <tr>
+                <th scope="row">Extra requests</th>
+                <td>Arrive in email, chat or calls. You track them yourself.</td>
+                <td>Each one becomes a change order with the ask, added cost and added time.</td>
+              </tr>
+              <tr>
+                <th scope="row">Price and timeline on each change</th>
+                <td>Only if you write them out every time.</td>
+                <td>Built into every change order.</td>
+              </tr>
+              <tr>
+                <th scope="row">History of decisions</th>
+                <td>Spread across threads and doc versions.</td>
+                <td>A timestamped history of approvals and declines in one project.</td>
+              </tr>
+              <tr>
+                <th scope="row">Link to the invoice</th>
+                <td>Manual. You rebuild the list at billing time.</td>
+                <td>The invoice is built from the approved scope plus approved changes.</td>
+              </tr>
+              <tr>
+                <th scope="row">What the client does</th>
+                <td>Reads the email, opens the doc, replies.</td>
+                <td>Opens one link, reads one page, approves or declines. No client account required.</td>
+              </tr>
+              <tr>
+                <th scope="row">Cost</th>
+                <td>You likely already have both.</td>
+                <td>Free for 1 active project. Pro is $12 USD/mo for unlimited projects. Prices are shown in USD at checkout. No GST or additional taxes are added.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>How to run this well with email and Google Docs</h2>
+        <p>If you're not ready for another tool, here's the version that holds up best:</p>
+        <ol class="inner-steps">
+          <li>Write the scope as a list of deliverables. Say what's included, what isn't, and how many revision rounds there are.</li>
+          <li>In Google Docs, name the agreed version so you can find it later: click Last edit at the top right, choose the version, then More → Name this version. Google allows up to 40 named versions per document.</li>
+          <li>Send it, and ask for a reply that names the version: "Approved: Scope v1, 22 Aug."</li>
+          <li>For every new ask, reply with what it adds in money and days. Don't start until you get a written yes.</li>
+          <li>At invoice time, list the original scope plus each approved extra, with the date of the approval email.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Where it tends to break</h2>
+        <ul class="inner-list">
+          <li>Approvals get buried. A "yes" in message 23 of a thread is hard to find in month three.</li>
+          <li>Versions blur. The client has v2 open, you're on v3, and the email said "looks good" without saying which.</li>
+          <li>Clients often can't see the history. Google Docs version history needs edit access, and a lot of docs get shared as view or comment only.</li>
+          <li>Extras live in your memory. If you didn't write the price down when you said yes, the invoice turns into a negotiation.</li>
+          <li>Nothing connects approvals to the invoice. You rebuild that list by hand.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>When Scopease is worth it</h2>
+        <p>When you sign client #2, or the first time a "quick tweak" turns into a day of work. Scopease does one thing. It locks the scope, turns each extra into a priced change order, gets a yes or no through a private link, and builds the invoice from what was approved. It doesn't replace your docs for writing, your email for talking, or your PM tool for tasks.</p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>What Scopease doesn't do</h2>
+        <p>It doesn't write your proposal, manage tasks, track time or act as escrow. Scopease supports invoices and a Razorpay-powered payment flow for supported accounts, tracks payment status, and doesn't guarantee payment.</p>
+      </div>
+    </section>
+
+    <section class="inner-cta">
+      <div class="wrap inner-narrow">
+        <p>Try it on your next project. Free for 1 active project.</p>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={`${APP_URL}/signup`}>Start free</a></p>
+        <p class="sources">Sources: <a href="https://support.google.com/docs/answer/190843">Google Docs Editors Help, "Find what's changed in a file"</a></p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

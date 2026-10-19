@@ -1,22 +1,46 @@
 ---
 import '../styles/styles.css';
 import '../styles/story.css';
+import { Picture } from 'astro:assets';
 import { site } from '../data/site';
+import {
+  APP_URL,
+  CF_BEACON_TOKEN,
+  GSC_VERIFICATION,
+  SITE_URL,
+  isSet,
+} from '../config/site';
+import { getPublishedPosts } from '../lib/posts';
+import logo from '../assets/images/logo.png';
 
 export interface Props {
   title?: string;
   description?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   solidNav?: boolean;
 }
 
 const {
   title = site.title,
   description = site.description,
+  ogImage = `${SITE_URL}/brand/scopease-cover.png`,
+  ogImageAlt = 'Scopease freelance scope creep software showing client approvals, change orders, and approved invoices',
+  ogType = 'website',
+  noindex = false,
+  jsonLd,
   solidNav = false,
 } = Astro.props;
-const canonicalUrl = new URL(Astro.url.pathname, site.siteUrl).toString();
-const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+
+const canonical =
+  Astro.props.canonical ?? new URL(Astro.url.pathname, SITE_URL).toString();
 const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
+const publishedPosts = await getPublishedPosts();
+const cfEnabled = isSet(CF_BEACON_TOKEN);
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -25,67 +49,67 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content={description}>
-<link rel="canonical" href={canonicalUrl}>
-<meta name="robots" content="index, follow">
+<link rel="canonical" href={canonical}>
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'}>
 <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 {bingVerification && <meta name="msvalidate.01" content={bingVerification}>}
 <meta name="theme-color" content="#f4f0e8">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content={site.name}>
+<meta property="og:type" content={ogType}>
+<meta property="og:site_name" content="Scopease">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:url" content={canonicalUrl}>
-<meta property="og:image" content={`${site.siteUrl}/brand/scopease-cover.png`}>
-<meta property="og:image:alt" content="Scopease freelance scope creep software showing client approvals, change orders, and approved invoices">
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content={ogImageAlt}>
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content={title}>
 <meta name="twitter:description" content={description}>
-<meta name="twitter:image" content={`${site.siteUrl}/brand/scopease-cover.png`}>
-<meta name="twitter:image:alt" content="Scopease freelance scope creep software showing client approvals, change orders, and approved invoices">
-{verification && <meta name="google-site-verification" content={verification}>}
-<script type="application/ld+json" set:html={JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: site.name,
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web',
-  description,
-  url: site.siteUrl,
-  image: `${site.siteUrl}/brand/scopease-cover.png`,
-  keywords: 'freelance scope creep software, freelance change order tool, scope management software, prevent scope creep, freelance invoicing tool, client approval link, project scope locking',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: `${site.siteUrl}/#pricing` },
-})}></script>
+<meta name="twitter:image" content={ogImage}>
+<meta name="twitter:image:alt" content={ogImageAlt}>
+{isSet(GSC_VERIFICATION) && <meta name="google-site-verification" content={GSC_VERIFICATION}>}
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 <script is:inline>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="describedby" href="/llms.txt">
+<link rel="alternate" type="application/rss+xml" title="Scopease Blog" href="/blog/rss.xml">
 </head>
 <body>
 <header class:list={['nav', { solid: solidNav }]} id="nav">
   <div class="nav-inner">
-    <a class="brand" href="/" aria-label="Scopease home"><span class="brand-tile" aria-hidden="true"><img class="brand-img" src="/images/logo.png" alt="" width="1145" height="767"></span>Scopease</a>
+    <a class="brand" href="/" aria-label="Scopease home"><span class="brand-tile" aria-hidden="true"><Picture class="brand-img" src={logo} formats={['avif', 'webp']} widths={[48, 64, 96]} sizes="32px" alt=" " width={96} height={64} loading="lazy" decoding="async" /></span>Scopease</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a>
     </nav>
-    <div class="nav-cta"><a class="login" href={`${site.appUrl}/login`}>Log in</a><a class="btn btn-primary" href={`${site.appUrl}/signup`}>Protect a project</a>
+    <div class="nav-cta"><a class="login" href={`${APP_URL}/login`}>Log in</a><a class="btn btn-primary" href={`${APP_URL}/signup`}>Protect a project</a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">☰</button></div>
   </div>
 </header>
-<div class="sheet" id="sheet"><a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href={`${site.appUrl}/signup`}><strong>Protect a project →</strong></a></div>
+<div class="sheet" id="sheet"><a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href={`${APP_URL}/signup`}><strong>Protect a project →</strong></a></div>
 
 <slot />
 
 <footer>
   <div class="foot">
-    <div><a class="brand" href="/"><span class="brand-tile" aria-hidden="true"><img class="brand-img" src="/images/logo.png" alt="" width="1145" height="767"></span>Scopease</a>
+    <div><a class="brand" href="/" aria-label="Scopease home"><span class="brand-tile" aria-hidden="true"><Picture class="brand-img" src={logo} formats={['avif', 'webp']} widths={[48, 64, 96]} sizes="32px" alt=" " width={96} height={64} loading="lazy" decoding="async" /></span>Scopease</a>
       <p style="color:var(--ink-2);font-size:14px;max-width:26em">Scope changes, without the awkward conversation.</p></div>
-    <div><h5>Product</h5><a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
-    <div><h5>Company</h5><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></div>
-    <div><h5>Start</h5><a href={`${site.appUrl}/signup`}>Protect a project</a><a href={`${site.appUrl}/login`}>Log in</a></div>
+    <div><p class="footer-title">Product</p><a href="/#scope">Scope</a><a href="/#formalize">Process</a><a href="/#approval">Approval</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/change-orders/">Change orders</a><a href="/approval-links/">Approval links</a><a href="/scopease-vs-email-and-google-docs/">Email &amp; Docs vs Scopease</a></div>
+    <div><p class="footer-title">Company</p><a href="/contact/">Contact</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a>{publishedPosts.length > 0 && <a href="/blog/">Blog</a>}</div>
+    <div><p class="footer-title">Start</p><a href={`${APP_URL}/signup`}>Protect a project</a><a href={`${APP_URL}/login`}>Log in</a></div>
   </div>
   <div class="base"><span>© 2026 Scopease</span><span class="mono">Draw the line.</span></div>
 </footer>
+{cfEnabled && (
+  <Fragment
+    set:html={`<!-- If Cloudflare's automatic Web Analytics injection is ever turned on as well, the beacon will load twice. --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: CF_BEACON_TOKEN })}'></script>`}
+  />
+)}
 </body>
 </html>

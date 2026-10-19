@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingCards from '../components/PricingCards.astro';
+import { APP_URL } from '../config/site';
+
+const title = 'Client Approval Links: No Client Account | Scopease';
+const canonical = 'https://www.scopease.xyz/approval-links/';
+
+const faqs = [
+  {
+    q: 'Does my client need a Scopease account?',
+    a: 'No client account required. They open the private link in their browser and approve or decline.',
+  },
+  {
+    q: 'Can a client decline?',
+    a: 'Yes. They can decline and leave a note. Declines are recorded and never reach the invoice.',
+  },
+  {
+    q: 'Is an approval link a legal signature?',
+    a: 'It\'s a timestamped record of your client\'s decision. Scopease doesn\'t provide legal advice. If you need a formally signed contract, use one alongside it.',
+  },
+  {
+    q: 'Can Scopease collect the payment too?',
+    a: 'Scopease supports invoices and a Razorpay-powered payment flow for supported accounts. It tracks payment status, but it is not escrow and does not guarantee payment.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': 'https://www.scopease.xyz/approval-links/#webpage',
+      name: title,
+      url: canonical,
+      isPartOf: { '@id': 'https://www.scopease.xyz/#website' },
+      about: { '@id': 'https://www.scopease.xyz/#software' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+        { '@type': 'ListItem', position: 2, name: 'Approval links', item: canonical },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+<BaseLayout
+  title={title}
+  description="Send your client one private link. They review the scope or change order, see the price and timeline, and approve or decline."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  solidNav
+>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Approval links</p>
+        <h1>One link. Your client says yes or no.</h1>
+        <p class="lede">Clients don't want another portal to learn. They'll click a link, read one page, and press a button. Scopease approval links are built for exactly that, for the original scope and for every change after it.</p>
+        <div class="hero-ctas" style="justify-content:flex-start">
+          <a class="btn btn-primary" href={`${APP_URL}/signup`}>Start free</a>
+          <a class="btn btn-secondary" href="/change-orders/">How change orders work</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>What is a client approval link?</h2>
+        <p>A client approval link is a private link where your client can review the scope or change request and approve it. In Scopease, the link lives on app.scopease.xyz and shows what's included, the price and the timeline on one page. The client can approve or decline with a note, and each decision is saved with a date and time.</p>
+      </div>
+    </section>
+
+    <section class="client-sec">
+      <div class="wrap">
+        <h2>What your client sees</h2>
+        <div class="crail">
+          <div><p class="n">01<em>.</em></p><p><strong>Open</strong>. A private link: app.scopease.xyz/a/…. Opens instantly, no password.</p></div>
+          <div class="bar" aria-hidden="true"></div>
+          <div><p class="n">02<em>.</em></p><p><strong>Review</strong>. The scope or change, its cost, its timeline, and what's included.</p></div>
+          <div class="bar" aria-hidden="true"></div>
+          <div><p class="n">03<em>.</em></p><p><strong>Decide</strong>. Approve, or decline and leave a note. You're notified, and the decision is timestamped.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>What you get</h2>
+        <ul class="inner-list">
+          <li>A frozen baseline: the original scope your client approved, which doesn't quietly move.</li>
+          <li>A timestamped record of every approval and decline, so "what did we agree?" takes seconds to answer.</li>
+          <li>An invoice built from approved items only. Approved = billable.</li>
+          <li>Decisions out of scattered WhatsApp and email threads.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Why not just ask for a "yes" over email?</h2>
+        <p>You can, and plenty of freelancers do. It works until the thread hits 40 messages, the scope has three versions in three attachments, and nobody's sure which "sounds good" applied to which version. An approval link ties one decision to one exact version of the scope or change, with the price and timeline on the same page. For the full picture, read <a href="/scopease-vs-email-and-google-docs/">Scopease vs managing scope in email and Google Docs</a>.</p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Approval links for scope and for change orders</h2>
+        <p>The first link goes out with the original scope: deliverables, price, revision allowance. Once it's approved, that's your baseline. Every later request becomes a change order with its own link, measured against that baseline. It's the same flow every time, so your client only has to learn it once.</p>
+      </div>
+    </section>
+
+    <section class="ch-price" id="pricing">
+      <div class="wrap center">
+        <h2>Pricing</h2>
+      </div>
+      <div class="wrap">
+        <PricingCards />
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Approval link questions</h2>
+        {faqs.map((f) => (
+          <>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </>
+        ))}
+      </div>
+    </section>
+
+    <section class="inner-cta">
+      <div class="wrap inner-narrow">
+        <h2>Send your first approval link today.</h2>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={`${APP_URL}/signup`}>Protect a project</a></p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

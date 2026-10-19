@@ -1,5 +1,8 @@
 ---
 // 01 SCOPE
+import { Picture } from 'astro:assets';
+import scopeStack from '../assets/images/scope-stack.png';
+import approvalSeal from '../assets/images/approval-seal.png';
 ---
 <section class="ch-scope grain" id="scope" aria-labelledby="scopeH">
   <div class="bp" aria-hidden="true"></div>
@@ -8,15 +11,15 @@
     <h2 id="scopeH">Start with project scope locking before the first extra request.</h2>
     <p class="lede">Scopease gives freelancers one clean baseline: deliverables, price, revision allowance, and a private client approval link. Once the client approves, every later request is measured against the same record.</p>
     <div class="scope-stage" id="scopeStage">
-      <img class="scope-photo" src="/images/scope-stack.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1448" height="1086">
+      <Picture class="scope-photo" pictureAttributes={{ class: 'scope-photo', 'aria-hidden': 'true' }} src={scopeStack} formats={['avif', 'webp']} widths={[480, 800, 1200, 1448]} sizes="500px" alt=" " width={1448} height={1086} loading="lazy" decoding="async" />
       <div class="scope-doc scope-main" id="scopeDoc">
         <span class="mono" style="color:var(--ink-3)">Scope document · Northstar Coffee</span>
-        <h3>Website redesign</h3>
+        <p class="doc-heading">Website redesign</p>
         <ul><li class="checkline"><span class="ck">✓</span>5-page marketing website</li>
           <li class="checkline"><span class="ck">✓</span>CMS setup</li><li class="checkline"><span class="ck">✓</span>Contact form</li>
           <li class="checkline"><span class="ck">✓</span>2 revision rounds</li></ul>
         <div class="doc-total"><span class="mono" style="color:var(--ink-2)">Base price</span><b class="num">$2,800</b></div>
-        <div class="link-chip" id="scopeLink">⧉ scopease.xyz/a/northstar-8x2 <span style="opacity:.55">· private link · no account needed</span></div>
+        <div class="link-chip" id="scopeLink">⧉ app.scopease.xyz/a/northstar-8x2 <span style="opacity:.55">· private link · no account needed</span></div>
         <div class="locked-band" id="lockedBand"><span class="st st-lock"><i></i>Original scope locked</span><span class="mono">Aug 22, 2026 · 10:41 AM</span></div>
         <svg class="boundary" viewBox="0 0 640 620" preserveAspectRatio="none" aria-hidden="true">
           <rect id="scopeBoundary" x="8" y="8" width="624" height="604" rx="34" fill="none" stroke="#315CFF" stroke-width="2.5"/>
@@ -25,7 +28,7 @@
       <div class="client-layer" id="clientLayer"><span class="mono" style="color:var(--ink-3)">Client view · private link</span>
         <p style="font-size:20px;font-weight:600;margin:8px 0">Approve this scope?</p>
         <p style="font-size:14px;color:var(--ink-2);margin:0">5-page site · CMS · contact form · 2 revisions — <b class="num">$2,800</b></p></div>
-      <img class="seal seal-photo" id="scopeSeal" src="/images/approval-seal.png" alt="Green approval seal" loading="lazy" decoding="async" width="1254" height="1254">
+      <Picture class="seal seal-photo" pictureAttributes={{ class: 'seal seal-photo', id: 'scopeSeal' }} src={approvalSeal} formats={['avif', 'webp']} widths={[480, 800, 1200, 1254]} sizes="132px" alt="Green approval seal" width={1254} height={1254} loading="lazy" decoding="async" />
       <span class="orbit" style="left:-150px;top:120px">2 revisions included</span>
       <span class="orbit" style="right:-140px;top:200px">$2,800 base price</span>
       <span class="orbit" style="left:-130px;top:330px">Approved Aug 22</span>

@@ -1,5 +1,7 @@
 ---
 // 06 INVOICE
+import { Picture } from 'astro:assets';
+import projectLedger from '../assets/images/project-ledger.png';
 ---
 <section class="ch-invoice" id="invoice" aria-labelledby="invH">
   <div class="invoice-field">
@@ -15,7 +17,7 @@
       <span class="side-tok" id="tok3" style="left:-30px;top:330px">CHANGE 03 · +$480 ✓</span>
       <div class="inv-split">
       <figure class="ledger-dock rv">
-        <img src="/images/project-ledger.png" alt="Project ledger sheet with approval rows" loading="lazy" decoding="async" width="1448" height="1086">
+        <Picture src={projectLedger} formats={['avif', 'webp']} widths={[480, 800, 1200, 1448]} sizes="(max-width: 899px) 92vw, 520px" alt="Project ledger sheet with approval rows" width={1448} height={1086} loading="lazy" decoding="async" />
         <figcaption class="mono">Project ledger · every approval lives here first</figcaption>
       </figure>
       <div class="invoice" id="invoiceDoc" role="img" aria-label="Invoice INV-014 assembling from approved history, total $3,680.">

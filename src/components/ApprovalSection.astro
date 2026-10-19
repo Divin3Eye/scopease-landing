@@ -1,18 +1,22 @@
 ---
 // 04 APPROVAL
+import { Picture } from 'astro:assets';
+import approvalSeal from '../assets/images/approval-seal.png';
+import logo from '../assets/images/logo.png';
 ---
 <section class="ch-approve grain" id="approval" aria-labelledby="apprH">
   <div class="wrap center">
     <p class="eyebrow" style="text-align:center">04 / Make the decision easy</p>
     <h2 id="apprH">Give clients a simple yes or no.</h2>
     <p class="lede">Price and timeline are visible together. One decision. No portal to learn.</p>
+    <p class="section-more"><a href="/approval-links/">How approval links work →</a></p>
     <div class="approve-card" id="approveCard" aria-live="polite">
-      <img class="big-seal seal-photo" id="bigSeal" src="/images/approval-seal.png" alt="Green approval seal" loading="lazy" decoding="async" width="1254" height="1254">
+      <Picture class="big-seal seal-photo" pictureAttributes={{ class: 'big-seal seal-photo', id: 'bigSeal' }} src={approvalSeal} formats={['avif', 'webp']} widths={[480, 800, 1200, 1254]} sizes="132px" alt="Green approval seal" width={1254} height={1254} loading="lazy" decoding="async" />
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-        <span class="brand brand-sm" style="font-size:15px"><span class="brand-tile" aria-hidden="true"><img class="brand-img" src="/images/logo.png" alt="" width="1145" height="767"></span>Scopease</span>
+        <span class="brand brand-sm" style="font-size:15px"><span class="brand-tile" aria-hidden="true"><Picture class="brand-img" src={logo} formats={['avif', 'webp']} widths={[48, 64, 96]} sizes="24px" alt=" " width={96} height={64} loading="lazy" decoding="async" /></span>Scopease</span>
         <span class="mono" style="color:var(--ink-3);font-size:10px">Private link · no account required</span></div>
       <p class="mono" style="color:var(--blue-dark);margin:22px 0 0">Change 03</p>
-      <h3>Add pricing calculator</h3>
+      <p class="doc-heading appr-heading">Add pricing calculator</p>
       <div class="appr-panels"><div class="cell"><span>Added cost</span><br><b class="num">+$480</b></div>
         <div class="cell"><span>Added timeline</span><br><b class="num">+3 working days</b></div></div>
       <button class="btn btn-primary appr-btn" id="apprBtn" type="button">Approve change</button>
