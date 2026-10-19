@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import { getPublishedPosts, isoDate, postUrl } from '../../lib/posts';
 import { APP_URL, NEWSLETTER_NAME, SITE_URL } from '../../config/site';
 import { render } from 'astro:content';
@@ -52,6 +53,7 @@ const jsonLd = {
         </div>
       </div>
     </article>
+    <NewsletterSignup headingLevel={3} />
     <section class="inner-cta">
       <div class="wrap inner-narrow">
         <p>Scopease locks your scope, turns extra requests into priced change orders, and gets client approval through a private link. Free for 1 project.</p>

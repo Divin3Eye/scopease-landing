@@ -26,6 +26,7 @@ Key facts:
 
 - [Scopease vs managing scope in email and Google Docs](https://www.scopease.xyz/scopease-vs-email-and-google-docs/): An honest comparison, including how to run the same process without Scopease
 - [Blog](https://www.scopease.xyz/blog/): Practical posts and newsletter reposts on scope creep, change orders, client approvals, and invoicing extra work
+- [I charged $300 for "can we switch to Astro?"](https://www.scopease.xyz/blog/switch-to-astro-300/): A client asked to move a site from Next.js to Astro; it was priced as a $300 change order
 
 ## Policies
 

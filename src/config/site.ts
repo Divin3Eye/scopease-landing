@@ -9,4 +9,4 @@ export const BEEHIIV_FORM_ID = "__" + "BEEHIIV_FORM_ID" + "__";
 export const isSet = (v: string) =>
   typeof v === "string" && v.length > 0 && !(v.startsWith("__") && v.endsWith("__"));
 
-export const SITE_LASTMOD = "2026-10-19";
+export const SITE_LASTMOD = "2026-10-20";
