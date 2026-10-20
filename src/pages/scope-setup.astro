@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Done-for-you Scope Setup: $79, back in 48 hours | Scopease';
+const canonical = 'https://www.scopease.xyz/scope-setup/';
+const body = [
+  'Hey Sumit, I want a Scope Setup.',
+  '',
+  'Name:',
+  'What I do (design, dev, copy, etc):',
+  'Client / project:',
+  'Rough budget and deadline:',
+  'The brief (paste it, or attach the messy doc / chat screenshots):',
+].join('\n');
+const cta = `mailto:hello@scopease.xyz?subject=Scope%20Setup&body=${encodeURIComponent(body)}`;
+
+const faqs = [
+  { q: 'Is this a real person or some AI thing?', a: "It's me, Sumit. I read your brief, I write the scope, I set up the project. That's why there are only 5 spots a week." },
+  { q: 'What if my brief is a total mess?', a: "Good. That's the point. Send the WhatsApp screenshots, the voice note transcript, the half page doc. If something's unclear I'll ask you one round of questions, then I lock it." },
+  { q: 'How do I pay?', a: "Email me your brief with the button below. I'll confirm your spot and send a payment link for $79. The 48 hours start once it's paid." },
+  { q: "What happens after the 6 months of Pro?", a: "Nothing sneaky. You drop back to the free plan unless you decide to pay for Pro. Your projects and approvals stay where they are." },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Service', name: 'Done-for-you Scope Setup', url: canonical, provider: { '@id': 'https://www.scopease.xyz/#software' },
+      offers: { '@type': 'Offer', price: '79', priceCurrency: 'USD' } },
+    { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+---
+<BaseLayout
+  title={title}
+  description="Send me your messy client brief. In 48 hours you get a locked scope, a change order price list, and your Scopease project ready to send. $79, 5 spots a week."
+  canonical={canonical}
+  jsonLd={jsonLd}
+  solidNav
+>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Done-for-you Scope Setup · 5 spots this week</p>
+        <h1>Stop doing free work. I'll lock your scope for you.</h1>
+        <p class="lede">You know the drill. Vague brief, "small tweak", then another one, and suddenly you're three weeks deep on a two week job for the same money. Send me the brief. In 48 hours you get a scope your client can actually say yes to, and a price for everything that isn't in it.</p>
+        <div class="hero-ctas" style="justify-content:flex-start">
+          <a class="btn btn-primary" href={cta}>Grab a spot for $79</a>
+          <a class="btn btn-secondary" href="#how">How it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Who it's for</h2>
+        <p>Freelance designers, devs, writers, anyone billing per project. You've got a client (or one about to sign), the brief is fuzzy, and you hate writing scope docs. Or you've been burned by scope creep before and don't want to wing it again.</p>
+        <p>Not for agencies with a PM team. You already have this.</p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap">
+        <h2 class="inner-h">What you get</h2>
+        <div class="inner-cards">
+          <article class="inner-card"><p class="mono">Locked scope</p><p>Deliverables, revision rounds, what's excluded, and the timeline. Written plainly so nobody can "interpret" it later.</p></article>
+          <article class="inner-card"><p class="mono">Change order price list</p><p>Prices for the stuff clients always ask for next. Extra page, extra round, rush delivery. So you never quote on the spot again.</p></article>
+          <article class="inner-card"><p class="mono">Project set up</p><p>Your Scopease project built and ready. You hit send, your client approves it through a private link.</p></article>
+          <article class="inner-card"><p class="mono">6 months of Pro</p><p>Unlimited projects and change orders for half a year, included.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block" id="how">
+      <div class="wrap inner-narrow">
+        <h2>How it works</h2>
+        <ol class="inner-steps">
+          <li>Email me your brief. Paste it, attach it, screenshot it. Mess is fine.</li>
+          <li>I confirm your spot and send the $79 payment link. Once paid, the 48 hour clock starts.</li>
+          <li>You get the scope doc, the price list and your project ready to send. Send it, get the approval, start work.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>The price</h2>
+        <div class="inner-card">
+          <p><strong>$79 one-time.</strong> No subscription, no upsell call.</p>
+          <p>I do these by hand, so it's 5 spots this week. When they're gone, they're gone till next week.</p>
+          <p>If it stops even one unpaid revision round, it paid for itself.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Questions</h2>
+        {faqs.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+      </div>
+    </section>
+
+    <section class="inner-cta">
+      <div class="wrap inner-narrow">
+        <h2>Send me the brief. I'll handle the boring part.</h2>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={cta}>Email me your brief</a></p>
+        <p>Or write to hello@scopease.xyz with the subject "Scope Setup".</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
