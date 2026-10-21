@@ -49,7 +49,7 @@ const jsonLd = {
             <a class="btn btn-secondary" href={setup} data-cta="calc_setup">Have us set it up ($79)</a>
           </p>
           <p class="scc-note">First 10 new signups get 6 months of Pro free, automatically. No code needed.</p>
-          <p><a id="share" href="#">Share your number on X</a></p>
+          <p><a id="share" href="#" target="_blank" rel="noopener">Share your number on X</a></p>
         </div>
       </div>
     </section>
@@ -81,7 +81,7 @@ const jsonLd = {
   const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
   const fmt = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
   const params = new URLSearchParams(location.search);
-  for (const k of ['rate', 'hours', 'projects']) { const v = params.get(k); if (v) $(k).value = v; }
+  for (const k of ['rate', 'hours', 'projects']) { const v = params.get(k); if (v !== null && v.trim() !== '' && Number.isFinite(+v) && +v >= 0) $(k).value = String(+v); }
   function calc() {
     const r = Math.max(0, +$('rate').value || 0), h = Math.max(0, +$('hours').value || 0), p = Math.max(0, +$('projects').value || 0);
     const per = r * h, year = per * p;
@@ -90,7 +90,9 @@ const jsonLd = {
     const x = year / 144;
     $('compare').textContent = x >= 1 ? `Scopease Pro is $144 a year. That's ${Math.round(x)}x less than what you're leaking.` : 'Even small leaks add up. Lock the scope before the next one.';
     const url = `https://www.scopease.xyz/tools/scope-creep-calculator/?rate=${r}&hours=${h}&projects=${p}&utm_source=x&utm_medium=social&utm_campaign=scope_creep_calculator&utm_content=share`;
-    const text = `Just found out scope creep costs me ${fmt(year)} a year. Ouch. Check yours:`;
+    const text = year > 0 ? `Just found out scope creep costs me ${fmt(year)} a year. Ouch. Check yours:` : 'How much is scope creep costing you? Check yours:';
+    const q = new URLSearchParams(location.search); q.set('rate', String(r)); q.set('hours', String(h)); q.set('projects', String(p));
+    history.replaceState(null, '', `${location.pathname}?${q.toString()}`);
     ($('share') as unknown as HTMLAnchorElement).href = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
   }
   ['rate', 'hours', 'projects'].forEach((k) => $(k).addEventListener('input', calc));

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'Free Tools for Freelancers | Scopease';
+const description = 'Free tools for freelancers who are tired of doing extra work for nothing. No signup, just put in your numbers.';
+const canonical = 'https://www.scopease.xyz/tools/';
+
+const tools = [
+  {
+    name: 'Scope Creep Cost Calculator',
+    href: '/tools/scope-creep-calculator/',
+    blurb: 'Put in your rate and the free extras you did, and see what scope creep actually cost you this year.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: 'Free tools for freelancers', url: canonical, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: canonical } ] },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Free tools</p>
+        <h1>Small tools for freelancers</h1>
+        <p class="lede">Stuff we built because we needed it too. Free, no signup, takes a minute.</p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <ul class="tool-grid">
+          {tools.map((t) => (
+            <li>
+              <a class="tool-card" href={t.href}>
+                <h2>{t.name}</h2>
+                <p>{t.blurb}</p>
+                <span class="tool-go">Open the tool →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="tool-more">More coming. Got an idea for one? <a href="/contact/">Tell us</a>.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .tool-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .tool-card { display: flex; flex-direction: column; gap: .6rem; height: 100%; padding: 1.4rem; border: 1px solid currentColor; border-radius: 12px; text-decoration: none; color: inherit; transition: transform .18s, box-shadow .18s; }
+  .tool-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(23,34,29,.08); }
+  .tool-card h2 { margin: 0; font-size: 1.25rem; }
+  .tool-card p { margin: 0; }
+  .tool-go { margin-top: auto; font-weight: 600; color: var(--blue, #315cff); }
+  .tool-more { margin-top: 1.5rem; }
+</style>
