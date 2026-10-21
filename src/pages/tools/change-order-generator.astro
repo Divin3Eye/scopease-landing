@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_URL } from '../../config/site';
+
+const title = 'Free Change Order Generator for Freelancers (No Signup)';
+const description = 'Free change order template generator for freelancers. Fill in the extra work, price and new deadline, get a clean change order. Copy it, print it, save as PDF or share a link.';
+const canonical = 'https://www.scopease.xyz/tools/change-order-generator/';
+const utm = 'utm_source=scopease_site&utm_medium=free_tool&utm_campaign=change_order_generator';
+const signupTop = `${APP_URL}/signup?${utm}&utm_content=hero_cta`;
+const signup = `${APP_URL}/signup?${utm}&utm_content=result_cta`;
+const signupBottom = `${APP_URL}/signup?${utm}&utm_content=bottom_cta`;
+const docLink = `https://www.scopease.xyz/?${utm}&utm_content=document_footer`;
+const setup = `/scope-setup/?${utm}&utm_content=setup_cta`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebApplication', name: 'Change Order Generator', url: canonical, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Change Order Generator', item: canonical } ] },
+    { '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'What is a change order for freelancers?', acceptedAnswer: { '@type': 'Answer', text: 'A short written agreement that describes work outside the original scope, what it costs, and how it moves the deadline. The client approves it before you start the extra work.' } },
+      { '@type': 'Question', name: 'What should a change order include?', acceptedAnswer: { '@type': 'Answer', text: 'The original scope, the requested change, the extra hours or fixed price, the timeline impact, the date, and a place for the client to approve it.' } },
+      { '@type': 'Question', name: 'Is this change order generator free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. No signup. Everything runs in your browser and nothing is sent to a server. Copy the text, print it, save it as a PDF or share a link.' } } ] },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain no-print">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Free tool</p>
+        <h1>Change order generator</h1>
+        <p class="lede">Client asked for "one more small thing"? Don't just do it. Put a price and a date on it. Fill this in, send the change order, start when they say yes. No signup, nothing leaves your browser.</p>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-secondary" href={signupTop} data-cta="cog_signup_hero">Or track change orders in Scopease, free</a></p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap cog-grid">
+        <form id="cog" class="cog-form no-print" onsubmit="return false">
+          <label>Your name or business<input id="from" placeholder="Priya Design Studio" /></label>
+          <label>Client<input id="client" placeholder="Acme Co." /></label>
+          <label>Project<input id="project" placeholder="Website redesign" /></label>
+          <label>Original scope (short)<textarea id="scope" rows="3" placeholder="5 page marketing site, 2 revision rounds, launch by Nov 15"></textarea></label>
+          <label>Requested change<textarea id="change" rows="3" placeholder="Add a blog with 3 templates and CMS setup"></textarea></label>
+          <div class="cog-row">
+            <label>Pricing<select id="mode"><option value="hourly">Hourly</option><option value="fixed">Fixed price</option></select></label>
+            <label>Currency<input id="cur" value="$" maxlength="4" /></label>
+          </div>
+          <div class="cog-row">
+            <label id="hoursWrap">Extra hours<input type="number" id="hours" min="0" step="0.5" value="6" inputmode="decimal" /></label>
+            <label id="rateWrap">Hourly rate<input type="number" id="rate" min="0" step="1" value="60" inputmode="decimal" /></label>
+            <label id="fixedWrap" hidden>Fixed price<input type="number" id="fixed" min="0" step="1" value="400" inputmode="decimal" /></label>
+          </div>
+          <label>Timeline impact<input id="timeline" placeholder="Launch moves from Nov 15 to Nov 22" /></label>
+          <label>Date<input type="date" id="date" /></label>
+        </form>
+
+        <div class="cog-out">
+          <div class="cog-actions no-print">
+            <button type="button" class="btn btn-primary" id="copy">Copy as text</button>
+            <button type="button" class="btn btn-secondary" id="print">Print / Save as PDF</button>
+            <button type="button" class="btn btn-secondary" id="share">Copy share link</button>
+            <span id="status" class="cog-status" aria-live="polite"></span>
+          </div>
+          <article id="doc" class="cog-doc" aria-label="Change order preview">
+            <header>
+              <p class="cog-kicker">Change order</p>
+              <h2 id="dProject">Project</h2>
+              <p class="cog-meta"><span>From: <b id="dFrom"></b></span><span>To: <b id="dClient"></b></span><span>Date: <b id="dDate"></b></span></p>
+            </header>
+            <h3>Original scope</h3><p id="dScope"></p>
+            <h3>Requested change</h3><p id="dChange"></p>
+            <h3>Cost</h3><p id="dCost"></p>
+            <h3>Timeline impact</h3><p id="dTimeline"></p>
+            <h3>Terms</h3><p>This work is outside the original scope. Work starts once this change order is approved. Everything else in the original agreement stays the same.</p>
+            <div class="cog-sign"><div><span></span>Client approval</div><div><span></span>Date</div></div>
+            <p class="cog-made">Made with <a href={docLink}>Scopease</a>, scope locking for freelancers</p>
+          </article>
+          <div class="cog-cta no-print">
+            <p><b>Sending these by hand every time gets old.</b> Scopease locks the scope, gets client approval with one link, and turns approved change orders into the invoice. Free to start. First 10 new signups get 6 months of Pro free, automatically.</p>
+            <p class="hero-ctas" style="justify-content:flex-start">
+              <a class="btn btn-primary" href={signup} data-cta="cog_signup">Start free</a>
+              <a class="btn btn-secondary" href={setup} data-cta="cog_setup">Have us set it up ($79)</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block no-print">
+      <div class="wrap inner-narrow">
+        <h2>When to send a change order</h2>
+        <p>Any time the ask wasn't in what the client approved. New page, extra revision round, "can it also do X". Small doesn't mean free. If you'd bill a stranger for it, write it up.</p>
+        <h2>How to send it without it being weird</h2>
+        <p>Keep it short and boring. Here's the change, here's the price, here's the new date, reply yes and I'll start. Most clients are fine with it. The ones who aren't were going to be a problem anyway.</p>
+        <p>Curious what the freebies already cost you? Try the <a href="/tools/scope-creep-calculator/">scope creep calculator</a>. Want the whole flow handled? See how <a href="/change-orders/">change orders work in Scopease</a>.</p>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={signupBottom} data-cta="cog_signup_bottom">Lock your next scope free</a></p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .cog-grid { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
+  @media (max-width: 860px) { .cog-grid { grid-template-columns: 1fr; } }
+  .cog-form { display: grid; gap: 1rem; }
+  .cog-form label { display: grid; gap: .35rem; font-weight: 600; flex: 1; }
+  .cog-form input, .cog-form textarea, .cog-form select { font: inherit; padding: .65rem .8rem; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; width: 100%; box-sizing: border-box; }
+  .cog-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .cog-row label[hidden] { display: none; }
+  .cog-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+  .cog-status { font-size: .9rem; opacity: .8; }
+  .cog-doc { background: #fff; color: #1a1a1a; border: 1px solid #ddd; border-radius: 12px; padding: 2rem; font-size: .95rem; line-height: 1.5; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  .cog-doc h2 { margin: .2rem 0 .6rem; font-size: 1.5rem; color: #111; }
+  .cog-doc h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #666; margin: 1.2rem 0 .3rem; }
+  .cog-doc p { margin: 0; white-space: pre-wrap; }
+  .cog-kicker { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: #888; }
+  .cog-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; color: #444; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
+  #dCost { font-size: 1.15rem; font-weight: 700; color: #111; }
+  .cog-sign { display: flex; gap: 2rem; margin-top: 2.5rem; }
+  .cog-sign div { flex: 1; font-size: .8rem; color: #666; }
+  .cog-sign span { display: block; border-bottom: 1px solid #999; height: 2rem; margin-bottom: .3rem; }
+  .cog-made { margin-top: 2rem !important; font-size: .75rem; color: #999; text-align: right; }
+  .cog-made a { color: #777; }
+  .cog-cta { margin-top: 1.5rem; padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  @media print {
+    :global(body *) { visibility: hidden; }
+    .cog-doc, .cog-doc * { visibility: visible; }
+    .cog-doc { position: absolute; left: 0; top: 0; width: 100%; border: 0; box-shadow: none; padding: 0; }
+    @page { margin: 18mm; }
+  }
+</style>
+
+<script>
+  const F = ['from', 'client', 'project', 'scope', 'change', 'mode', 'cur', 'hours', 'rate', 'fixed', 'timeline', 'date'];
+  const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const set = (id: string, t: string) => { el(id).textContent = t; };
+  const params = new URLSearchParams(location.search);
+  for (const k of F) { const v = params.get(k); if (v !== null) el(k).value = v.slice(0, 2000); }
+  if (!el('date').value) el('date').value = new Date().toISOString().slice(0, 10);
+  const money = (n: number, c: string) => c + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const or = (v: string, d: string) => v.trim() || d;
+
+  function state() {
+    const v: Record<string, string> = {}; for (const k of F) v[k] = el(k).value; return v;
+  }
+  function cost(v: Record<string, string>) {
+    const c = v.cur || '$';
+    if (v.mode === 'fixed') return `${money(Math.max(0, +v.fixed || 0), c)} fixed price`;
+    const h = Math.max(0, +v.hours || 0), r = Math.max(0, +v.rate || 0);
+    return `${money(h * r, c)} (${h} hours at ${money(r, c)}/hour)`;
+  }
+  function fmtDate(d: string) {
+    const t = new Date(d + 'T00:00:00'); return isNaN(+t) ? d : t.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  function shareUrl() {
+    const q = new URLSearchParams(); const v = state();
+    for (const k of F) if (v[k]) q.set(k, v[k]);
+    return `${location.origin}${location.pathname}?${q.toString()}`;
+  }
+  function render() {
+    const v = state();
+    const fixed = v.mode === 'fixed';
+    el('hoursWrap').hidden = fixed; el('rateWrap').hidden = fixed; el('fixedWrap').hidden = !fixed;
+    set('dProject', or(v.project, 'Project name'));
+    set('dFrom', or(v.from, 'Your name'));
+    set('dClient', or(v.client, 'Client'));
+    set('dDate', fmtDate(v.date));
+    set('dScope', or(v.scope, 'What the client originally approved.'));
+    set('dChange', or(v.change, 'What the client is asking for now.'));
+    set('dCost', cost(v));
+    set('dTimeline', or(v.timeline, 'No change to the deadline.'));
+    history.replaceState(null, '', shareUrl().replace(location.origin, ''));
+  }
+  function asText() {
+    const v = state();
+    return [
+      `CHANGE ORDER: ${or(v.project, 'Project')}`,
+      `From: ${or(v.from, 'Your name')}`, `To: ${or(v.client, 'Client')}`, `Date: ${fmtDate(v.date)}`, '',
+      'Original scope:', or(v.scope, '-'), '',
+      'Requested change:', or(v.change, '-'), '',
+      `Cost: ${cost(v)}`, '',
+      `Timeline impact: ${or(v.timeline, 'No change to the deadline.')}`, '',
+      'This work is outside the original scope. Work starts once this change order is approved. Everything else in the original agreement stays the same.', '',
+      'Approved by: ____________________   Date: __________', '',
+      'Made with Scopease (https://www.scopease.xyz)',
+    ].join('\n');
+  }
+  const flash = (t: string) => { set('status', t); setTimeout(() => set('status', ''), 2500); };
+  async function copy(t: string, ok: string) {
+    try { await navigator.clipboard.writeText(t); flash(ok); } catch { window.prompt('Copy this:', t); }
+  }
+  document.getElementById('copy')!.addEventListener('click', () => copy(asText(), 'Copied. Paste it into your email.'));
+  document.getElementById('share')!.addEventListener('click', () => copy(shareUrl(), 'Link copied. Anyone with it sees this exact change order.'));
+  document.getElementById('print')!.addEventListener('click', () => window.print());
+  F.forEach((k) => { el(k).addEventListener('input', render); el(k).addEventListener('change', render); });
+  render();
+</script>
