@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_URL } from '../../config/site';
+
+const title = 'Scope Creep Cost Calculator for Freelancers (Free)';
+const description = 'Free scope creep calculator. Put in your rate and the "quick extras" you did for free. See how much money you gave away this project and this year.';
+const canonical = 'https://www.scopease.xyz/tools/scope-creep-calculator/';
+const utm = 'utm_source=scopease_site&utm_medium=free_tool&utm_campaign=scope_creep_calculator';
+const signup = `${APP_URL}/signup?${utm}&utm_content=result_cta`;
+const signupTop = `${APP_URL}/signup?${utm}&utm_content=hero_cta`;
+const setup = `/scope-setup/?${utm}&utm_content=setup_cta`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebApplication', name: 'Scope Creep Cost Calculator', url: canonical, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Scope Creep Calculator', item: canonical } ] },
+    { '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'How do I calculate the cost of scope creep?', acceptedAnswer: { '@type': 'Answer', text: 'Multiply the unbilled extra hours on a project by your hourly rate. Then multiply by how many projects you run a year. That is the money you gave away.' } },
+      { '@type': 'Question', name: 'How do I stop scope creep as a freelancer?', acceptedAnswer: { '@type': 'Answer', text: 'Lock the scope in writing, get the client to approve it, and turn every extra request into a priced change order they approve before you start the work.' } } ] },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Free tool</p>
+        <h1>How much is scope creep costing you?</h1>
+        <p class="lede">"Can you just quickly..." Yeah. Those add up. Put in your numbers and see what you actually gave away. Takes 20 seconds, no signup.</p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <form id="scc" class="scc" onsubmit="return false">
+          <label>Your hourly rate ($)<input type="number" id="rate" min="0" step="1" value="60" inputmode="decimal" /></label>
+          <label>Unpaid extra hours on a typical project<input type="number" id="hours" min="0" step="0.5" value="8" inputmode="decimal" /></label>
+          <label>Projects per year<input type="number" id="projects" min="0" step="1" value="10" inputmode="numeric" /></label>
+        </form>
+        <div class="scc-result" aria-live="polite">
+          <p>Per project you gave away <strong id="perProject">$480</strong>.</p>
+          <p class="scc-big">That's <strong id="perYear">$4,800</strong> a year.</p>
+          <p id="compare">Scopease Pro is $144 a year. That's 33x less than what you're leaking.</p>
+          <p class="hero-ctas" style="justify-content:flex-start">
+            <a class="btn btn-primary" href={signup} data-cta="calc_signup">Stop the leak, start free</a>
+            <a class="btn btn-secondary" href={setup} data-cta="calc_setup">Have us set it up ($79)</a>
+          </p>
+          <p class="scc-note">First 10 new signups get 6 months of Pro free, automatically. No code needed.</p>
+          <p><a id="share" href="#">Share your number on X</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Why this number is probably low</h2>
+        <p>Most of us only count the hours we remember. The extra revision round, the "small" copy tweak, the 40 minute call about a feature that was never in the brief. And the hours you did count were probably your cheapest ones. The real cost is the next client you didn't have time to take.</p>
+        <h2>How to stop it without being the difficult freelancer</h2>
+        <p>Write the scope down. Get the client to approve that exact version. When something new shows up, send a change order with a price and a date, and only start once they say yes. No awkward money talk, it's just the process.</p>
+        <p>That's what Scopease does: locked scope, client approval links, and change orders that flow into the invoice. Free to start. If you'd rather not touch setup at all, <a href={setup}>we'll set up your first project for $79</a>.</p>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={signupTop} data-cta="calc_signup_bottom">Lock your next scope free</a></p>
+        <p>More: <a href="/change-orders/">change orders</a>, <a href="/approval-links/">approval links</a>.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .scc { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+  .scc label { display: grid; gap: .35rem; font-weight: 600; }
+  .scc input { font: inherit; padding: .7rem .8rem; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; max-width: 16rem; }
+  .scc-result { padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .scc-big { font-size: 1.6rem; }
+  .scc-note { font-size: .9rem; opacity: .8; }
+</style>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const fmt = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+  const params = new URLSearchParams(location.search);
+  for (const k of ['rate', 'hours', 'projects']) { const v = params.get(k); if (v) $(k).value = v; }
+  function calc() {
+    const r = Math.max(0, +$('rate').value || 0), h = Math.max(0, +$('hours').value || 0), p = Math.max(0, +$('projects').value || 0);
+    const per = r * h, year = per * p;
+    $('perProject').textContent = fmt(per);
+    $('perYear').textContent = fmt(year);
+    const x = year / 144;
+    $('compare').textContent = x >= 1 ? `Scopease Pro is $144 a year. That's ${Math.round(x)}x less than what you're leaking.` : 'Even small leaks add up. Lock the scope before the next one.';
+    const url = `https://www.scopease.xyz/tools/scope-creep-calculator/?rate=${r}&hours=${h}&projects=${p}&utm_source=x&utm_medium=social&utm_campaign=scope_creep_calculator&utm_content=share`;
+    const text = `Just found out scope creep costs me ${fmt(year)} a year. Ouch. Check yours:`;
+    ($('share') as unknown as HTMLAnchorElement).href = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+  }
+  ['rate', 'hours', 'projects'].forEach((k) => $(k).addEventListener('input', calc));
+  calc();
+</script>
