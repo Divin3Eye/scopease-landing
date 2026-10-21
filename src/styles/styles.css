@@ -232,3 +232,7 @@ picture.hero-photo img,picture.scope-photo img,picture.deck-anchor img,picture.f
 @media (max-width:899px){
   .inner-hero{padding:120px 0 36px}
 }
+@media (min-width:900px) and (max-width:1280px){
+  .nav-links{gap:0}
+  .nav-links a{padding:8px 8px;font-size:13px}
+}
