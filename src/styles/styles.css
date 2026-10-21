@@ -236,3 +236,11 @@ picture.hero-photo img,picture.scope-photo img,picture.deck-anchor img,picture.f
   .nav-links{gap:0}
   .nav-links a{padding:8px 8px;font-size:13px}
 }
+/* nav fit: never wrap labels; at narrower desktop keep nav in normal flow so it can't overlap brand/CTA */
+.nav-links,.nav-links a,.nav-cta,.nav-cta a{white-space:nowrap}
+.nav-links a{flex-shrink:0}
+@media (min-width:900px) and (max-width:1199px){
+  .nav-links,.nav.float .nav-links{position:static;transform:none;margin:0 auto;min-width:0}
+  .nav-links a{padding:8px 7px}
+  .nav-cta .login{padding:10px 8px}
+}
