@@ -28,6 +28,8 @@ Key facts:
 - [Blog](https://www.scopease.xyz/blog/): Practical posts and newsletter reposts on scope creep, change orders, client approvals, and invoicing extra work
 - [I charged $300 for "can we switch to Astro?"](https://www.scopease.xyz/blog/switch-to-astro-300/): A client asked to move a site from Next.js to Astro; it was priced as a $300 change order
 
+- [Scope of work templates by niche](https://www.scopease.xyz/templates/): Free scope of work templates for web designers, web developers, copywriters, video editors, graphic designers, social media managers, SEO consultants, photographers, UX designers and content writers, each with common scope creep requests and how to price them
+
 ## Policies
 
 - [Terms of Service](https://www.scopease.xyz/terms/): What the service does, plans, billing, cancellation
