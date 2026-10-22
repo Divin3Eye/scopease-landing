@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_URL } from '../../config/site';
+import { niches, type NicheTemplate } from '../../data/templates';
+
+export function getStaticPaths() {
+  return niches.map((n) => ({ params: { niche: n.slug }, props: { n } }));
+}
+
+const { n } = Astro.props as { n: NicheTemplate };
+const canonical = `https://www.scopease.xyz/templates/${n.slug}/`;
+const title = `${n.role} Scope of Work Template + Change Order (Free)`;
+const description = `Free scope of work template for ${n.roleLower}s: deliverables, revisions, out of scope list, timeline and payment terms. Plus the scope creep asks ${n.roleLower}s get and how to price them.`;
+const utm = `utm_source=scopease_site&utm_medium=template&utm_campaign=niche_templates&utm_content=${n.slug}`;
+const signupTop = `${APP_URL}/signup?${utm}_hero`;
+const signupMid = `${APP_URL}/signup?${utm}_doc`;
+const signupBottom = `${APP_URL}/signup?${utm}_bottom`;
+const setup = `/scope-setup/?${utm}_setup`;
+const coParams = new URLSearchParams({
+  project: n.co.project, scope: n.co.scope, change: n.co.change, mode: 'hourly', cur: '$',
+  hours: String(n.co.hours), rate: String(n.co.rate), timeline: n.co.timeline,
+});
+const coLink = `/tools/change-order-generator/?${coParams.toString()}`;
+const others = niches.filter((o) => o.slug !== n.slug);
+
+const faq = [
+  { q: `What should a ${n.roleLower} scope of work include?`, a: `The exact deliverables, how many revision rounds and what counts as a round, a clear out of scope list, the timeline, and payment terms. The out of scope list does most of the work when the client asks for extras.` },
+  { q: `How do ${n.roleLower}s handle scope creep without losing the client?`, a: `Point back to the approved scope, then send a short change order with the price and the new date. Start the extra work only after the client approves it. Most clients are fine with it when it is written down from day one.` },
+  { q: 'Is this template free to use?', a: 'Yes. Copy it, edit it, send it. No signup. It is not legal advice, so for big contracts have a lawyer look at your terms.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: title, url: canonical, description, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Templates', item: 'https://www.scopease.xyz/templates/' },
+      { '@type': 'ListItem', position: 3, name: `${n.role} scope of work`, item: canonical } ] },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain no-print">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow"><a href="/templates/">Templates</a> / {n.role}</p>
+        <h1>{n.role} scope of work template</h1>
+        <p class="lede">{n.intro}</p>
+        <p class="hero-ctas" style="justify-content:flex-start">
+          <a class="btn btn-primary" href="#template">Grab the template</a>
+          <a class="btn btn-secondary" href={signupTop} data-cta={`tpl_${n.slug}_signup_hero`}>Or lock it in Scopease, free</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="inner-block" id="template">
+      <div class="wrap inner-narrow">
+        <div class="tpl-actions no-print">
+          <button type="button" class="btn btn-primary" id="copy">Copy as text</button>
+          <button type="button" class="btn btn-secondary" id="print">Print / Save as PDF</button>
+          <span id="status" class="tpl-status" aria-live="polite"></span>
+        </div>
+        <article id="doc" class="tpl-doc" aria-label={`${n.role} scope of work template`}>
+          <p class="tpl-kicker">Scope of work</p>
+          <h2>[Project name]: {n.projectExample}</h2>
+          <p class="tpl-meta"><span>{n.role}: <b>[Your name]</b></span><span>Client: <b>[Client name]</b></span><span>Date: <b>[Date]</b></span></p>
+          <h3>Deliverables</h3>
+          <ul>{n.deliverables.map((d) => <li>{d}</li>)}</ul>
+          <h3>Revisions</h3>
+          <p>{n.revisions}</p>
+          <h3>Not included (out of scope)</h3>
+          <ul>{n.outOfScope.map((d) => <li>{d}</li>)}</ul>
+          <p>Anything not listed under Deliverables is out of scope. If you want it, I will send a short change order with the price and the timeline impact. Work on it starts once you approve.</p>
+          <h3>Timeline</h3>
+          <ul>{n.timeline.map((d) => <li>{d}</li>)}</ul>
+          <p>Dates assume feedback within 2 working days. Late feedback moves the dates by the same amount.</p>
+          <h3>Payment</h3>
+          <p>{n.payment}</p>
+          <h3>Approval</h3>
+          <div class="tpl-sign"><div><span></span>Client approval</div><div><span></span>Date</div></div>
+          <p class="tpl-made">Template from <a href={`https://www.scopease.xyz/templates/${n.slug}/?${utm}_docfooter`}>Scopease</a>, scope locking for freelancers</p>
+        </article>
+        <div class="tpl-cta no-print">
+          <p><b>A Google Doc doesn't stop anyone.</b> In Scopease the client approves this scope through one private link, every extra ask becomes a priced change order, and the invoice builds itself from approved work. Free for your first project. First 10 new signups get 6 months of Pro free, automatically.</p>
+          <p class="hero-ctas" style="justify-content:flex-start">
+            <a class="btn btn-primary" href={signupMid} data-cta={`tpl_${n.slug}_signup_doc`}>Start free</a>
+            <a class="btn btn-secondary" href={setup} data-cta={`tpl_${n.slug}_setup`}>Have us set it up for you ($79)</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block no-print">
+      <div class="wrap inner-narrow">
+        <h2>The scope creep every {n.roleLower} hears</h2>
+        <div class="creep-list">
+          {n.creep.map((c) => (
+            <div class="creep-item">
+              <p class="creep-ask">{c.ask}</p>
+              <p><b>Why it is not free:</b> {c.why}</p>
+              <p><b>How to price it:</b> {c.price}</p>
+            </div>
+          ))}
+        </div>
+        <h2>Turn the next ask into a change order</h2>
+        <p>Here is one already filled in for a typical {n.roleLower} job: <i>{n.co.change.toLowerCase()}</i>, {n.co.hours} hours at ${n.co.rate}/hour. Change the numbers to yours and send it.</p>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-secondary" href={coLink} data-cta={`tpl_${n.slug}_co`}>Open this change order (free)</a></p>
+        <p>Not sure what the freebies already cost you? Run your numbers in the <a href="/tools/scope-creep-calculator/">scope creep calculator</a>.</p>
+
+        <h2>Questions</h2>
+        {faq.map((f) => (<><h3 class="faq-q">{f.q}</h3><p>{f.a}</p></>))}
+
+        <h2>Templates for other freelancers</h2>
+        <ul class="tpl-others">{others.map((o) => <li><a href={`/templates/${o.slug}/`}>{o.role}</a></li>)}</ul>
+
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={signupBottom} data-cta={`tpl_${n.slug}_signup_bottom`}>Lock your next scope free</a></p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .tpl-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+  .tpl-status { font-size: .9rem; opacity: .8; }
+  .tpl-doc { background: #fff; color: #1a1a1a; border: 1px solid #ddd; border-radius: 12px; padding: 2rem; font-size: .95rem; line-height: 1.55; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  .tpl-doc h2 { margin: .2rem 0 .6rem; font-size: 1.4rem; color: #111; }
+  .tpl-doc h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #666; margin: 1.3rem 0 .35rem; }
+  .tpl-doc p { margin: 0 0 .4rem; }
+  .tpl-doc ul { margin: 0 0 .4rem; padding-left: 1.2rem; }
+  .tpl-kicker { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: #888; }
+  .tpl-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; color: #444; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
+  .tpl-sign { display: flex; gap: 2rem; margin-top: 1.5rem; }
+  .tpl-sign div { flex: 1; font-size: .8rem; color: #666; }
+  .tpl-sign span { display: block; border-bottom: 1px solid #999; height: 2rem; margin-bottom: .3rem; }
+  .tpl-made { margin-top: 2rem !important; font-size: .75rem; color: #999; text-align: right; }
+  .tpl-made a { color: #777; }
+  .tpl-cta { margin-top: 1.5rem; padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .creep-list { display: grid; gap: 1rem; margin-bottom: 2rem; }
+  .creep-item { padding: 1.1rem 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .creep-item p { margin: .25rem 0; }
+  .creep-ask { font-weight: 600; font-size: 1.05rem; }
+  .faq-q { font-size: 1.05rem; margin: 1.2rem 0 .3rem; }
+  .tpl-others { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  @media print {
+    :global(body *) { visibility: hidden; }
+    .tpl-doc, .tpl-doc * { visibility: visible; }
+    .tpl-doc { position: absolute; left: 0; top: 0; width: 100%; border: 0; box-shadow: none; padding: 0; }
+    @page { margin: 18mm; }
+  }
+</style>
+
+<script>
+  function asText() {
+    const doc = document.getElementById('doc')!;
+    const out: string[] = [];
+    doc.querySelectorAll('h2, h3, p, li, .tpl-sign').forEach((node) => {
+      const el = node as HTMLElement;
+      if (el.classList.contains('tpl-kicker')) { out.push('SCOPE OF WORK'); return; }
+      if (el.classList.contains('tpl-made')) { out.push('', 'Template from Scopease (https://www.scopease.xyz/templates/)'); return; }
+      if (el.classList.contains('tpl-sign')) { out.push('Approved by: ____________________   Date: __________'); return; }
+      if (el.closest('.tpl-sign')) return;
+      const t = (el.innerText || '').trim();
+      if (!t) return;
+      if (el.tagName === 'H3') out.push('', t.toUpperCase());
+      else if (el.tagName === 'LI') out.push(`- ${t}`);
+      else out.push(t);
+    });
+    return out.join('\n');
+  }
+  const status = document.getElementById('status')!;
+  const flash = (t: string) => { status.textContent = t; setTimeout(() => { status.textContent = ''; }, 2500); };
+  document.getElementById('copy')!.addEventListener('click', async () => {
+    const t = asText();
+    try { await navigator.clipboard.writeText(t); flash('Copied. Paste it into your doc or email and fill the [brackets].'); }
+    catch { window.prompt('Copy this:', t); }
+  });
+  document.getElementById('print')!.addEventListener('click', () => window.print());
+</script>

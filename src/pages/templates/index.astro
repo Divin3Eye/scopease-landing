@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_URL } from '../../config/site';
+import { niches } from '../../data/templates';
+
+const title = 'Free Scope of Work Templates for Freelancers, by Niche | Scopease';
+const description = 'Free scope of work templates for web designers, developers, copywriters, video editors, designers and more. Deliverables, revisions, out of scope list and payment terms, ready to copy.';
+const canonical = 'https://www.scopease.xyz/templates/';
+const signup = `${APP_URL}/signup?utm_source=scopease_site&utm_medium=template&utm_campaign=niche_templates&utm_content=index`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: 'Scope of work templates for freelancers', url: canonical, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'ItemList', itemListElement: niches.map((n, i) => ({ '@type': 'ListItem', position: i + 1, name: `${n.role} scope of work template`, url: `https://www.scopease.xyz/templates/${n.slug}/` })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Templates', item: canonical } ] },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Free templates</p>
+        <h1>Scope of work templates, by what you actually do</h1>
+        <p class="lede">Generic templates miss the stuff that bites you. These list the deliverables, the revision rules and the out of scope items for your kind of work, plus the scope creep asks you will hear and how to price them. Copy, fill the brackets, send.</p>
+      </div>
+    </section>
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <ul class="tool-grid">
+          {niches.map((n) => (
+            <li>
+              <a class="tool-card" href={`/templates/${n.slug}/`}>
+                <h2>{n.role}</h2>
+                <p>Scope of work for a {n.projectExample}, plus a ready change order.</p>
+                <span class="tool-go">Open the template →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="tool-more">Don't see your niche? <a href="/contact/">Tell us</a> and we'll add it. Want the scope locked and approved by your client in one link? <a href={signup}>Start free in Scopease</a> or <a href="/scope-setup/">have us set it up</a>.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .tool-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .tool-card { display: flex; flex-direction: column; gap: .6rem; height: 100%; padding: 1.4rem; border: 1px solid currentColor; border-radius: 12px; text-decoration: none; color: inherit; transition: transform .18s, box-shadow .18s; }
+  .tool-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(23,34,29,.08); }
+  .tool-card h2 { margin: 0; font-size: 1.25rem; }
+  .tool-card p { margin: 0; }
+  .tool-go { margin-top: auto; font-weight: 600; color: var(--blue, #315cff); }
+  .tool-more { margin-top: 1.5rem; }
+</style>

@@ -1,5 +1,6 @@
 import { SITE_LASTMOD, SITE_URL } from '../config/site';
 import { getPublishedPosts, isoDate, postUrl } from './posts';
+import { niches } from '../data/templates';
 
 const SKIP = new Set([
   '/404',
@@ -34,6 +35,11 @@ export async function buildSitemapUrls(): Promise<{ loc: string; lastmod: string
     if (seen.has(path)) continue;
     seen.add(path);
     urls.push({ loc: `${SITE_URL}${path === '/' ? '/' : path}`, lastmod: SITE_LASTMOD });
+  }
+
+  for (const n of niches) {
+    const loc = `${SITE_URL}/templates/${n.slug}/`;
+    if (!seen.has(loc)) { seen.add(loc); urls.push({ loc, lastmod: '2026-10-22' }); }
   }
 
   for (const post of published) {
