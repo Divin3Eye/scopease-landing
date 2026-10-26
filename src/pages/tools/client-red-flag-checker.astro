@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_URL } from '../../config/site';
+
+const title = 'Client Red Flag Checker: Paste a Brief, Spot Scope Creep (Free)';
+const description = 'Paste a client brief, email or Upwork job post. Get a scope creep risk score, every red flag phrase highlighted, and the exact clause to add to your scope. Free, no signup, runs in your browser.';
+const canonical = 'https://www.scopease.xyz/tools/client-red-flag-checker/';
+const utm = 'utm_source=scopease_site&utm_medium=free_tool&utm_campaign=red_flag_checker';
+const signupTop = `${APP_URL}/signup?${utm}&utm_content=hero_cta`;
+const signup = `${APP_URL}/signup?${utm}&utm_content=result_cta`;
+const signupBottom = `${APP_URL}/signup?${utm}&utm_content=bottom_cta`;
+const setup = `/scope-setup/?${utm}&utm_content=setup_cta`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebApplication', name: 'Client Red Flag Checker', url: canonical, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://www.scopease.xyz/tools/' },
+      { '@type': 'ListItem', position: 3, name: 'Client Red Flag Checker', item: canonical } ] },
+    { '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'What are red flags in a freelance client brief?', acceptedAnswer: { '@type': 'Answer', text: 'Phrases that signal unpaid extra work later: "unlimited revisions", "quick and easy", "we will know it when we see it", "a few small tweaks", "ASAP", "exposure", "ongoing support", "and anything else that comes up", and briefs with no budget or deadline.' } },
+      { '@type': 'Question', name: 'Should I turn down a client with red flags?', acceptedAnswer: { '@type': 'Answer', text: 'Not always. Most red flags just mean the scope is vague. Write the missing limits into your scope (revision rounds, deliverables, timeline, what counts as extra) and get it approved before you start.' } },
+      { '@type': 'Question', name: 'Is my brief sent anywhere?', acceptedAnswer: { '@type': 'Answer', text: 'No. The checker runs entirely in your browser. Nothing you paste is uploaded or stored.' } } ] },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Free tool</p>
+        <h1>Client red flag checker</h1>
+        <p class="lede">Paste the brief, the email, or the Upwork post before you quote. It flags the phrases that usually turn into free work, scores the risk, and gives you the line to put in your scope so it doesn't happen. Nothing leaves your browser.</p>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-secondary" href={signupTop} data-cta="rfc_signup_hero">Or lock the scope in Scopease, free</a></p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <label class="rfc-label" for="brief">Client brief or message</label>
+        <textarea id="brief" rows="9" placeholder="Paste it here. Example: Hi! We need a quick website, should be super easy for someone like you. Unlimited revisions until we love it. Also maybe a logo and some social posts while you're at it. Budget is tight but great exposure. Need it ASAP!"></textarea>
+        <div class="rfc-actions">
+          <button type="button" class="btn btn-primary" id="check">Check for red flags</button>
+          <button type="button" class="btn btn-secondary" id="sample">Try a sample brief</button>
+          <span id="status" class="rfc-status" aria-live="polite"></span>
+        </div>
+
+        <div id="result" hidden>
+          <div class="rfc-score">
+            <div class="rfc-meter"><span id="bar"></span></div>
+            <p class="rfc-big"><b id="score">0</b>/100 scope creep risk. <span id="verdict"></span></p>
+            <p id="summary" class="rfc-summary"></p>
+            <div class="rfc-actions">
+              <button type="button" class="btn btn-secondary" id="copy">Copy scope clauses</button>
+              <a class="btn btn-secondary" id="tweet" target="_blank" rel="noopener">Share my score on X</a>
+            </div>
+          </div>
+          <h2 class="rfc-h">What we found</h2>
+          <ul id="flags" class="rfc-flags"></ul>
+          <div class="rfc-cta">
+            <p><b>Spotting it is half of it.</b> The other half is getting the client to approve a written scope before you start, so "one more thing" becomes a priced change order instead of a weekend. Scopease does that with one approval link. Free to start. First 10 new signups get 6 months of Pro free, automatically.</p>
+            <p class="hero-ctas" style="justify-content:flex-start">
+              <a class="btn btn-primary" href={signup} data-cta="rfc_signup">Lock this scope free</a>
+              <a class="btn btn-secondary" href={setup} data-cta="rfc_setup">Have us set it up ($79)</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>The red flags it looks for</h2>
+        <p>Unlimited revisions. "Quick" or "easy" jobs. "We'll know it when we see it". "While you're at it" add-ons. ASAP with no date. Pay in exposure or "future work". Ongoing support with no end. Vague catch-alls like "and anything else". No budget, no deadline, no deliverables. None of these mean run. They mean write it down before you start.</p>
+        <h2>Already said yes to one of these?</h2>
+        <p>Fine, it happens. Put a price on the next extra ask with the <a href="/tools/change-order-generator/">change order generator</a>, see what the freebies already cost you with the <a href="/tools/scope-creep-calculator/">scope creep calculator</a>, or grab a <a href="/templates/">scope of work template</a> for your niche.</p>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={signupBottom} data-cta="rfc_signup_bottom">Lock your next scope free</a></p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .rfc-label { display: block; font-weight: 600; margin-bottom: .4rem; }
+  #brief { font: inherit; width: 100%; box-sizing: border-box; padding: .8rem; border: 1px solid currentColor; border-radius: 10px; background: transparent; color: inherit; }
+  .rfc-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+  .rfc-status { font-size: .9rem; opacity: .8; }
+  .rfc-score { padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; margin-top: 1rem; }
+  .rfc-meter { height: 12px; border-radius: 99px; background: rgba(23,34,29,.1); overflow: hidden; }
+  .rfc-meter span { display: block; height: 100%; width: 0; border-radius: 99px; transition: width .4s, background .4s; }
+  .rfc-big { font-size: 1.3rem; margin: .8rem 0 .3rem; }
+  .rfc-summary { margin: 0; }
+  .rfc-h { margin-top: 2rem; }
+  .rfc-flags { list-style: none; padding: 0; display: grid; gap: .8rem; }
+  .rfc-flags li { padding: 1rem 1.1rem; border-left: 4px solid #e0a100; background: rgba(23,34,29,.04); border-radius: 8px; }
+  .rfc-flags li.high { border-left-color: #d6452f; }
+  .rfc-flags li.ok { border-left-color: #2f9e5b; }
+  .rfc-flags h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+  .rfc-flags p { margin: .3rem 0 0; }
+  .rfc-flags q { font-weight: 600; }
+  .rfc-clause { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88rem; padding: .5rem .7rem; background: rgba(23,34,29,.06); border-radius: 6px; }
+  .rfc-cta { margin-top: 1.5rem; padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+</style>
+
+<script>
+  type Rule = { id: string; name: string; w: number; re: RegExp; why: string; clause: string };
+  const RULES: Rule[] = [
+    { id: 'unlimited', name: 'Unlimited revisions', w: 25, re: /unlimited (revisions?|changes|edits|rounds)|as many (revisions|changes|rounds) as|until (we|i|they)('re| are)? (happy|satisfied|love it)|until (it'?s|its) perfect/i,
+      why: 'No cap means the project ends when they get bored, not when the work is done.', clause: 'Includes 2 rounds of revisions. Additional rounds are billed at [rate] per round.' },
+    { id: 'easy', name: 'It\'s "quick" or "easy"', w: 15, re: /\b(quick|simple|easy|small|tiny|basic) (job|task|project|website|site|logo|thing|fix|edit|change|gig)\b|should(n'?t)? (be|take) (super |really |very |pretty )?(easy|quick|simple|long)|for someone like you|won'?t take (long|much)|(5|five|ten|10) minutes?/i,
+      why: 'Calling it easy is usually a way to anchor your price low before the real scope shows up.', clause: 'Price is based on the deliverables listed above, not on estimated difficulty.' },
+    { id: 'knowit', name: '"We\'ll know it when we see it"', w: 20, re: /know it when (we|i) see it|not sure (exactly )?what (we|i) want|figure (it|that) out (as we go|later|along the way)|open to (your )?ideas|you'?re the expert,? (just )?(do|surprise)|surprise (us|me)/i,
+      why: 'No clear target means every draft can be "not quite it" forever.', clause: 'Direction is agreed in a written brief before design starts. A change of direction after approval is a change order.' },
+    { id: 'addons', name: 'Add-ons hiding in the brief', w: 15, re: /while you'?re at it|also (maybe|could you|can you|just)|and (maybe )?(also )?(a )?(few|some|couple)|just (a |one )?(few|couple|small|little) (more|extra|other)|one more (small |little |quick )?thing|bonus|throw in/i,
+      why: '"While you\'re at it" is where the second project hides inside the first one.', clause: 'Anything not listed under Deliverables is out of scope and will be quoted separately.' },
+    { id: 'asap', name: 'ASAP with no real date', w: 10, re: /\basap\b|as soon as possible|urgent(ly)?|right away|yesterday|rush|by tomorrow|this weekend/i,
+      why: 'Rush jobs eat your other clients\' time. If it\'s urgent it should cost more.', clause: 'Delivery date: [date]. Rush delivery under [X] days adds [Y]% to the fee.' },
+    { id: 'exposure', name: 'Paid in exposure or "future work"', w: 25, re: /exposure|portfolio piece|great for your portfolio|future (work|projects|opportunities)|more work (later|down the line)|long[- ]term (relationship|partnership) if|equity|rev(enue)? share|unpaid|test (task|project) for free|free (trial|sample)/i,
+      why: 'Future work rarely shows up, and it never pays this month\'s rent.', clause: '50% deposit due before work starts. Remaining 50% due on delivery.' },
+    { id: 'budget', name: 'Tight or missing budget', w: 15, re: /budget is (tight|limited|small|low)|tight budget|limited budget|low budget|cheap(est)?|affordable|best price|lowest (price|rate)|not much (money|budget)|small budget|startup budget/i,
+      why: 'A tight budget plus a big wishlist means you end up doing the wishlist anyway.', clause: 'Fee: [amount] for the deliverables above. Scope can be reduced to fit budget, not stretched.' },
+    { id: 'ongoing', name: 'Open-ended "support"', w: 15, re: /ongoing (support|maintenance|help|changes)|(always|whenever) (available|we need)|on call|24\/7|any time we need|be available|responsive at all times|after launch (support|help)|lifetime/i,
+      why: 'Support with no end date is a retainer you aren\'t being paid for.', clause: 'Includes [14] days of bug fixes after delivery. Ongoing support is available as a monthly retainer.' },
+    { id: 'catchall', name: 'Catch-all wording', w: 15, re: /and (anything|everything|whatever) else|etc\.?|and so on|any other (stuff|things|tasks)|other duties|as needed|misc(ellaneous)?|and more\b|stuff like that/i,
+      why: '"Etc." is a blank cheque. Every vague word becomes work later.', clause: 'Deliverables are limited to the items listed. Nothing is implied.' },
+    { id: 'everything', name: 'One person, every job', w: 10, re: /(website|site|app).{0,60}(logo|branding|social|seo|copy|content|ads)|(logo|branding).{0,60}(website|social|seo|ads)|full (package|stack of everything)|all[- ]in[- ]one|end[- ]to[- ]end everything/i,
+      why: 'Several projects bundled as one usually get priced as one.', clause: 'Each deliverable is priced separately: [Website: X] [Logo: Y] [Social posts: Z].' },
+    { id: 'blame', name: 'Burned by the last freelancer', w: 10, re: /(last|previous|other|old) (freelancer|designer|developer|dev|agency|guy|writer)s? (ghosted|disappeared|didn'?t|did not|failed|messed|screwed|was|were|left)|(fired|let go of) (the|our) (last|previous)/i,
+      why: 'Sometimes true. Sometimes it means expectations nobody could meet. Either way, get it in writing.', clause: 'Scope, timeline and payment terms are approved in writing before work starts.' },
+  ];
+  const SAMPLE = "Hi! We need a quick website for our new cafe, should be super easy for someone like you. We're not sure exactly what we want yet, we'll know it when we see it. Unlimited revisions until we love it. While you're at it, maybe also a logo and some social posts, etc. Budget is tight right now but it's great exposure and there will be more work down the line. Our last designer ghosted us so we need it ASAP. Also need ongoing support after launch.";
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const brief = $('brief') as HTMLTextAreaElement;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  let clauses: string[] = [];
+
+  function analyze(text: string) {
+    const hits = RULES.map((r) => ({ r, m: text.match(r.re) })).filter((h) => h.m);
+    const missing: { name: string; w: number; why: string; clause: string }[] = [];
+    if (text.trim().split(/\s+/).length >= 15) {
+      if (!hits.some((h) => h.r.id === 'budget') && !/\$|₹|€|£|usd|inr|budget of|\d+\s?k\b|\d{3,}/i.test(text)) missing.push({ name: 'No budget mentioned', w: 10, why: 'If they won\'t say a number, you\'ll be negotiating against yourself.', clause: 'Fee: [amount]. Quote valid for 14 days.' });
+      if (!/\b(by|before|deadline|due|launch|week|month|days?|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b/i.test(text)) missing.push({ name: 'No deadline', w: 5, why: 'No date means no finish line, and no finish line means no final invoice.', clause: 'Project runs from [start] to [end]. Delays caused by late feedback move the end date.' });
+    }
+    let score = hits.reduce((s, h) => s + h.r.w, 0) + missing.reduce((s, m) => s + m.w, 0);
+    score = Math.min(100, score);
+    return { hits, missing, score };
+  }
+
+  function render() {
+    const text = brief.value.slice(0, 20000);
+    if (text.trim().length < 20) { $('status').textContent = 'Paste a bit more of the brief first.'; return; }
+    $('status').textContent = '';
+    const { hits, missing, score } = analyze(text);
+    const verdict = score >= 60 ? 'High risk. Scope this tight before you quote.' : score >= 30 ? 'Some risk. Write the limits down.' : score > 0 ? 'Low risk. A clear scope still helps.' : 'Looks clean. Still get the scope approved.';
+    const color = score >= 60 ? '#d6452f' : score >= 30 ? '#e0a100' : '#2f9e5b';
+    $('score').textContent = String(score);
+    $('verdict').textContent = verdict;
+    const bar = $('bar') as HTMLElement; bar.style.width = Math.max(4, score) + '%'; bar.style.background = color;
+    const n = hits.length + missing.length;
+    $('summary').textContent = n ? `${n} red flag${n === 1 ? '' : 's'} found. Each one comes with a line you can paste straight into your scope.` : 'No obvious red flags. Nice. The best time to lock the scope is still before you start.';
+    clauses = [];
+    const items: string[] = [];
+    for (const h of hits) {
+      clauses.push(h.r.clause);
+      items.push(`<li class="${h.r.w >= 20 ? 'high' : ''}"><h3>${esc(h.r.name)}</h3><p>Found: <q>${esc(h.m![0])}</q></p><p>${esc(h.r.why)}</p><p class="rfc-clause">${esc(h.r.clause)}</p></li>`);
+    }
+    for (const m of missing) {
+      clauses.push(m.clause);
+      items.push(`<li><h3>${esc(m.name)}</h3><p>${esc(m.why)}</p><p class="rfc-clause">${esc(m.clause)}</p></li>`);
+    }
+    if (!items.length) items.push('<li class="ok"><h3>Nothing obvious</h3><p>No red flag phrases found. Still list deliverables, revision rounds, timeline and payment terms, and get them approved.</p></li>');
+    $('flags').innerHTML = items.join('');
+    const tweet = `My last client brief scored ${score}/100 on the scope creep red flag checker. ${score >= 60 ? 'Yikes.' : score >= 30 ? 'Could be worse.' : 'Not bad.'} Check yours:`;
+    ($('tweet') as HTMLAnchorElement).href = `https://x.com/intent/post?text=${encodeURIComponent(tweet)}&url=${encodeURIComponent('https://www.scopease.xyz/tools/client-red-flag-checker/?utm_source=x&utm_medium=share&utm_campaign=red_flag_checker')}`;
+    $('result').hidden = false;
+  }
+
+  $('check').addEventListener('click', render);
+  $('sample').addEventListener('click', () => { brief.value = SAMPLE; render(); });
+  $('copy').addEventListener('click', async () => {
+    const t = 'Scope clauses to add:\n\n' + clauses.map((c) => '- ' + c).join('\n') + '\n\nFrom the free Client Red Flag Checker: https://www.scopease.xyz/tools/client-red-flag-checker/';
+    try { await navigator.clipboard.writeText(t); $('status').textContent = 'Copied.'; } catch { window.prompt('Copy this:', t); }
+  });
+</script>

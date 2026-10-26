@@ -29,6 +29,7 @@ Key facts:
 - [I charged $300 for "can we switch to Astro?"](https://www.scopease.xyz/blog/switch-to-astro-300/): A client asked to move a site from Next.js to Astro; it was priced as a $300 change order
 
 - [Scope of work templates by niche](https://www.scopease.xyz/templates/): Free scope of work templates for web designers, web developers, copywriters, video editors, graphic designers, social media managers, SEO consultants, photographers, UX designers and content writers, each with common scope creep requests and how to price them
+- [Client red flag checker](https://www.scopease.xyz/tools/client-red-flag-checker/): Free tool that scans a client brief or email for scope creep red flags (unlimited revisions, exposure, ASAP, vague add-ons), gives a 0-100 risk score and a scope clause for each flag
 
 ## Policies
 
