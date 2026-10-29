@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_URL } from '../../config/site';
+import { replyPages, type ReplyPage } from '../../data/replies';
+
+export function getStaticPaths() {
+  return replyPages.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: ReplyPage };
+const canonical = `https://www.scopease.xyz/replies/${p.slug}/`;
+const title = `How to Say No to "${p.short}" (Copy-Paste Replies) | Scopease`;
+const description = `Client asked "${p.request}" Here is why it is scope creep and 3 copy-paste replies: firm, friendly, and a priced change order version.`;
+const utm = `utm_source=replies&utm_medium=organic&utm_campaign=say_no_replies&utm_content=${p.slug}`;
+const signupTop = `${APP_URL}/signup?${utm}`;
+const signupBottom = `${APP_URL}/signup?${utm}`;
+const setup = `/scope-setup/?${utm}`;
+const shareUrl = `https://www.scopease.xyz/replies/${p.slug}/?utm_source=x&utm_medium=share&utm_campaign=say_no_replies&utm_content=${p.slug}`;
+const share = `https://x.com/intent/post?text=${encodeURIComponent(`Client: "${p.request}" Here's how to say no without losing them:`)}&url=${encodeURIComponent(shareUrl)}`;
+const others = replyPages.filter((o) => o.slug !== p.slug);
+const faq = [
+  { q: `Is "${p.request}" scope creep?`, a: `Yes, if it was not in the agreed scope. ${p.why[0]} The fix is not a fight, it is a clear reply that points to the scope and offers a priced option.` },
+  ...p.faq,
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: title, url: canonical, description, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Replies', item: 'https://www.scopease.xyz/replies/' },
+      { '@type': 'ListItem', position: 3, name: `Say no to ${p.short}`, item: canonical } ] },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow"><a href="/replies/">Replies</a> / {p.short}</p>
+        <h1>How to say no to "{p.short}"</h1>
+        <blockquote class="ask">"{p.request}"</blockquote>
+        <p class="lede">{p.intro}</p>
+        <p class="hero-ctas" style="justify-content:flex-start">
+          <a class="btn btn-primary" href="#replies">Get the replies</a>
+          <a class="btn btn-secondary" href={signupTop} data-cta={`replies_${p.slug}_signup_hero`}>Lock your scope in Scopease, free</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Why this is scope creep</h2>
+        <ul>{p.why.map((w) => <li>{w}</li>)}</ul>
+
+        <h2 id="replies">Copy-paste replies</h2>
+        <p>Fill the [brackets] and send. Pick the tone that fits the client.</p>
+        <div class="reply-list">
+          {p.replies.map((r, i) => (
+            <div class={`reply-item reply-${r.tone}`}>
+              <div class="reply-head">
+                <span class="reply-label">{r.label}</span>
+                <button type="button" class="btn btn-secondary copy-btn" data-target={`r${i}`} data-cta={`replies_${p.slug}_copy_${r.tone}`}>Copy</button>
+              </div>
+              <p class="reply-text" id={`r${i}`}>{r.text}</p>
+            </div>
+          ))}
+        </div>
+        <span id="status" class="reply-status" aria-live="polite"></span>
+
+        <div class="tpl-cta">
+          <p><b>The "yes, for a fee" reply works best when the scope was written down first.</b> In Scopease the client approves the scope through one private link, every extra ask becomes a priced change order they approve or decline, and the invoice builds itself from approved work. Free for your first project.</p>
+          <p class="hero-ctas" style="justify-content:flex-start">
+            <a class="btn btn-primary" href={signupBottom} data-cta={`replies_${p.slug}_signup`}>Start free</a>
+            <a class="btn btn-secondary" href={setup} data-cta={`replies_${p.slug}_setup`}>Have us set it up for you ($79)</a>
+          </p>
+        </div>
+
+        <h2>Questions</h2>
+        {faq.map((f) => (<><h3 class="faq-q">{f.q}</h3><p>{f.a}</p></>))}
+
+        <h2>Free tools that help you say no</h2>
+        <ul>
+          <li><a href="/tools/change-order-generator/">Change order generator</a>: turn the paid reply into a proper change order</li>
+          <li><a href="/tools/client-red-flag-checker/">Client red flag checker</a>: spot these asks in a brief before you quote</li>
+          <li><a href="/tools/scope-creep-calculator/">Scope creep calculator</a>: see what saying yes for free cost you this year</li>
+          <li><a href="/templates/">Scope of work templates</a>: write the scope so the next no is easy</li>
+          <li><a href="/tools/">All free tools</a></li>
+        </ul>
+
+        <h2>More ways to say no</h2>
+        <ul class="tpl-others">{others.map((o) => <li><a href={`/replies/${o.slug}/`}>{o.short}</a></li>)}</ul>
+
+        <p class="share"><a href={share} target="_blank" rel="noopener" data-cta={`replies_${p.slug}_share_x`}>Share these replies on X</a></p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .ask { margin: 1rem 0; padding: .8rem 1.1rem; border-left: 4px solid var(--blue, #315cff); font-size: 1.25rem; font-weight: 600; font-style: italic; }
+  .reply-list { display: grid; gap: 1rem; margin: 1rem 0; }
+  .reply-item { padding: 1.1rem 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .reply-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+  .reply-label { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+  .reply-text { margin: 0; white-space: pre-wrap; }
+  .copy-btn { padding: .35rem .9rem; font-size: .9rem; }
+  .reply-status { display: block; min-height: 1.2rem; font-size: .9rem; opacity: .8; }
+  .tpl-cta { margin: 1.5rem 0; padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .faq-q { font-size: 1.05rem; margin: 1.2rem 0 .3rem; }
+  .tpl-others { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  .share { margin-top: 1.5rem; font-weight: 600; }
+</style>
+
+<script>
+  const status = document.getElementById('status')!;
+  const flash = (t: string) => { status.textContent = t; setTimeout(() => { status.textContent = ''; }, 2500); };
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const el = document.getElementById(btn.dataset.target || '');
+      const t = (el?.textContent || '').trim();
+      try {
+        await navigator.clipboard.writeText(t);
+        const old = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = old; }, 1800);
+        flash('Copied. Fill the [brackets] before you send.');
+      } catch { window.prompt('Copy this:', t); }
+    });
+  });
+</script>

@@ -31,6 +31,9 @@ Key facts:
 - [Scope of work templates by niche](https://www.scopease.xyz/templates/): Free scope of work templates for web designers, web developers, copywriters, video editors, graphic designers, social media managers, SEO consultants, photographers, UX designers and content writers, each with common scope creep requests and how to price them
 - [Client red flag checker](https://www.scopease.xyz/tools/client-red-flag-checker/): Free tool that scans a client brief or email for scope creep red flags (unlimited revisions, exposure, ASAP, vague add-ons), gives a 0-100 risk score and a scope clause for each flag
 
+- [How to say no to clients without losing them](https://www.scopease.xyz/replies/): Copy-paste replies (firm, friendly, and a priced change order version) for 15 common scope creep requests: one more small change, a quick feature, unlimited revisions, unpaid calls, rush deadlines, logo redesign, extra pages, copywriting, friends and family discounts, pay after launch, spec work, changing direction after approval, another platform, weekend support, and extra reviewers
+- [Free tools for freelancers](https://www.scopease.xyz/tools/): Scope creep cost calculator, change order generator, client red flag checker
+
 ## Policies
 
 - [Terms of Service](https://www.scopease.xyz/terms/): What the service does, plans, billing, cancellation

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_URL } from '../../config/site';
+import { replyPages } from '../../data/replies';
+
+const title = 'How to Say No to Clients Without Losing Them: Copy-Paste Replies | Scopease';
+const description = 'Copy-paste replies for the scope creep asks every freelancer hears: one more small change, unlimited revisions, quick calls, rush jobs, pay after launch and more. Firm, friendly and paid versions.';
+const canonical = 'https://www.scopease.xyz/replies/';
+const utm = 'utm_source=replies&utm_medium=organic&utm_campaign=say_no_replies&utm_content=index';
+const signup = `${APP_URL}/signup?${utm}`;
+const setup = `/scope-setup/?${utm}`;
+const share = `https://x.com/intent/post?text=${encodeURIComponent('Copy-paste replies for saying no to scope creep without losing the client:')}&url=${encodeURIComponent('https://www.scopease.xyz/replies/?utm_source=x&utm_medium=share&utm_campaign=say_no_replies&utm_content=index')}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: 'How to say no to clients without losing them', url: canonical, description, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'ItemList', itemListElement: replyPages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: `How to say no to "${p.short}"`, url: `https://www.scopease.xyz/replies/${p.slug}/` })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Replies', item: canonical } ] },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Free replies</p>
+        <h1>How to say no to clients without losing them</h1>
+        <p class="lede">Copy-paste replies for the asks that eat your weekends. Each one comes in three flavours: firm, friendly, and "yes, for a fee". Pick one, fill the [brackets], send. No signup.</p>
+      </div>
+    </section>
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <ul class="tool-grid">
+          {replyPages.map((p) => (
+            <li>
+              <a class="tool-card" href={`/replies/${p.slug}/`}>
+                <h2>"{p.request}"</h2>
+                <p>How to say no to {p.short}, plus the priced version.</p>
+                <span class="tool-go">Get the replies →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="tool-more">Saying no is easier when the scope is written down first. Grab a <a href="/templates/">scope of work template</a>, check a new brief with the <a href="/tools/client-red-flag-checker/">client red flag checker</a>, or turn a yes into a priced <a href="/tools/change-order-generator/">change order</a>. More free stuff in <a href="/tools/">tools</a>.</p>
+        <p class="tool-more">Want every extra ask to turn into a priced change order the client approves in one link? <a href={signup} data-cta="replies_index_signup">Start free in Scopease</a> or <a href={setup} data-cta="replies_index_setup">have us set it up</a>. Know someone who needs this? <a href={share} target="_blank" rel="noopener" data-cta="replies_index_share_x">Share it on X</a>.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .tool-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .tool-card { display: flex; flex-direction: column; gap: .6rem; height: 100%; padding: 1.4rem; border: 1px solid currentColor; border-radius: 12px; text-decoration: none; color: inherit; transition: transform .18s, box-shadow .18s; }
+  .tool-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(23,34,29,.08); }
+  .tool-card h2 { margin: 0; font-size: 1.15rem; }
+  .tool-card p { margin: 0; }
+  .tool-go { margin-top: auto; font-weight: 600; color: var(--blue, #315cff); }
+  .tool-more { margin-top: 1.5rem; }
+</style>
