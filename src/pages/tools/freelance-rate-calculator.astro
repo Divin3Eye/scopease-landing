@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_URL } from '../../config/site';
+
+const title = 'Freelance Rate Calculator: What Should I Charge Per Hour? (Free)';
+const description = 'Free freelance hourly rate calculator. Put in the income you want, your expenses, taxes, time off and how much work you give away for free. Get the minimum rate you need, and your real hourly rate today.';
+const canonical = 'https://www.scopease.xyz/tools/freelance-rate-calculator/';
+const utm = 'utm_source=scopease_site&utm_medium=free_tool&utm_campaign=rate_calculator';
+const signupTop = `${APP_URL}/signup?${utm}&utm_content=hero_cta`;
+const signup = `${APP_URL}/signup?${utm}&utm_content=result_cta`;
+const signupBottom = `${APP_URL}/signup?${utm}&utm_content=bottom_cta`;
+const setup = `/scope-setup/?${utm}&utm_content=setup_cta`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebApplication', name: 'Freelance Rate Calculator', url: canonical, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://www.scopease.xyz/tools/' },
+      { '@type': 'ListItem', position: 3, name: 'Freelance Rate Calculator', item: canonical } ] },
+    { '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'How do I calculate my freelance hourly rate?', acceptedAnswer: { '@type': 'Answer', text: 'Divide the yearly take-home pay you want by (1 minus your tax rate), then add your yearly business expenses. That is the revenue you need. Then divide that by your real billable hours: working weeks times hours per week, times the share of hours you can actually bill, minus the hours you give away to scope creep.' } },
+      { '@type': 'Question', name: 'How many hours a week can a freelancer actually bill?', acceptedAnswer: { '@type': 'Answer', text: 'Most solo freelancers bill 50 to 70 percent of the hours they work. The rest goes to sales, admin, invoicing, calls and learning. If you price as if every hour is billable, you are underpricing.' } },
+      { '@type': 'Question', name: 'How does scope creep affect my hourly rate?', acceptedAnswer: { '@type': 'Answer', text: 'Every unpaid extra hour lowers your real hourly rate. If 15 percent of your project time is free extras, a $60 quoted rate is really about $51 before you even count admin time. Locking the scope and pricing extras as change orders brings it back.' } },
+      { '@type': 'Question', name: 'Is my data saved anywhere?', acceptedAnswer: { '@type': 'Answer', text: 'No. The calculator runs in your browser. Your numbers only go into the page URL so you can bookmark or share the result if you want to.' } } ] },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Free tool</p>
+        <h1>Freelance rate calculator</h1>
+        <p class="lede">Most of us picked our rate by looking at what other people charge and going a bit lower. Then admin, sales calls and "one quick thing" ate half the week. Put in real numbers and see the rate you actually need, and what you're really earning per hour right now. No signup, nothing leaves your browser.</p>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-secondary" href={signupTop} data-cta="frc_signup_hero">Stop giving hours away, start free</a></p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <form id="frc" class="frc" onsubmit="return false">
+          <label>Currency
+            <select id="cur">
+              <option value="$">$ USD</option>
+              <option value="€">€ EUR</option>
+              <option value="£">£ GBP</option>
+              <option value="₹">₹ INR</option>
+              <option value="A$">A$ AUD</option>
+              <option value="C$">C$ CAD</option>
+            </select>
+          </label>
+          <label>Take-home pay you want per year<input type="number" id="income" min="0" step="1000" value="60000" inputmode="decimal" /></label>
+          <label>Business expenses per year <small>(software, hardware, insurance, coworking, accountant)</small><input type="number" id="expenses" min="0" step="100" value="6000" inputmode="decimal" /></label>
+          <label>Tax rate on profit (%)<input type="number" id="tax" min="0" max="90" step="1" value="25" inputmode="decimal" /></label>
+          <label>Weeks off per year <small>(holidays, sick days, slow weeks)</small><input type="number" id="off" min="0" max="51" step="1" value="6" inputmode="numeric" /></label>
+          <label>Hours you work per week<input type="number" id="hpw" min="1" max="100" step="1" value="40" inputmode="numeric" /></label>
+          <label>Share of those hours you can bill (%) <small>(the rest is sales, admin, invoicing, learning)</small><input type="number" id="billable" min="1" max="100" step="5" value="60" inputmode="decimal" /></label>
+          <label>Share of project time that's unpaid extras (%) <small>(extra revisions, "quick" tweaks, calls about stuff not in the brief)</small><input type="number" id="creep" min="0" max="90" step="1" value="15" inputmode="decimal" /></label>
+          <label>Your current hourly rate <small>(optional, to see your real rate)</small><input type="number" id="current" min="0" step="1" value="50" inputmode="decimal" /></label>
+        </form>
+
+        <div class="frc-result" aria-live="polite">
+          <p>To take home <b id="rIncome">$60,000</b> you need to bill at least</p>
+          <p class="frc-big"><b id="minRate">$0</b> an hour</p>
+          <p id="rWhy" class="frc-why"></p>
+          <div id="currentBox" class="frc-current">
+            <p>You charge <b id="rCurrent"></b>. After unpaid extras and unbillable time, your real rate per hour worked is <b id="realRate"></b>.</p>
+            <p id="gapLine"></p>
+          </div>
+          <p id="creepLine" class="frc-creep"></p>
+          <div class="rfc-actions">
+            <button type="button" class="btn btn-secondary" id="copy">Copy my numbers</button>
+            <a class="btn btn-secondary" id="share" target="_blank" rel="noopener">Share on X</a>
+            <span id="status" class="frc-status" aria-live="polite"></span>
+          </div>
+          <div class="frc-cta">
+            <p><b>Raising your rate is scary. Stopping the free work isn't.</b> Lock the scope, get the client to approve it, and send a priced change order for every "can you also". Same clients, more paid hours. Scopease does that with one approval link. Free to start, and the first 10 new signups get 6 months of Pro free, automatically.</p>
+            <p class="hero-ctas" style="justify-content:flex-start">
+              <a class="btn btn-primary" href={signup} data-cta="frc_signup">Lock your next scope free</a>
+              <a class="btn btn-secondary" href={setup} data-cta="frc_setup">Have us set it up ($79)</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>How the math works</h2>
+        <p>Take-home pay grossed up for tax, plus your expenses, is the revenue you need. Then figure out how many hours you can actually charge for: weeks you work, times hours per week, times the share that's billable, minus the share you hand out free. Revenue needed divided by those hours is your floor. Not your ideal rate. Your floor.</p>
+        <h2>Why your rate is probably too low</h2>
+        <p>Nobody bills 40 hours a week. Most solo freelancers bill somewhere between 50 and 70 percent of the time they work, and that's before the free stuff. A 15 percent scope creep habit on top of 60 percent billable means only about half your week is paid. If you priced as if every hour was billable, you're underpaid by roughly double.</p>
+        <h2>Two ways to fix it</h2>
+        <p>Raise the rate, or stop working for free. The second one is easier and nobody gets mad. Write the scope down, get it approved, and when something new shows up send a <a href="/tools/change-order-generator/">change order</a> with a price. Not sure how to word it? Steal a reply from <a href="/replies/">how to say no to clients</a>. Want to see the yearly damage in one number? Try the <a href="/tools/scope-creep-calculator/">scope creep calculator</a>. Before your next quote, run the brief through the <a href="/tools/client-red-flag-checker/">client red flag checker</a> and start from a <a href="/templates/">scope of work template</a>.</p>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={signupBottom} data-cta="frc_signup_bottom">Get paid for every hour, start free</a></p>
+        <p class="frc-note">This is a planning tool, not tax or financial advice. Use your own tax rate.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .frc { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+  .frc label { display: grid; gap: .35rem; font-weight: 600; }
+  .frc small { font-weight: 400; opacity: .75; }
+  .frc input, .frc select { font: inherit; padding: .7rem .8rem; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; max-width: 16rem; }
+  .frc-result { padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .frc-result p { margin: .4rem 0; }
+  .frc-big { font-size: 2rem; line-height: 1.2; }
+  .frc-why { font-size: .95rem; opacity: .85; }
+  .frc-current { margin-top: 1rem; padding: 1rem; background: rgba(23,34,29,.05); border-radius: 8px; }
+  .frc-creep { margin-top: 1rem !important; font-weight: 600; }
+  .rfc-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+  .frc-status { font-size: .9rem; opacity: .8; }
+  .frc-cta { margin-top: 1rem; padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .frc-note { font-size: .9rem; opacity: .75; }
+  .bad { color: #d6452f; }
+  .good { color: #2f9e5b; }
+</style>
+
+<script>
+  const NUM = ['income', 'expenses', 'tax', 'off', 'hpw', 'billable', 'creep', 'current'] as const;
+  const el = (id: string) => document.getElementById(id) as HTMLElement;
+  const inp = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const cur = document.getElementById('cur') as HTMLSelectElement;
+  const params = new URLSearchParams(location.search);
+  for (const k of NUM) { const v = params.get(k); if (v !== null && v.trim() !== '' && Number.isFinite(+v) && +v >= 0) inp(k).value = String(+v); }
+  const pc = params.get('cur'); if (pc && [...cur.options].some((o) => o.value === pc)) cur.value = pc;
+
+  const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+  let summary = '';
+
+  function calc() {
+    const c = cur.value;
+    const money = (n: number) => c + Math.round(n).toLocaleString('en-US');
+    const income = Math.max(0, +inp('income').value || 0);
+    const expenses = Math.max(0, +inp('expenses').value || 0);
+    const tax = clamp(+inp('tax').value || 0, 0, 90) / 100;
+    const weeks = clamp(52 - (+inp('off').value || 0), 1, 52);
+    const hpw = clamp(+inp('hpw').value || 0, 1, 100);
+    const billable = clamp(+inp('billable').value || 0, 1, 100) / 100;
+    const creep = clamp(+inp('creep').value || 0, 0, 90) / 100;
+    const current = Math.max(0, +inp('current').value || 0);
+
+    const worked = weeks * hpw;
+    const billHours = worked * billable;
+    const paidHours = billHours * (1 - creep);
+    const gross = expenses + income / (1 - tax);
+    const minRate = gross / paidHours;
+    const rateNoCreep = gross / billHours;
+
+    el('rIncome').textContent = money(income);
+    el('minRate').textContent = money(minRate);
+    el('rWhy').textContent = `You work about ${Math.round(worked).toLocaleString('en-US')} hours a year, but only about ${Math.round(paidHours).toLocaleString('en-US')} of them get paid. You need ${money(gross)} in revenue to cover that plus tax and expenses.`;
+
+    let shareText = `Ran the numbers. To take home ${money(income)} a year as a freelancer I need to charge at least ${money(minRate)}/hr.`;
+    summary = `Freelance rate floor: ${money(minRate)}/hr\nTake-home target: ${money(income)}/yr\nRevenue needed: ${money(gross)}/yr\nHours worked: ${Math.round(worked)}/yr, paid: ${Math.round(paidHours)}/yr`;
+
+    if (current > 0) {
+      el('currentBox').hidden = false;
+      const revenue = current * paidHours;
+      const profit = revenue - expenses;
+      const takeHome = profit > 0 ? profit * (1 - tax) : profit;
+      const real = takeHome / worked;
+      el('rCurrent').textContent = `${money(current)}/hr`;
+      el('realRate').textContent = `${c}${Math.max(0, real).toFixed(2)} take-home`;
+      const gapEl = el('gapLine');
+      if (current < minRate) {
+        const pct = Math.round((1 - current / minRate) * 100);
+        gapEl.className = 'bad';
+        gapEl.textContent = `You're about ${pct}% under your floor. At this rate you'd take home about ${money(Math.max(0, takeHome))} a year, not ${money(income)}.`;
+        shareText = `Turns out I'm undercharging by ${pct}%. My real freelance rate after admin and free extras is ${c}${Math.max(0, real).toFixed(0)}/hr. Ouch.`;
+      } else {
+        gapEl.className = 'good';
+        gapEl.textContent = `You're above your floor. Projected take-home about ${money(takeHome)} a year.`;
+      }
+      summary += `\nCurrent rate: ${money(current)}/hr, real take-home per hour worked: ${c}${Math.max(0, real).toFixed(2)}`;
+    } else {
+      el('currentBox').hidden = true;
+    }
+
+    const lostHours = billHours * creep;
+    el('creepLine').textContent = creep > 0
+      ? `Unpaid extras cost you about ${Math.round(lostHours).toLocaleString('en-US')} hours a year. Bill those and your floor drops from ${money(minRate)} to ${money(rateNoCreep)} an hour.`
+      : 'No unpaid extras. Respect. Keep the scope locked and it stays that way.';
+    if (creep > 0) summary += `\nFree extras: ${Math.round(lostHours)} hours/yr. Without them the floor is ${money(rateNoCreep)}/hr`;
+    summary += '\n\nFree Freelance Rate Calculator: https://www.scopease.xyz/tools/freelance-rate-calculator/';
+
+    const q = new URLSearchParams();
+    for (const k of NUM) q.set(k, inp(k).value);
+    q.set('cur', c);
+    history.replaceState(null, '', `${location.pathname}?${q.toString()}`);
+    const shareUrl = `https://www.scopease.xyz/tools/freelance-rate-calculator/?utm_source=x&utm_medium=share&utm_campaign=rate_calculator`;
+    (el('share') as HTMLAnchorElement).href = `https://x.com/intent/post?text=${encodeURIComponent(shareText + ' Check yours:')}&url=${encodeURIComponent(shareUrl)}`;
+  }
+
+  for (const k of NUM) inp(k).addEventListener('input', calc);
+  cur.addEventListener('change', calc);
+  el('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(summary); el('status').textContent = 'Copied.'; } catch { window.prompt('Copy this:', summary); }
+  });
+  calc();
+</script>
