@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_URL } from '../../config/site';
+
+const title = 'Late Payment Fee and Kill Fee Calculator for Freelancers (Free)';
+const description = 'Free late fee calculator for freelance invoices, plus a kill fee calculator for cancelled projects. Get the exact amount owed, a copy-paste payment reminder, and the contract clause so it never happens again.';
+const canonical = 'https://www.scopease.xyz/tools/late-fee-calculator/';
+const utm = 'utm_source=scopease_site&utm_medium=free_tool&utm_campaign=late_fee_calculator';
+const signupTop = `${APP_URL}/signup?${utm}&utm_content=hero_cta`;
+const signupLate = `${APP_URL}/signup?${utm}&utm_content=late_result_cta`;
+const signupKill = `${APP_URL}/signup?${utm}&utm_content=kill_result_cta`;
+const signupBottom = `${APP_URL}/signup?${utm}&utm_content=bottom_cta`;
+const setupLate = `/scope-setup/?${utm}&utm_content=late_setup_cta`;
+const setupKill = `/scope-setup/?${utm}&utm_content=kill_setup_cta`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebApplication', name: 'Late Payment Fee and Kill Fee Calculator', url: canonical, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://www.scopease.xyz/tools/' },
+      { '@type': 'ListItem', position: 3, name: 'Late Fee and Kill Fee Calculator', item: canonical } ] },
+    { '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'How much should a freelancer charge as a late fee?', acceptedAnswer: { '@type': 'Answer', text: 'A common setup is 1.5 percent of the unpaid amount per month (about 18 percent a year), or a flat fee of 25 to 50 in your currency, starting after a short grace period of 7 to 14 days. Some places cap late fees or set a legal interest rate, so check your local rules. The key is that it is written in the contract before the work starts.' } },
+      { '@type': 'Question', name: 'Can I charge a late fee if it is not in my contract?', acceptedAnswer: { '@type': 'Answer', text: 'Usually it is much harder. Some countries give you a statutory right to interest on late business invoices (the UK, for example, allows 8 percent above the Bank of England base rate), but in most cases a late fee only holds up if the client agreed to it up front. Put it in the scope and get it approved.' } },
+      { '@type': 'Question', name: 'What is a kill fee and how much should it be?', acceptedAnswer: { '@type': 'Answer', text: 'A kill fee is what the client pays if they cancel a project partway through. A fair setup is: pay in full for the work already done, plus 25 to 50 percent of the remaining unfinished value to cover the time you blocked out and turned other work down for. Any deposit already paid comes off the total.' } },
+      { '@type': 'Question', name: 'Is my data saved anywhere?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs in your browser. Your numbers only go into the page URL so you can bookmark or share the result.' } } ] },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Free tool</p>
+        <h1>Late fee and kill fee calculator</h1>
+        <p class="lede">The invoice is 23 days overdue. Or the client just "decided to go another direction" halfway through. Either way you did the work and you're the one feeling awkward about asking. Work out exactly what you're owed, copy a reply that asks for it without grovelling, and grab the clause for next time. No signup, nothing leaves your browser.</p>
+        <p class="hero-ctas" style="justify-content:flex-start">
+          <a class="btn btn-secondary" href="#late">Late invoice</a>
+          <a class="btn btn-secondary" href="#kill">Cancelled project</a>
+          <a class="btn btn-secondary" href={signupTop} data-cta="lfc_signup_hero">Get it agreed up front, start free</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="inner-block" id="late">
+      <div class="wrap inner-narrow">
+        <h2>1. Late payment fee</h2>
+        <form class="frc" onsubmit="return false">
+          <label>Currency
+            <select id="cur">
+              <option value="$">$ USD</option>
+              <option value="€">€ EUR</option>
+              <option value="£">£ GBP</option>
+              <option value="₹">₹ INR</option>
+              <option value="A$">A$ AUD</option>
+              <option value="C$">C$ CAD</option>
+            </select>
+          </label>
+          <label>Invoice amount<input type="number" id="amt" min="0" step="50" value="2400" inputmode="decimal" /></label>
+          <label>Days past the due date<input type="number" id="days" min="0" max="3650" step="1" value="23" inputmode="numeric" /></label>
+          <label>Grace period in days <small>(no fee during this window)</small><input type="number" id="grace" min="0" max="90" step="1" value="7" inputmode="numeric" /></label>
+          <label>Interest per month (%) <small>(1.5% a month is common, set 0 for none)</small><input type="number" id="rate" min="0" max="10" step="0.1" value="1.5" inputmode="decimal" /></label>
+          <label>Flat late fee <small>(one time, set 0 for none)</small><input type="number" id="flat" min="0" step="5" value="25" inputmode="decimal" /></label>
+        </form>
+
+        <div class="frc-result" aria-live="polite">
+          <p>The client owes you</p>
+          <p class="frc-big"><b id="lTotal">$0</b></p>
+          <p id="lWhy" class="frc-why"></p>
+          <p id="lYear" class="frc-creep"></p>
+          <h3>Payment reminder you can send</h3>
+          <pre id="lEmail" class="lfc-pre"></pre>
+          <h3>Late fee clause for your next contract</h3>
+          <pre id="lClause" class="lfc-pre"></pre>
+          <div class="rfc-actions">
+            <button type="button" class="btn btn-secondary" id="lCopyEmail">Copy reminder</button>
+            <button type="button" class="btn btn-secondary" id="lCopyClause">Copy clause</button>
+            <a class="btn btn-secondary" id="lShare" target="_blank" rel="noopener">Share on X</a>
+            <span id="lStatus" class="frc-status" aria-live="polite"></span>
+          </div>
+          <div class="frc-cta">
+            <p><b>A late fee only works if the client said yes to it before you started.</b> Scopease puts your scope, payment terms and late fee in one approval link the client signs off on. When the invoice slips, you point at what they approved instead of starting an awkward conversation. Free to start, and the first 10 new signups get 6 months of Pro free, automatically.</p>
+            <p class="hero-ctas" style="justify-content:flex-start">
+              <a class="btn btn-primary" href={signupLate} data-cta="lfc_signup_late">Lock your next scope and terms free</a>
+              <a class="btn btn-secondary" href={setupLate} data-cta="lfc_setup_late">Have us set it up ($79)</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block" id="kill">
+      <div class="wrap inner-narrow">
+        <h2>2. Kill fee for a cancelled project</h2>
+        <form class="frc" onsubmit="return false">
+          <label>Total project price<input type="number" id="kTotal" min="0" step="100" value="6000" inputmode="decimal" /></label>
+          <label>How much is done (%)<input type="number" id="kDone" min="0" max="100" step="5" value="40" inputmode="decimal" /></label>
+          <label>Kill fee on the unfinished part (%) <small>(25 to 50% is normal)</small><input type="number" id="kPct" min="0" max="100" step="5" value="30" inputmode="decimal" /></label>
+          <label>Deposit already paid<input type="number" id="kDep" min="0" step="100" value="1500" inputmode="decimal" /></label>
+        </form>
+
+        <div class="frc-result" aria-live="polite">
+          <p>Fair amount to invoice now</p>
+          <p class="frc-big"><b id="kOwed">$0</b></p>
+          <p id="kWhy" class="frc-why"></p>
+          <h3>Cancellation reply you can send</h3>
+          <pre id="kEmail" class="lfc-pre"></pre>
+          <h3>Kill fee clause for your next contract</h3>
+          <pre id="kClause" class="lfc-pre"></pre>
+          <div class="rfc-actions">
+            <button type="button" class="btn btn-secondary" id="kCopyEmail">Copy reply</button>
+            <button type="button" class="btn btn-secondary" id="kCopyClause">Copy clause</button>
+            <a class="btn btn-secondary" id="kShare" target="_blank" rel="noopener">Share on X</a>
+            <span id="kStatus" class="frc-status" aria-live="polite"></span>
+          </div>
+          <div class="frc-cta">
+            <p><b>No kill fee in the contract means the client can walk away and pay you for nothing.</b> Write it into the scope, get it approved before day one, and cancellations stop being scary. Scopease does that with one approval link. Or send us your current contract and we'll set up your scope, terms and change orders for you.</p>
+            <p class="hero-ctas" style="justify-content:flex-start">
+              <a class="btn btn-primary" href={signupKill} data-cta="lfc_signup_kill">Protect your next project free</a>
+              <a class="btn btn-secondary" href={setupKill} data-cta="lfc_setup_kill">Have us set it up ($79)</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>How the math works</h2>
+        <p>Late fee: interest is simple interest, charged per day after the grace period ends (monthly rate times 12, divided by 365, times the days). The flat fee kicks in once, the day the grace period runs out. Kill fee: the client pays for the work already done, plus your kill fee percent of the part that's not done, minus whatever deposit they already paid.</p>
+        <h2>Why bother charging it</h2>
+        <p>Honestly, the point of a late fee isn't the 25 bucks. It's that clients pay the invoices with consequences first. Same with a kill fee: you blocked out six weeks and said no to other work. If the client cancels, that time is gone. A clause that's agreed before you start turns "um, so about the money" into "as per the terms".</p>
+        <h2>Fix it before the next project</h2>
+        <p>Put payment terms, a late fee and a kill fee in the scope, and get the client to approve it. Start from a <a href="/templates/">scope of work template</a>, run the brief through the <a href="/tools/client-red-flag-checker/">client red flag checker</a> ("pay after launch" is a flag for a reason), and when they push back, steal a reply from <a href="/replies/">how to say no to clients</a>. If the extras are the problem, send a <a href="/tools/change-order-generator/">change order</a> and check what it cost you with the <a href="/tools/scope-creep-calculator/">scope creep calculator</a>. Not sure your rate even covers late payers? Run the <a href="/tools/freelance-rate-calculator/">freelance rate calculator</a>.</p>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={signupBottom} data-cta="lfc_signup_bottom">Get paid on time, start free</a></p>
+        <p class="frc-note">This is a planning tool, not legal advice. Some places cap late fees or set their own interest rules, so check what applies to you.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .frc { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+  .frc label { display: grid; gap: .35rem; font-weight: 600; }
+  .frc small { font-weight: 400; opacity: .75; }
+  .frc input, .frc select { font: inherit; padding: .7rem .8rem; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; max-width: 16rem; }
+  .frc-result { padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .frc-result p { margin: .4rem 0; }
+  .frc-result h3 { margin: 1.25rem 0 .4rem; font-size: 1rem; }
+  .frc-big { font-size: 2rem; line-height: 1.2; }
+  .frc-why { font-size: .95rem; opacity: .85; }
+  .frc-creep { margin-top: 1rem !important; font-weight: 600; }
+  .lfc-pre { white-space: pre-wrap; font: inherit; font-size: .95rem; padding: 1rem; background: rgba(23,34,29,.05); border-radius: 8px; margin: 0; }
+  .rfc-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+  .frc-status { font-size: .9rem; opacity: .8; }
+  .frc-cta { margin-top: 1rem; padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .frc-note { font-size: .9rem; opacity: .75; }
+</style>
+
+<script>
+  const NUM = ['amt', 'days', 'grace', 'rate', 'flat', 'kTotal', 'kDone', 'kPct', 'kDep'] as const;
+  const el = (id: string) => document.getElementById(id) as HTMLElement;
+  const inp = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const cur = document.getElementById('cur') as HTMLSelectElement;
+  const params = new URLSearchParams(location.search);
+  for (const k of NUM) { const v = params.get(k); if (v !== null && v.trim() !== '' && Number.isFinite(+v) && +v >= 0) inp(k).value = String(+v); }
+  const pc = params.get('cur'); if (pc && [...cur.options].some((o) => o.value === pc)) cur.value = pc;
+
+  const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+  const BASE = 'https://www.scopease.xyz/tools/late-fee-calculator/';
+  const shareUrl = `${BASE}?utm_source=x&utm_medium=share&utm_campaign=late_fee_calculator`;
+  const intent = (text: string) => `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}`;
+
+  function calc() {
+    const c = cur.value;
+    const money = (n: number) => c + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+    // Late fee
+    const amt = Math.max(0, +inp('amt').value || 0);
+    const days = clamp(Math.floor(+inp('days').value || 0), 0, 3650);
+    const grace = clamp(Math.floor(+inp('grace').value || 0), 0, 90);
+    const rate = clamp(+inp('rate').value || 0, 0, 10) / 100;
+    const flat = Math.max(0, +inp('flat').value || 0);
+    const feeDays = Math.max(0, days - grace);
+    const interest = amt * rate * 12 / 365 * feeDays;
+    const flatApplied = feeDays > 0 ? flat : 0;
+    const fee = interest + flatApplied;
+    const total = amt + fee;
+
+    el('lTotal').textContent = money(total);
+    if (days === 0) {
+      el('lWhy').textContent = 'Not late yet. Nice. Send a friendly heads up a few days before the due date and it usually stays that way.';
+    } else if (feeDays === 0) {
+      el('lWhy').textContent = `${days} days late, still inside your ${grace} day grace period, so no fee yet. ${grace - days + 1} more days and the fee starts.`;
+    } else {
+      el('lWhy').textContent = `Invoice ${money(amt)}, ${days} days late. Fee days after the grace period: ${feeDays}. Interest ${money(interest)}${flatApplied ? ` plus a flat ${money(flatApplied)}` : ''}, so the late fee is ${money(fee)}.`;
+    }
+    const perMonth = amt * rate + 0;
+    el('lYear').textContent = rate > 0 ? `Every extra month this sits unpaid adds about ${money(perMonth)}. And that's the money you're actually allowed to ask for.` : 'No interest set. A flat fee alone is fine, but a monthly rate is what makes late payers move.';
+
+    let email: string;
+    if (days === 0) {
+      email = `Hi [name],\n\nQuick heads up that invoice [#] for ${money(amt)} is due on [date]. Payment details are on the invoice. Shout if anything's unclear.\n\nThanks,\n[you]`;
+    } else if (days <= 14) {
+      email = `Hi [name],\n\nJust a nudge on invoice [#] for ${money(amt)}, which was due ${days} days ago. Could you let me know when it's going out?\n\n${feeDays > 0 ? `As per our terms, a late fee of ${money(fee)} now applies, so the total is ${money(total)}. Happy to waive it if payment lands by [date].` : `Our terms add a late fee after ${grace} days, so it'd be great to get this sorted before then.`}\n\nThanks,\n[you]`;
+    } else {
+      email = `Hi [name],\n\nInvoice [#] for ${money(amt)} is now ${days} days overdue. As per the payment terms we agreed, a late fee of ${money(fee)} has been added, so the amount due today is ${money(total)}.\n\nCan you confirm a payment date by [date]? I've paused any new work on the project until this is settled.\n\nThanks,\n[you]`;
+    }
+    el('lEmail').textContent = email;
+    const clauseRate = rate > 0 ? `${(rate * 100).toFixed(rate * 100 % 1 ? 1 : 0)}% per month (calculated daily) on the unpaid amount` : '';
+    const clauseFlat = flat > 0 ? `a one time late fee of ${money(flat)}` : '';
+    const clauseFees = [clauseFlat, clauseRate].filter(Boolean).join(', plus ') || 'a late fee as stated on the invoice';
+    el('lClause').textContent = `Payment terms. Invoices are due within [14] days of the invoice date. If an invoice is not paid within ${grace} days after the due date, the client agrees to pay ${clauseFees}, until the invoice is paid in full. The freelancer may pause work on the project while any invoice is overdue.`;
+
+    // Kill fee
+    const kTotal = Math.max(0, +inp('kTotal').value || 0);
+    const kDone = clamp(+inp('kDone').value || 0, 0, 100) / 100;
+    const kPct = clamp(+inp('kPct').value || 0, 0, 100) / 100;
+    const kDep = Math.max(0, +inp('kDep').value || 0);
+    const doneVal = kTotal * kDone;
+    const killVal = kTotal * (1 - kDone) * kPct;
+    const gross = doneVal + killVal;
+    const owed = gross - kDep;
+    el('kOwed').textContent = money(Math.max(0, owed));
+    el('kWhy').textContent = owed >= 0
+      ? `Work done: ${money(doneVal)}. Kill fee on the unfinished ${Math.round((1 - kDone) * 100)}%: ${money(killVal)}. Total ${money(gross)}, minus the ${money(kDep)} deposit.`
+      : `The deposit (${money(kDep)}) already covers the ${money(gross)} owed, so you'd owe back ${money(-owed)} unless your contract says the deposit is non-refundable.`;
+    el('kEmail').textContent = `Hi [name],\n\nThanks for letting me know, and sorry to hear the project is stopping. To close things out cleanly:\n\n- Work completed so far (about ${Math.round(kDone * 100)}%): ${money(doneVal)}\n- Cancellation fee (${Math.round(kPct * 100)}% of the remaining work, for the time I'd reserved): ${money(killVal)}\n- Less deposit paid: ${money(kDep)}\n\nThat comes to ${money(Math.max(0, owed))}. I'll send the final invoice today, and I'll hand over everything finished so far once it's paid.\n\nThanks,\n[you]`;
+    el('kClause').textContent = `Cancellation. Either party may cancel this project in writing. If the client cancels, the client pays for all work completed up to the cancellation date, plus a cancellation fee of ${Math.round(kPct * 100)}% of the remaining project value. The deposit is applied to this amount and is non-refundable. Finished work is handed over once the final invoice is paid.`;
+
+    const q = new URLSearchParams();
+    for (const k of NUM) q.set(k, inp(k).value);
+    q.set('cur', c);
+    history.replaceState(null, '', `${location.pathname}?${q.toString()}${location.hash}`);
+
+    (el('lShare') as HTMLAnchorElement).href = intent(feeDays > 0
+      ? `Client is ${days} days late on a ${money(amt)} invoice. Late fee by my own terms: ${money(fee)}. Sending the reminder now. Work out yours:`
+      : `Worked out my freelance late fee terms before the next invoice slips. Work out yours:`);
+    (el('kShare') as HTMLAnchorElement).href = intent(`Client cancelled halfway. The fair kill fee: ${money(Math.max(0, owed))}, not "we'll just pay for what's done". Work out yours:`);
+  }
+
+  async function copy(text: string, status: string) {
+    try { await navigator.clipboard.writeText(text); el(status).textContent = 'Copied.'; } catch { window.prompt('Copy this:', text); }
+  }
+  for (const k of NUM) inp(k).addEventListener('input', calc);
+  cur.addEventListener('change', calc);
+  el('lCopyEmail').addEventListener('click', () => copy(el('lEmail').textContent || '', 'lStatus'));
+  el('lCopyClause').addEventListener('click', () => copy(el('lClause').textContent || '', 'lStatus'));
+  el('kCopyEmail').addEventListener('click', () => copy(el('kEmail').textContent || '', 'kStatus'));
+  el('kCopyClause').addEventListener('click', () => copy(el('kClause').textContent || '', 'kStatus'));
+  calc();
+</script>
