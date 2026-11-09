@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_URL } from '../../config/site';
+
+const title = 'Roast My Scope of Work: Free Scope Checker for Freelancers';
+const description = 'Paste your scope of work, proposal or SOW and get it roasted. Free checker that flags vague wording, unlimited revisions, missing payment terms and every loophole a client can use for free extra work, with copy-paste fixes.';
+const canonical = 'https://www.scopease.xyz/tools/scope-roast/';
+const utm = 'utm_source=scopease_site&utm_medium=free_tool&utm_campaign=scope_roast';
+const signupTop = `${APP_URL}/signup?${utm}&utm_content=hero_cta`;
+const signupResult = `${APP_URL}/signup?${utm}&utm_content=result_cta`;
+const signupBottom = `${APP_URL}/signup?${utm}&utm_content=bottom_cta`;
+const setupResult = `/scope-setup/?${utm}&utm_content=result_setup_cta`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebApplication', name: 'Scope Roast: scope of work checker', url: canonical, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://www.scopease.xyz/tools/' },
+      { '@type': 'ListItem', position: 3, name: 'Scope Roast', item: canonical } ] },
+    { '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'What should a freelance scope of work include?', acceptedAnswer: { '@type': 'Answer', text: 'A clear list of deliverables, what is not included, a fixed number of revision rounds, a timeline that depends on client feedback dates, payment terms with due dates and a late fee, a price for extra work, and a line saying the client approved it. Missing any of these is where scope creep gets in.' } },
+      { '@type': 'Question', name: 'Which words in a scope of work cause scope creep?', acceptedAnswer: { '@type': 'Answer', text: 'Open-ended words like "unlimited", "as needed", "etc.", "and more", "minor tweaks", "ongoing support", "until satisfied" and "best effort". Each one lets the client decide later what the scope means. Replace them with numbers: how many, how long, how many rounds.' } },
+      { '@type': 'Question', name: 'Is my scope text saved or sent anywhere?', acceptedAnswer: { '@type': 'Answer', text: 'No. The roast runs entirely in your browser with simple rules. Nothing you paste is uploaded, stored or used for anything.' } } ] },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Free tool</p>
+        <h1>Roast my scope of work</h1>
+        <p class="lede">Most scope creep isn't the client being evil. It's a scope with a hole in it, like "minor tweaks included" or no line about what happens after round two. Paste your proposal, SOW or the scope bit of your contract and this will roast it the way a client's lawyer would read it. Then it hands you the fixes. No signup, nothing leaves your browser.</p>
+        <p class="hero-ctas" style="justify-content:flex-start">
+          <a class="btn btn-secondary" href="#roast">Roast mine</a>
+          <a class="btn btn-secondary" href={signupTop} data-cta="roast_signup_hero">Skip it, lock scopes properly, start free</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="inner-block" id="roast">
+      <div class="wrap inner-narrow">
+        <h2>Paste your scope</h2>
+        <form class="frc" onsubmit="return false">
+          <label>Scope of work, proposal or contract text
+            <textarea id="scope" rows="12" placeholder="Paste it here. The more of the real thing, the better the roast."></textarea>
+          </label>
+          <p class="rfc-actions">
+            <button type="button" class="btn btn-primary" id="go">Roast it</button>
+            <button type="button" class="btn btn-secondary" id="sample">Try a sample scope</button>
+          </p>
+        </form>
+
+        <div class="frc-result" id="out" hidden aria-live="polite">
+          <p>Scope tightness score</p>
+          <p class="frc-big"><b id="score">0</b><span>/100</span></p>
+          <p id="verdict" class="frc-creep"></p>
+          <h3>The roast</h3>
+          <ul id="roastList" class="sr-list"></ul>
+          <h3>What you got right</h3>
+          <ul id="goodList" class="sr-list"></ul>
+          <h3>Copy-paste fixes</h3>
+          <pre id="fixes" class="lfc-pre"></pre>
+          <div class="rfc-actions">
+            <button type="button" class="btn btn-secondary" id="copyFixes">Copy fixes</button>
+            <a class="btn btn-secondary" id="share" target="_blank" rel="noopener">Share my score on X</a>
+            <span id="status" class="frc-status" aria-live="polite"></span>
+          </div>
+          <div class="frc-cta">
+            <p><b>A tight scope only protects you if the client actually said yes to it.</b> Scopease turns your scope into one approval link: deliverables, revision rounds, exclusions and payment terms, signed off by the client before you start. When "one quick thing" shows up, you send a priced change order in two clicks instead of arguing. Free to start, and the first 10 new signups get 6 months of Pro free, automatically.</p>
+            <p class="hero-ctas" style="justify-content:flex-start">
+              <a class="btn btn-primary" href={signupResult} data-cta="roast_signup_result">Lock this scope free</a>
+              <a class="btn btn-secondary" href={setupResult} data-cta="roast_setup_result">Have us rewrite and set it up ($79)</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>What it checks</h2>
+        <p>Deliverables you can count, an explicit "not included" list, a number on revision rounds, timelines tied to client feedback, payment terms with due dates, a late fee and a kill fee, a price for extra work, and who signs off. It also hunts for the weasel words that let a client redefine the job later: unlimited, as needed, etc., minor tweaks, ongoing support, until you're happy.</p>
+        <p>Got a bad score? Start fresh from a <a href="/templates/">scope of work template</a> for your niche, add terms with the <a href="/tools/late-fee-calculator/">late fee and kill fee calculator</a>, check the client with the <a href="/tools/client-red-flag-checker/">client red flag checker</a>, and when they ask for extras anyway, send a <a href="/tools/change-order-generator/">change order</a> or steal a reply from <a href="/replies/">how to say no to clients</a>.</p>
+        <p class="hero-ctas" style="justify-content:flex-start"><a class="btn btn-primary" href={signupBottom} data-cta="roast_signup_bottom">Get your next scope approved, start free</a></p>
+        <p class="frc-note">This is a rules-based checker, not legal advice. It reads wording, not intent, so use it as a second pair of eyes.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .frc { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+  .frc label { display: grid; gap: .35rem; font-weight: 600; }
+  .frc textarea { font: inherit; font-weight: 400; padding: .8rem; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; width: 100%; box-sizing: border-box; resize: vertical; }
+  .frc-result { padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .frc-result p { margin: .4rem 0; }
+  .frc-result h3 { margin: 1.25rem 0 .4rem; font-size: 1rem; }
+  .frc-big { font-size: 2rem; line-height: 1.2; }
+  .frc-creep { margin-top: 1rem !important; font-weight: 600; }
+  .sr-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; }
+  .lfc-pre { white-space: pre-wrap; font: inherit; font-size: .95rem; padding: 1rem; background: rgba(23,34,29,.05); border-radius: 8px; margin: 0; }
+  .rfc-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+  .frc-status { font-size: .9rem; opacity: .8; }
+  .frc-cta { margin-top: 1rem; padding: 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .frc-note { font-size: .9rem; opacity: .75; }
+</style>
+
+<script>
+  const el = (id: string) => document.getElementById(id) as HTMLElement;
+  const ta = document.getElementById('scope') as HTMLTextAreaElement;
+  const SAMPLE = `Website redesign for Acme Co.\n\nWe will design and build a modern new website with a homepage, about page, services pages, blog, contact form etc. Includes minor tweaks and revisions until you are happy. Ongoing support as needed after launch.\n\nTimeline: about 4 weeks.\nPrice: $3,000, paid after launch.`;
+
+  type Hole = { test: (t: string) => boolean; pts: number; roast: string; fix: string };
+  type Weasel = { re: RegExp; pts: number; roast: string };
+
+  // Missing things (bad if test returns false)
+  const NEEDS: (Hole & { good: string })[] = [
+    { test: (t) => /(not included|out of scope|excluded|exclusions|does not include|doesn't include|outside (of )?(this|the) scope)/.test(t), pts: 18,
+      roast: 'There is no "not included" list. Right now anything the client can imagine is technically in scope until you argue otherwise.',
+      good: 'You spell out what is not included. Huge. Most scopes skip this.',
+      fix: 'Not included: [copywriting, stock photos, hosting, SEO, extra pages, anything not listed above]. Anything not listed in this scope is quoted separately as a change order.' },
+    { test: (t) => /(\b(one|two|three|1|2|3|4)\b[^.\n]{0,25}(round|revision))|((round|revision)s?[^.\n]{0,15}\b(one|two|three|1|2|3)\b)/.test(t), pts: 16,
+      roast: 'No number on revisions. "Revisions" with no limit is just unlimited revisions wearing a tie.',
+      good: 'Revision rounds have a number on them.',
+      fix: 'Revisions: [2] rounds of revisions per deliverable are included. Each extra round is billed at [$X] or [your hourly rate].' },
+    { test: (t) => /(change order|additional (work|requests?|changes?)[^.\n]{0,40}(billed|charged|quoted|priced|rate)|extra (work|requests?)[^.\n]{0,40}(billed|charged|quoted|rate)|hourly rate|per hour|\/hr|\/hour)/.test(t), pts: 14,
+      roast: 'Nothing says what extra work costs. So when "one quick thing" turns up, the default price is zero.',
+      good: 'Extra work has a price or a change order process.',
+      fix: 'Changes and extra work: any request outside this scope gets a written change order with its price and timeline impact. Work on it starts only after the change order is approved.' },
+    { test: (t) => /(deposit|upfront|up front|in advance|\b50 ?%|net ?\d+|due (within|on|in)|invoice[sd]? (is |are )?due|payable)/.test(t), pts: 14,
+      roast: 'No real payment terms. No deposit, no due date. You are basically offering a 0% loan to a company you met three weeks ago.',
+      good: 'Payment terms have a deposit or due date.',
+      fix: 'Payment: [50]% deposit before work starts, the rest due within [14] days of delivery. Work starts once the deposit is received.' },
+    { test: (t) => /(late fee|late payment|interest|overdue)/.test(t), pts: 6,
+      roast: 'No late fee. Paying you late costs the client nothing, so guess whose invoice goes to the bottom of the pile.',
+      good: 'There is a late fee. Invoices tend to get paid faster when lateness costs something.',
+      fix: 'Late payment: invoices unpaid [7] days after the due date get [1.5]% interest per month. Work may pause while an invoice is overdue.' },
+    { test: (t) => /(kill fee|cancell?ation|cancel|terminat)/.test(t), pts: 6,
+      roast: 'Nothing about cancellation. The client can walk at 80% done and argue about paying for any of it.',
+      good: 'Cancellation is covered.',
+      fix: 'Cancellation: if the client cancels, they pay for all work done so far plus [30]% of the remaining project value. The deposit is non-refundable.' },
+    { test: (t) => /(feedback within|respond within|within \d+ (business |working )?days|client delays?|delays? (caused )?by the client|depends on (client|your) feedback|timeline (shifts|moves|extends))/.test(t), pts: 8,
+      roast: 'The deadline only binds you. If the client takes 3 weeks to send feedback, you still "missed" the date.',
+      good: 'Timeline is tied to client feedback. Their delays are their delays.',
+      fix: 'Timeline: dates assume feedback within [3] business days of each delivery. Client delays move the timeline by the same amount.' },
+    { test: (t) => /(approv|sign[- ]?off|signed|accept(ed|ance)|agree(d)? to)/.test(t), pts: 8,
+      roast: 'Nothing about who approves the scope or how. If it was never signed off, it is a suggestion, not a scope.',
+      good: 'There is an approval or sign-off step.',
+      fix: 'Approval: the client approves this scope in writing before work starts. Approved deliverables are final, and later changes go through a change order.' },
+  ];
+
+  const WEASELS: Weasel[] = [
+    { re: /\bunlimited\b/, pts: 14, roast: '"Unlimited". Bold. You have now promised infinity for a fixed price.' },
+    { re: /\b(until (you('| a)re|you are|the client is|they('| a)re) (happy|satisfied)|to your satisfaction|100% satisfaction)\b/, pts: 12, roast: '"Until you are happy" hands the client the off switch for your project, and some clients are never happy.' },
+    { re: /\b(etc\.?|and more|and so on|and similar|among others)(\s|$|,)/, pts: 8, roast: '"etc." is the most expensive word in freelancing. The client gets to fill it in later.' },
+    { re: /\b(as needed|as required|when needed|if needed|where needed)\b/, pts: 8, roast: '"As needed" according to whom? Spoiler: them.' },
+    { re: /\b(minor|small|quick|light) (tweaks?|changes?|edits?|adjustments?|fixes?)\b/, pts: 8, roast: '"Minor tweaks" is a trap. Nobody has ever agreed what minor means. Ask anyone who has moved a logo "just a bit" 40 times.' },
+    { re: /\bongoing (support|maintenance|updates?|help)\b/, pts: 8, roast: '"Ongoing support" with no end date is a free retainer. Congrats on your new unpaid part-time job.' },
+    { re: /\b(best effort|reasonable (number|amount)|reasonable changes|as many as|whatever it takes)\b/, pts: 6, roast: 'Phrases like "reasonable number of changes" sound safe and mean nothing. Reasonable to who?' },
+    { re: /\b(about|around|roughly|approximately|approx\.?|~)\s?\d+\s?(days?|weeks?|months?)\b/, pts: 4, roast: '"About 4 weeks" is a vibe, not a deadline. Put dates on milestones.' },
+    { re: /\b(after launch|on completion|upon completion|when (it'?s|it is) done|at the end)\b[^.\n]{0,30}|\bpaid after\b/, pts: 8, roast: 'Getting paid "after launch" means the client controls when you get paid, because they control when it launches.' },
+  ];
+
+  function roast(raw: string) {
+    const t = ' ' + raw.toLowerCase().replace(/[’‘]/g, "'") + ' ';
+    let score = 100;
+    const bad: string[] = []; const good: string[] = []; const fixes: string[] = [];
+    for (const w of WEASELS) { if (w.re.test(t)) { score -= w.pts; bad.push(w.roast); } }
+    for (const n of NEEDS) { if (n.test(t)) good.push(n.good); else { score -= n.pts; bad.push(n.roast); fixes.push(n.fix); } }
+    const words = raw.trim().split(/\s+/).filter(Boolean).length;
+    if (words < 60) { score -= 8; bad.push(`It's ${words} words long. That is not a scope, that is a text message. Clients read short scopes as "we'll figure it out", and so will their invoice disputes.`); }
+    const bullets = (raw.match(/^\s*([-*•]|\d+[.)])\s+/gm) || []).length;
+    if (bullets >= 3) good.push('Deliverables are listed out line by line, so they can actually be counted.');
+    else { score -= 6; bad.push('Deliverables are buried in a paragraph. If you can\'t count them, neither can the client, and "the website" can mean 5 pages or 50.'); fixes.unshift('Deliverables (each one countable):\n- [Deliverable 1, with quantity, e.g. 5 page designs]\n- [Deliverable 2]\n- [Deliverable 3]'); }
+    if (/\bunlimited\b/.test(t) && !fixes.some((f) => f.startsWith('Revisions'))) fixes.push('Revisions: replace "unlimited" with [2] rounds per deliverable, extra rounds billed at [$X].');
+    score = Math.max(0, Math.min(100, Math.round(score)));
+    return { score, bad, good, fixes };
+  }
+
+  function verdict(s: number) {
+    if (s >= 85) return 'Tight. A client would have to work hard to sneak free work through this. Now get it approved.';
+    if (s >= 65) return 'Decent, with a couple of holes a motivated client will find by week two.';
+    if (s >= 40) return 'Leaky. This scope will quietly turn a fixed price into an hourly rate of about 9 bucks.';
+    return 'This is less a scope and more an open invitation. Fix the list below before you send it to anyone.';
+  }
+
+  function li(list: HTMLElement, items: string[], empty: string) {
+    list.innerHTML = '';
+    for (const s of (items.length ? items : [empty])) { const x = document.createElement('li'); x.textContent = s; list.appendChild(x); }
+  }
+
+  function run() {
+    const raw = ta.value.trim();
+    if (!raw) { ta.focus(); return; }
+    const r = roast(raw);
+    el('out').hidden = false;
+    el('score').textContent = String(r.score);
+    el('verdict').textContent = verdict(r.score);
+    li(el('roastList'), r.bad, 'Honestly? Nothing to roast. Annoying.');
+    li(el('goodList'), r.good, 'Nothing yet. That is fine, the fixes below cover it.');
+    el('fixes').textContent = r.fixes.length ? r.fixes.join('\n\n') : 'No fixes needed. Send it for approval and start the work.';
+    const shareUrl = 'https://www.scopease.xyz/tools/scope-roast/?utm_source=x&utm_medium=share&utm_campaign=scope_roast';
+    const text = r.score >= 85
+      ? `My scope of work scored ${r.score}/100 on the scope roast. Clients, try and sneak a "quick tweak" past this one. Roast yours:`
+      : `Got my scope of work roasted: ${r.score}/100 and ${r.bad.length} holes a client could drive free work through. Fixing it before the next one. Roast yours:`;
+    (el('share') as HTMLAnchorElement).href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}`;
+    el('status').textContent = '';
+    el('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  el('go').addEventListener('click', run);
+  el('sample').addEventListener('click', () => { ta.value = SAMPLE; run(); });
+  el('copyFixes').addEventListener('click', async () => {
+    const text = el('fixes').textContent || '';
+    try { await navigator.clipboard.writeText(text); el('status').textContent = 'Copied.'; } catch { window.prompt('Copy this:', text); }
+  });
+</script>
