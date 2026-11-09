@@ -34,7 +34,8 @@ Key facts:
 - [How to say no to clients without losing them](https://www.scopease.xyz/replies/): Copy-paste replies (firm, friendly, and a priced change order version) for 15 common scope creep requests: one more small change, a quick feature, unlimited revisions, unpaid calls, rush deadlines, logo redesign, extra pages, copywriting, friends and family discounts, pay after launch, spec work, changing direction after approval, another platform, weekend support, and extra reviewers
 - [Freelance rate calculator](https://www.scopease.xyz/tools/freelance-rate-calculator/): Free hourly rate calculator for freelancers: the minimum rate needed for a take-home income after expenses, tax, time off, non-billable hours and unpaid scope creep, plus the real hourly rate at your current price
 - [Late fee and kill fee calculator](https://www.scopease.xyz/tools/late-fee-calculator/): Free calculator for freelancers: late payment fee on an overdue invoice (monthly interest, flat fee, grace period) and a fair kill fee for a cancelled project, with a copy-paste payment reminder and contract clauses
-- [Free tools for freelancers](https://www.scopease.xyz/tools/): Scope creep cost calculator, change order generator, client red flag checker, freelance rate calculator, late fee and kill fee calculator
+- [Scope roast (scope of work checker)](https://www.scopease.xyz/tools/scope-roast/): Free checker that scores a freelance scope of work, proposal or SOW out of 100, flags vague wording (unlimited, etc., as needed, minor tweaks, ongoing support), missing exclusions, revision limits, payment terms, late and kill fees, change order pricing and approval, and gives copy-paste fixes
+- [Free tools for freelancers](https://www.scopease.xyz/tools/): Scope creep cost calculator, change order generator, client red flag checker, freelance rate calculator, late fee and kill fee calculator, scope roast
 
 ## Policies
 
