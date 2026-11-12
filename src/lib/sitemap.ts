@@ -3,6 +3,20 @@ import { getPublishedPosts, isoDate, postUrl } from './posts';
 import { niches } from '../data/templates';
 import { replyPages } from '../data/replies';
 
+// Real last-changed dates so crawlers (and IndexNow) see fresh pages as fresh.
+const PAGE_LASTMOD: Record<string, string> = {
+  '/tools/': '2026-11-09',
+  '/tools/scope-creep-calculator/': '2026-10-21',
+  '/tools/change-order-generator/': '2026-10-21',
+  '/tools/client-red-flag-checker/': '2026-10-26',
+  '/tools/freelance-rate-calculator/': '2026-11-02',
+  '/tools/late-fee-calculator/': '2026-11-05',
+  '/tools/scope-roast/': '2026-11-09',
+  '/templates/': '2026-10-22',
+  '/replies/': '2026-10-29',
+  '/scope-setup/': '2026-10-20',
+};
+
 const SKIP = new Set([
   '/404',
   '/sitemap.xml',
@@ -35,7 +49,7 @@ export async function buildSitemapUrls(): Promise<{ loc: string; lastmod: string
     if (path === '/blog/' && published.length === 0) continue;
     if (seen.has(path)) continue;
     seen.add(path);
-    urls.push({ loc: `${SITE_URL}${path === '/' ? '/' : path}`, lastmod: SITE_LASTMOD });
+    urls.push({ loc: `${SITE_URL}${path === '/' ? '/' : path}`, lastmod: PAGE_LASTMOD[path] ?? SITE_LASTMOD });
   }
 
   for (const n of niches) {

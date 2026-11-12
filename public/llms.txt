@@ -35,6 +35,8 @@ Key facts:
 - [Freelance rate calculator](https://www.scopease.xyz/tools/freelance-rate-calculator/): Free hourly rate calculator for freelancers: the minimum rate needed for a take-home income after expenses, tax, time off, non-billable hours and unpaid scope creep, plus the real hourly rate at your current price
 - [Late fee and kill fee calculator](https://www.scopease.xyz/tools/late-fee-calculator/): Free calculator for freelancers: late payment fee on an overdue invoice (monthly interest, flat fee, grace period) and a fair kill fee for a cancelled project, with a copy-paste payment reminder and contract clauses
 - [Scope roast (scope of work checker)](https://www.scopease.xyz/tools/scope-roast/): Free checker that scores a freelance scope of work, proposal or SOW out of 100, flags vague wording (unlimited, etc., as needed, minor tweaks, ongoing support), missing exclusions, revision limits, payment terms, late and kill fees, change order pricing and approval, and gives copy-paste fixes
+- [Scope creep cost calculator](https://www.scopease.xyz/tools/scope-creep-calculator/): Free calculator that shows what unpaid extras (revisions, calls, small changes) cost a freelancer per project and per year
+- [Change order generator](https://www.scopease.xyz/tools/change-order-generator/): Free tool that turns an out-of-scope client request into a written, priced change order the client can approve
 - [Free tools for freelancers](https://www.scopease.xyz/tools/): Scope creep cost calculator, change order generator, client red flag checker, freelance rate calculator, late fee and kill fee calculator, scope roast
 
 ## Policies
@@ -46,5 +48,5 @@ Key facts:
 
 ## Optional
 
-- [Full text for LLMs](https://www.scopease.xyz/llms-full.txt): Complete product description, pricing, definitions, and FAQ in one file
+- [Full text for LLMs](https://www.scopease.xyz/llms-full.txt): Complete product description, pricing, definitions and FAQ, plus the full text of all 15 "how to say no" reply pages, all 10 niche scope of work templates with example change orders, and every free tool, in one file
 - [Start free](https://app.scopease.xyz/signup): Sign up for the Free plan
