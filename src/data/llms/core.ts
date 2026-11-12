@@ -1,3 +1,5 @@
+// Static core of llms-full.txt (product, pricing, FAQ). Edited by hand.
+export const llmsCoreHead = String.raw`
 # Scopease: full reference
 
 > Scopease is scope-locking software for freelancers and small agencies: lock the original scope, get client approval through a private link, turn extra requests into priced change orders, and invoice only approved work.
@@ -6,7 +8,8 @@ Canonical site: https://www.scopease.xyz/
 App and client approval links: https://app.scopease.xyz/ (approval links look like app.scopease.xyz/a/…)
 Contact: support@scopease.xyz
 Operator: independent individual proprietor based in India.
-
+`;
+export const llmsCore = String.raw`
 ## The problem
 
 Clients change their minds. That part is normal. The problem is doing the extra work before anyone agrees what it costs. Small requests ("one more page", "add login", "another revision", "connect Mailchimp") pile up, and at invoice time the freelancer either absorbs the cost or argues about what was agreed with no clear record.
@@ -76,3 +79,4 @@ A: Cancel anytime by emailing support@scopease.xyz from your account email. You 
 
 Q: Is $12 a launch price?
 A: It's our current price. If it ever changes, existing subscribers hear by email first and can cancel before it applies.
+`;
