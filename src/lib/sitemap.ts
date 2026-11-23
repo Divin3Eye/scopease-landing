@@ -5,8 +5,9 @@ import { replyPages } from '../data/replies';
 
 // Real last-changed dates so crawlers (and IndexNow) see fresh pages as fresh.
 const PAGE_LASTMOD: Record<string, string> = {
-  '/tools/': '2026-11-09',
-  '/tools/scope-creep-calculator/': '2026-10-21',
+  '/tools/': '2026-11-23',
+  '/tools/scope-creep-calculator/': '2026-11-23',
+  '/embed/': '2026-11-23',
   '/tools/change-order-generator/': '2026-10-21',
   '/tools/client-red-flag-checker/': '2026-10-26',
   '/tools/freelance-rate-calculator/': '2026-11-02',
@@ -20,6 +21,7 @@ const PAGE_LASTMOD: Record<string, string> = {
 const SKIP = new Set([
   '/404',
   '/sitemap.xml',
+  '/embed/scope-creep-calculator/', // noindex iframe widget
 ]);
 
 function pagePathToLoc(file: string): string | null {

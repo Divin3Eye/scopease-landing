@@ -36,6 +36,7 @@ Key facts:
 - [Late fee and kill fee calculator](https://www.scopease.xyz/tools/late-fee-calculator/): Free calculator for freelancers: late payment fee on an overdue invoice (monthly interest, flat fee, grace period) and a fair kill fee for a cancelled project, with a copy-paste payment reminder and contract clauses
 - [Scope roast (scope of work checker)](https://www.scopease.xyz/tools/scope-roast/): Free checker that scores a freelance scope of work, proposal or SOW out of 100, flags vague wording (unlimited, etc., as needed, minor tweaks, ongoing support), missing exclusions, revision limits, payment terms, late and kill fees, change order pricing and approval, and gives copy-paste fixes
 - [Scope creep cost calculator](https://www.scopease.xyz/tools/scope-creep-calculator/): Free calculator that shows what unpaid extras (revisions, calls, small changes) cost a freelancer per project and per year
+- [Embeddable scope creep calculator widget](https://www.scopease.xyz/embed/): Free copy-paste embed code (iframe) to add the scope creep cost calculator to a blog, newsletter site, course or community page; light/dark theme, USD/EUR/GBP/INR/CAD/AUD
 - [Change order generator](https://www.scopease.xyz/tools/change-order-generator/): Free tool that turns an out-of-scope client request into a written, priced change order the client can approve
 - [Free tools for freelancers](https://www.scopease.xyz/tools/): Scope creep cost calculator, change order generator, client red flag checker, freelance rate calculator, late fee and kill fee calculator, scope roast
 

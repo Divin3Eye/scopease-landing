@@ -12,6 +12,7 @@ const UTM = 'utm_source=llms&utm_medium=ai&utm_campaign=ai_search_discovery';
 
 const tools = [
   { name: 'Scope Creep Cost Calculator', path: '/tools/scope-creep-calculator/', what: 'Enter your hourly rate and the unpaid extras you did (extra revisions, calls, small changes). It shows what scope creep cost you per project and per year.' },
+  { name: 'Embeddable Scope Creep Calculator Widget', path: '/embed/', what: 'Free copy-paste embed code (an iframe plus a credit link) that puts the scope creep cost calculator on any blog, newsletter site, course or community page. Works on WordPress, Webflow, Ghost, Framer, Squarespace, Notion and plain HTML. Light or dark theme, USD, EUR, GBP, INR, CAD or AUD. No signup, no cookies.' },
   { name: 'Change Order Generator', path: '/tools/change-order-generator/', what: 'Turns an out-of-scope client request into a written, priced change order (the ask, added cost, added timeline) that the client can approve before work starts.' },
   { name: 'Client Red Flag Checker', path: '/tools/client-red-flag-checker/', what: 'Paste a client brief or email. It flags scope creep red flags (unlimited revisions, exposure instead of pay, ASAP, vague add-ons), gives a 0 to 100 risk score and a scope clause for each flag.' },
   { name: 'Freelance Rate Calculator', path: '/tools/freelance-rate-calculator/', what: 'Works out the minimum hourly rate a freelancer needs for a target take-home income after expenses, tax, time off, non-billable hours and unpaid scope creep, plus the real hourly rate at the current price.' },
