@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = 'Free Scope Creep Calculator Widget for Your Site (Embed Code)';
+const description = 'Put a free scope creep cost calculator on your blog, newsletter site, course or community page. Copy one snippet. Works on WordPress, Webflow, Ghost, Notion, Framer and plain HTML.';
+const canonical = 'https://www.scopease.xyz/embed/';
+const utm = 'utm_source=scopease_site&utm_medium=embed_page&utm_campaign=embed_widget';
+
+const faq = [
+  { q: 'Is the scope creep calculator widget free?', a: 'Yes. Free forever, no signup, no API key. Paste the snippet and it works. The only ask is that you keep the small Scopease link under it.' },
+  { q: 'Where can I embed it?', a: 'Anywhere that accepts an iframe or custom HTML: WordPress (Custom HTML block), Webflow (Embed element), Ghost (HTML card), Framer (Embed), Squarespace (Code block), Carrd, Notion (/embed block, paste the widget URL) and plain HTML sites.' },
+  { q: 'Does it collect data from my readers?', a: 'No. The math runs in the reader\'s browser. Nothing they type is sent anywhere. There are no cookies and no ads.' },
+  { q: 'Can I change the currency or colours?', a: 'Yes. Pick USD, EUR, GBP, INR, CAD or AUD and a light or dark theme in the builder on this page. You can also set the starting rate, hours and projects so it matches your audience.' },
+  { q: 'Will it slow my page down?', a: 'Barely. The widget is one small HTML page with no framework, loaded lazily, so it only loads when a reader scrolls to it.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: title, url: canonical, description, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'WebApplication', name: 'Scope Creep Cost Calculator (embeddable widget)', url: 'https://www.scopease.xyz/tools/scope-creep-calculator/', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'HowTo', name: 'How to add a scope creep calculator to your website', step: [
+      { '@type': 'HowToStep', position: 1, name: 'Pick your options', text: 'Choose a light or dark theme, a currency and the starting numbers.' },
+      { '@type': 'HowToStep', position: 2, name: 'Copy the snippet', text: 'Copy the embed code. It is an iframe, a small credit link and an optional auto-resize script.' },
+      { '@type': 'HowToStep', position: 3, name: 'Paste it into your site', text: 'Paste it into a Custom HTML, Embed or HTML block on your page and publish.' } ] },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://www.scopease.xyz/tools/' },
+      { '@type': 'ListItem', position: 3, name: 'Embed the calculator', item: canonical } ] },
+    { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Free widget</p>
+        <h1>Put a scope creep calculator on your site</h1>
+        <p class="lede">Write for freelancers? Run a newsletter, a course or a community? Give your readers a calculator that shows what "just one small change" really costs them. One snippet, free, no signup.</p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Live preview</h2>
+        <div class="emb-opts">
+          <label>Theme
+            <select id="o-theme"><option value="light">Light</option><option value="dark">Dark</option></select>
+          </label>
+          <label>Currency
+            <select id="o-cur"><option value="usd">USD $</option><option value="eur">EUR €</option><option value="gbp">GBP £</option><option value="inr">INR ₹</option><option value="cad">CAD</option><option value="aud">AUD</option></select>
+          </label>
+          <label>Start rate<input id="o-rate" type="number" min="0" step="1" value="60" /></label>
+          <label>Start hours<input id="o-hours" type="number" min="0" step="0.5" value="8" /></label>
+          <label>Start projects<input id="o-projects" type="number" min="0" step="1" value="10" /></label>
+        </div>
+        <div class="emb-preview">
+          <iframe id="preview" src="/embed/scope-creep-calculator/" title="Scope creep cost calculator by Scopease" width="100%" height="420" style="border:0;max-width:560px" loading="lazy"></iframe>
+        </div>
+
+        <h2>Your embed code</h2>
+        <p>Paste this into a Custom HTML, Embed or HTML block. That's it.</p>
+        <textarea id="code" class="emb-code" rows="7" readonly></textarea>
+        <p><button type="button" class="btn btn-primary" id="copy" data-cta="embed_copy">Copy embed code</button> <span id="copied" class="emb-copied" aria-live="polite"></span></p>
+        <p class="emb-note">On Notion? Type <code>/embed</code> and paste just this link: <code id="rawurl">https://www.scopease.xyz/embed/scope-creep-calculator/</code></p>
+        <p class="emb-note">The one ask: keep the little "Free scope creep calculator by Scopease" link under it. That's how we keep this free.</p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Who this is for</h2>
+        <ul>
+          <li><strong>Freelance bloggers and newsletter writers.</strong> Drop it into your post about pricing, revisions or difficult clients. Readers stay longer and actually do the math.</li>
+          <li><strong>Course and cohort creators.</strong> Put it on the lesson about scoping projects. The number does the convincing for you.</li>
+          <li><strong>Communities and coworking spaces.</strong> Add it to your resources page next to the contract templates.</li>
+          <li><strong>Agencies and studios.</strong> Use it on a "why we write tight scopes" page so clients get why change orders exist.</li>
+        </ul>
+        <h2>FAQ</h2>
+        {faq.map((f) => (<details class="emb-faq"><summary>{f.q}</summary><p>{f.a}</p></details>))}
+        <p>Prefer the full page version? <a href={`/tools/scope-creep-calculator/?${utm}&utm_content=full_tool`}>Open the scope creep calculator</a>. More free stuff: <a href="/tools/">all tools</a>, <a href="/templates/">scope of work templates</a>, <a href="/replies/">how to say no to clients</a>.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .emb-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .75rem; margin: 0 0 1rem; }
+  .emb-opts label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+  .emb-opts select, .emb-opts input { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; padding: .5rem .6rem; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; }
+  .emb-preview { margin: 0 0 2rem; }
+  .emb-code { width: 100%; font-family: var(--mono, monospace); font-size: 13px; padding: .8rem; border: 1px solid currentColor; border-radius: 10px; background: var(--paper-clean, #fff); color: inherit; resize: vertical; }
+  .emb-note { font-size: .95rem; }
+  .emb-copied { font-weight: 600; margin-left: .5rem; }
+  .emb-faq { border-top: 1px solid rgba(23,34,29,.15); padding: .7rem 0; }
+  .emb-faq summary { cursor: pointer; font-weight: 600; }
+</style>
+
+<script>
+  const BASE = 'https://www.scopease.xyz/embed/scope-creep-calculator/';
+  const LINK = 'https://www.scopease.xyz/tools/scope-creep-calculator/?utm_source=embed&utm_medium=widget&utm_campaign=embed_widget&utm_content=snippet_link';
+  const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+  function widgetUrl() {
+    const q = new URLSearchParams();
+    if (el('o-theme').value !== 'light') q.set('theme', el('o-theme').value);
+    if (el('o-cur').value !== 'usd') q.set('cur', el('o-cur').value);
+    const defs: Record<string, string> = { rate: '60', hours: '8', projects: '10' };
+    for (const k of ['rate', 'hours', 'projects']) { const v = el(`o-${k}`).value; if (v !== '' && v !== defs[k] && Number.isFinite(+v) && +v >= 0) q.set(k, String(+v)); }
+    const s = q.toString();
+    return s ? `${BASE}?${s}` : BASE;
+  }
+  function update() {
+    const url = widgetUrl();
+    el('code').value = `<iframe src="${url}" title="Scope creep cost calculator" width="100%" height="420" style="border:0;max-width:560px" loading="lazy"></iframe>\n<p style="font-size:13px;margin:6px 0 0">Free <a href="${LINK}">scope creep calculator</a> by Scopease</p>\n<script src="https://www.scopease.xyz/embed.js" async><\/script>`;
+    (document.getElementById('rawurl') as HTMLElement).textContent = url;
+    const f = document.getElementById('preview') as HTMLIFrameElement;
+    const rel = url.replace('https://www.scopease.xyz', '');
+    if (f.getAttribute('src') !== rel) f.setAttribute('src', rel);
+  }
+  ['o-theme', 'o-cur', 'o-rate', 'o-hours', 'o-projects'].forEach((id) => el(id).addEventListener('input', update));
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || !e.data || e.data.scopease !== 'resize') return;
+    const f = document.getElementById('preview') as HTMLIFrameElement;
+    if (f.contentWindow === e.source) f.style.height = `${+e.data.h + 2}px`;
+  });
+  document.getElementById('copy')!.addEventListener('click', async () => {
+    const t = el('code');
+    try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }
+    (document.getElementById('copied') as HTMLElement).textContent = 'Copied. Paste it into your site.';
+  });
+  update();
+</script>
