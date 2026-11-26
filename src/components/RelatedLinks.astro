@@ -1,0 +1,52 @@
+---
+// Site-wide "free stuff" block for tools, templates, replies, embed and launch pages.
+// Gives every free page a crawlable link to every other free page (better crawl depth for
+// Google/Bing/AI search, and one more click for humans who landed on one page from a directory).
+import { niches } from '../data/templates';
+import { replyPages } from '../data/replies';
+import { APP_URL } from '../config/site';
+
+const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const tools = [
+  { name: 'Scope creep cost calculator', href: '/tools/scope-creep-calculator/' },
+  { name: 'Roast my scope of work', href: '/tools/scope-roast/' },
+  { name: 'Client red flag checker', href: '/tools/client-red-flag-checker/' },
+  { name: 'Change order generator', href: '/tools/change-order-generator/' },
+  { name: 'Freelance rate calculator', href: '/tools/freelance-rate-calculator/' },
+  { name: 'Late fee and kill fee calculator', href: '/tools/late-fee-calculator/' },
+  { name: 'Embed the calculator on your site', href: '/embed/' },
+  { name: 'All free tools', href: '/tools/' },
+].filter((l) => l.href !== current);
+const templates = [
+  ...niches.map((n) => ({ name: `${n.role} scope of work`, href: `/templates/${n.slug}/` })),
+  { name: 'All scope of work templates', href: '/templates/' },
+].filter((l) => l.href !== current);
+const replies = [
+  ...replyPages.map((r) => ({ name: `Say no to "${r.short}"`, href: `/replies/${r.slug}/` })),
+  { name: 'All replies', href: '/replies/' },
+].filter((l) => l.href !== current);
+const signup = `${APP_URL}/signup?utm_source=scopease_site&utm_medium=related_links&utm_campaign=internal_links`;
+---
+<section class="rel" aria-labelledby="rel-title">
+  <div class="wrap">
+    <p class="eyebrow">Free, no signup</p>
+    <h2 id="rel-title">More free stuff for freelancers</h2>
+    <div class="rel-grid">
+      <div><h3>Tools</h3><ul>{tools.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul></div>
+      <div><h3>Scope of work templates</h3><ul>{templates.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul></div>
+      <div><h3>How to say no to clients</h3><ul>{replies.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul></div>
+    </div>
+    <p class="rel-foot">Tired of doing this by hand? <a href={signup} data-cta="related_links_signup">Scopease locks the scope, prices every extra ask and gets the client to approve it.</a> Free for 1 project. {current !== '/launch/' && <span>Writing about us? <a href="/launch/">Press kit</a>.</span>}</p>
+  </div>
+</section>
+
+<style>
+  .rel { padding: 48px 0 56px; border-top: 1px solid var(--line-strong, rgba(23,34,29,.15)); }
+  .rel h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin: 0 0 20px; }
+  .rel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 32px; }
+  .rel h3 { font-size: 1rem; margin: 0 0 10px; }
+  .rel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .rel li a { font-size: 15px; color: var(--ink-2, inherit); }
+  .rel li a:hover { color: inherit; }
+  .rel-foot { margin-top: 28px; font-size: 15px; }
+</style>

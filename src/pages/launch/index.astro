@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { APP_URL } from '../../config/site';
+
+const title = 'Scopease Press Kit: Logo, Screenshots, One-Liners and Facts';
+const description = 'Everything you need to list or write about Scopease: one-liners, short and long descriptions, logo, screenshots, pricing, categories and the link to use. Free to use.';
+const canonical = 'https://www.scopease.xyz/launch/';
+const utm = 'utm_source=scopease_site&utm_medium=launch_page&utm_campaign=directory_launch';
+
+const lines = [
+  { id: 'l1', label: 'Tagline (under 60 characters)', text: 'Stop doing free extra work for clients' },
+  { id: 'l2', label: 'One-liner (under 140 characters)', text: 'Scopease locks your project scope, turns every "small change" into a priced change order, and gets the client to approve it before you work.' },
+  { id: 'l3', label: 'Short description (about 260 characters)', text: 'Scopease is scope-locking software for freelancers and small agencies. Write the scope, send a private approval link, and when the client asks for more, send a priced change order they approve or decline. Invoices only include approved work. Free for 1 project.' },
+  { id: 'l4', label: 'Long description', text: 'Every freelancer knows the "can you just" email. One more revision, one more page, a quick call. Each one is small, so you say yes, and by the end of the project you did way more work for the same money.\n\nScopease fixes the process, not the client. You write and lock the original scope (deliverables, price, revision allowance). The client approves it through a private link. When a new ask comes in, it becomes a change order with a price and timeline impact. The client approves or declines it with one click, and every decision is timestamped. Your invoice is built only from the approved scope plus approved change orders.\n\nIt is not a project management tool. No tasks, no Gantt charts, no chat. Just the line between what you agreed to and what costs extra.\n\nFree plan: 1 project. Pro: $12/month for unlimited projects. There is also a $79 done-for-you Scope Setup: send your messy client brief and in 48 hours you get a locked scope and a change order price list. Plus a pile of free tools: scope creep calculator, scope of work roaster, client red flag checker, rate calculator, late fee calculator, 10 niche scope templates and 15 copy-paste "how to say no" replies.' },
+];
+
+const facts = [
+  ['Name', 'Scopease'],
+  ['Website', 'https://www.scopease.xyz/'],
+  ['App', 'https://app.scopease.xyz/'],
+  ['What it is', 'Scope-locking and change order software for freelancers and small agencies'],
+  ['Who it is for', 'Solo freelancers (designers, developers, writers, video editors, marketers, consultants) and small agencies'],
+  ['Pricing', 'Free ($0, 1 project). Pro $12 USD/month (unlimited projects). $79 one-time done-for-you Scope Setup.'],
+  ['Platforms', 'Web (works on desktop and mobile browsers). Clients need no account, they approve by email sign-in on a private link.'],
+  ['Made by', 'An independent solo maker based in India'],
+  ['Contact', 'support@scopease.xyz'],
+  ['Categories', 'Freelancing, Productivity, SaaS, Invoicing, Client management, Project scoping, Contracts'],
+  ['Tags', 'scope creep, change orders, client approvals, freelance tools, scope of work, invoicing'],
+];
+
+const assets = [
+  { name: 'Logo, full size (PNG, 1254x1254, transparent)', href: '/brand/scopease-logo.png' },
+  { name: 'App icon (PNG, 512x512)', href: '/brand/app-icon-512.png' },
+  { name: 'Thumbnail (PNG, 240x240)', href: '/brand/scopease-logo-240.png' },
+  { name: 'Cover / social image (PNG, 1600x900)', href: '/brand/scopease-cover.png' },
+];
+
+const shots = [
+  { file: 'home', alt: 'Scopease homepage: Protect the work you agreed to' },
+  { file: 'scope-roast', alt: 'Scope Roast: free scope of work checker' },
+  { file: 'scope-creep-calculator', alt: 'Free scope creep cost calculator' },
+  { file: 'templates', alt: 'Free scope of work templates by niche' },
+  { file: 'replies', alt: 'How to say no to clients: copy-paste replies' },
+  { file: 'scope-setup', alt: '$79 done-for-you Scope Setup' },
+];
+
+const linkHtml = '<a href="https://www.scopease.xyz/">Scopease</a>, scope-locking software for freelancers';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: title, url: canonical, description, isPartOf: { '@id': 'https://www.scopease.xyz/#website' } },
+    { '@type': 'SoftwareApplication', name: 'Scopease', url: 'https://www.scopease.xyz/', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: lines[2].text, image: 'https://www.scopease.xyz/brand/scopease-cover.png', screenshot: shots.map((s) => `https://www.scopease.xyz/brand/press/${s.file}.png`), offers: [
+      { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'Pro', price: '12', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'Scope Setup (done for you)', price: '79', priceCurrency: 'USD' } ] },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.scopease.xyz/' },
+      { '@type': 'ListItem', position: 2, name: 'Press kit', item: canonical } ] },
+  ],
+};
+---
+<BaseLayout title={title} description={description} canonical={canonical} jsonLd={jsonLd} solidNav>
+  <main class="inner-page" id="top">
+    <section class="inner-hero grain">
+      <div class="wrap inner-narrow">
+        <p class="eyebrow">Press kit</p>
+        <h1>Scopease, in one page</h1>
+        <p class="lede" id="hello">Listing us on a directory, writing a post, or putting together a "tools for freelancers" roundup? Thank you. Everything is here. Copy whatever you need, no need to ask.</p>
+        <p><a class="btn btn-primary" id="try" href={`${APP_URL}/signup?${utm}`} data-cta="launch_signup">Try it free</a> <a class="btn" href={`/?${utm}`}>See how it works</a></p>
+      </div>
+    </section>
+
+    <section class="inner-block">
+      <div class="wrap inner-narrow">
+        <h2>Copy-ready descriptions</h2>
+        <div class="lk-list">
+          {lines.map((l) => (
+            <div class="lk-item">
+              <div class="lk-head"><span class="lk-label">{l.label}</span><button type="button" class="btn copy-btn" data-target={l.id}>Copy</button></div>
+              <p class="lk-text" id={l.id}>{l.text}</p>
+            </div>
+          ))}
+        </div>
+        <span class="lk-status" id="status" aria-live="polite"></span>
+
+        <h2>Quick facts</h2>
+        <table><tbody>{facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
+
+        <h2 class="lk-gap">Logo and images</h2>
+        <ul>{assets.map((a) => <li><a href={a.href} download>{a.name}</a></li>)}</ul>
+        <p>Please don't stretch or recolour the logo. Dark mark on light backgrounds works best.</p>
+
+        <h2 class="lk-gap">Screenshots</h2>
+        <p>1270x760 PNG, the size Product Hunt and most directories want. Click to download.</p>
+        <div class="lk-shots">
+          {shots.map((s) => (
+            <a href={`/brand/press/${s.file}.png`} download><img src={`/brand/press/${s.file}.png`} alt={s.alt} width="1270" height="760" loading="lazy" decoding="async" /><span>{s.alt}</span></a>
+          ))}
+        </div>
+
+        <h2 class="lk-gap">Linking to us</h2>
+        <p>Link to <code>https://www.scopease.xyz/</code>. If you want a ready line:</p>
+        <p class="lk-text lk-box" id="l5">{linkHtml}</p>
+        <p><button type="button" class="btn copy-btn" data-target="l5">Copy HTML</button></p>
+
+        <h2 class="lk-gap">What's honest to say</h2>
+        <ul>
+          <li>It is new and small. One maker, no funding, no fake logos or made-up user counts.</li>
+          <li>It does not take payments from your clients. It locks scope, records approvals and builds the invoice from approved work. You get paid your usual way.</li>
+          <li>It is not legal advice and not a contract generator.</li>
+        </ul>
+        <p>Questions or want a quote for a post? Email <a href="mailto:support@scopease.xyz">support@scopease.xyz</a>.</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .lk-list { display: grid; gap: 1rem; margin: 1rem 0; }
+  .lk-item { padding: 1.1rem 1.25rem; border: 1px solid currentColor; border-radius: 12px; }
+  .lk-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+  .lk-label { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+  .lk-text { margin: 0; white-space: pre-wrap; }
+  .lk-box { padding: .8rem 1rem; border: 1px solid currentColor; border-radius: 10px; font-family: var(--mono, monospace); font-size: 14px; }
+  .copy-btn { padding: .35rem .9rem; font-size: .9rem; }
+  .lk-status { display: block; min-height: 1.2rem; font-size: .9rem; opacity: .8; margin-bottom: 1.5rem; }
+  .lk-gap { margin-top: 2.5rem !important; }
+  .lk-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+  .lk-shots a { display: grid; gap: .4rem; font-size: 14px; color: inherit; }
+  .lk-shots img { width: 100%; height: auto; border: 1px solid rgba(23,34,29,.15); border-radius: 8px; }
+</style>
+
+<script>
+  // Greet directory visitors and keep their utm on the signup link.
+  const p = new URLSearchParams(location.search);
+  const src = p.get('utm_source');
+  const names: Record<string, string> = { producthunt: 'Product Hunt', indiehackers: 'Indie Hackers', betalist: 'BetaList', alternativeto: 'AlternativeTo', saashub: 'SaaSHub', uneed: 'Uneed', microlaunch: 'Microlaunch', fazier: 'Fazier', peerlist: 'Peerlist', devhunt: 'DevHunt', toolfolio: 'Toolfolio', launchingnext: 'Launching Next', startupbase: 'StartupBase' };
+  if (src && names[src]) {
+    const hello = document.getElementById('hello');
+    if (hello) hello.textContent = `Hey ${names[src]} crowd. Thanks for clicking through. Scopease stops the "can you just" emails from eating your profit. Free for 1 project, no card.`;
+    const a = document.getElementById('try') as HTMLAnchorElement | null;
+    if (a) { const u = new URL(a.href); for (const [k, v] of p) if (k.startsWith('utm_')) u.searchParams.set(k, v); a.href = u.toString(); }
+  }
+  const status = document.getElementById('status')!;
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const t = (document.getElementById(btn.dataset.target || '')?.textContent || '').trim();
+      try { await navigator.clipboard.writeText(t); const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = o; }, 1800); status.textContent = 'Copied.'; setTimeout(() => { status.textContent = ''; }, 2000); }
+      catch { window.prompt('Copy this:', t); }
+    });
+  });
+</script>

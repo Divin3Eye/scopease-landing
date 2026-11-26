@@ -3,19 +3,20 @@ import { getPublishedPosts, isoDate, postUrl } from './posts';
 import { niches } from '../data/templates';
 import { replyPages } from '../data/replies';
 
-// Real last-changed dates so crawlers (and IndexNow) see fresh pages as fresh.
+// Real last-changed dates (2026-11-26: related-links block added to every tools/templates/replies/embed page) so crawlers (and IndexNow) see fresh pages as fresh.
 const PAGE_LASTMOD: Record<string, string> = {
-  '/tools/': '2026-11-23',
-  '/tools/scope-creep-calculator/': '2026-11-23',
-  '/embed/': '2026-11-23',
-  '/tools/change-order-generator/': '2026-10-21',
-  '/tools/client-red-flag-checker/': '2026-10-26',
-  '/tools/freelance-rate-calculator/': '2026-11-02',
-  '/tools/late-fee-calculator/': '2026-11-05',
-  '/tools/scope-roast/': '2026-11-09',
-  '/templates/': '2026-10-22',
-  '/replies/': '2026-10-29',
+  '/tools/': '2026-11-26',
+  '/tools/scope-creep-calculator/': '2026-11-26',
+  '/embed/': '2026-11-26',
+  '/tools/change-order-generator/': '2026-11-26',
+  '/tools/client-red-flag-checker/': '2026-11-26',
+  '/tools/freelance-rate-calculator/': '2026-11-26',
+  '/tools/late-fee-calculator/': '2026-11-26',
+  '/tools/scope-roast/': '2026-11-26',
+  '/templates/': '2026-11-26',
+  '/replies/': '2026-11-26',
   '/scope-setup/': '2026-10-20',
+  '/launch/': '2026-11-26',
 };
 
 const SKIP = new Set([
@@ -56,12 +57,12 @@ export async function buildSitemapUrls(): Promise<{ loc: string; lastmod: string
 
   for (const n of niches) {
     const loc = `${SITE_URL}/templates/${n.slug}/`;
-    if (!seen.has(loc)) { seen.add(loc); urls.push({ loc, lastmod: '2026-10-22' }); }
+    if (!seen.has(loc)) { seen.add(loc); urls.push({ loc, lastmod: '2026-11-26' }); }
   }
 
   for (const r of replyPages) {
     const loc = `${SITE_URL}/replies/${r.slug}/`;
-    if (!seen.has(loc)) { seen.add(loc); urls.push({ loc, lastmod: '2026-10-29' }); }
+    if (!seen.has(loc)) { seen.add(loc); urls.push({ loc, lastmod: '2026-11-26' }); }
   }
 
   for (const post of published) {

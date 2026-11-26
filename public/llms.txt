@@ -40,6 +40,8 @@ Key facts:
 - [Change order generator](https://www.scopease.xyz/tools/change-order-generator/): Free tool that turns an out-of-scope client request into a written, priced change order the client can approve
 - [Free tools for freelancers](https://www.scopease.xyz/tools/): Scope creep cost calculator, change order generator, client red flag checker, freelance rate calculator, late fee and kill fee calculator, scope roast
 
+- [Press kit](https://www.scopease.xyz/launch/): Scopease one-liners, short and long descriptions, quick facts, pricing, categories, logo, screenshots and how to link to it, free to reuse
+
 ## Policies
 
 - [Terms of Service](https://www.scopease.xyz/terms/): What the service does, plans, billing, cancellation
